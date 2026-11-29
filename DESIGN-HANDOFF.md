@@ -72,6 +72,8 @@ For responsive web exports, treat these as a modern breakpoint system for one ad
 - None detected
 
 ## Assets and supporting files
+- `assets/video/features.mp4`
+- `assets/video/features.jpg`
 - `assets/video/connect-android.mp4`
 - `assets/video/connect-android.jpg`
 - `assets/video/sensor-calibration.mp4`

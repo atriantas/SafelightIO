@@ -4,6 +4,8 @@
   "entryFile": "index.html",
   "sourceFiles": {
     "all": [
+      "assets/video/features.mp4",
+      "assets/video/features.jpg",
       "assets/video/connect-android.mp4",
       "assets/video/connect-android.jpg",
       "assets/video/sensor-calibration.mp4",
@@ -30,6 +32,8 @@
     "css": [],
     "scriptsAndComponents": [],
     "assets": [
+      "assets/video/features.mp4",
+      "assets/video/features.jpg",
       "assets/video/connect-android.mp4",
       "assets/video/connect-android.jpg",
       "assets/video/sensor-calibration.mp4",
