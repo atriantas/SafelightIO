@@ -83,8 +83,16 @@ download is labelled without a version until the two agree.
 - **Search Console.** Verify `https://atriantas.github.io/SafelightIO/` with the
   HTML-file method (the prefix works), submit `sitemap.xml`, and check coverage
   after a week. Without it there is no way to see which queries the page earns.
-- **Analytics.** The page now loads Google Analytics (`G-GDYVRYCJWP`); the footer
-  says so. Search Console still carries the query data that matters.
+- **Analytics.** The page loads Google Analytics (`G-GDYVRYCJWP`) and, on top of
+  the pageview, `assets/analytics.js` reports `scroll_depth` (25/50/75/90/100),
+  `section_view` and `section_dwell` (which of the twelve sections were read, in
+  what order, for how long), `buy_click` (with `product: dongle | seven-inch`),
+  `download_click`, `manual_open`, `outbound_click`, `jump_click`, `faq_open`,
+  `reel_play` / `reel_complete` and `ui_toggle` (the safelight lamp). Each event
+  carries the `data-od-id` of the element that fired it. The parameters are only
+  visible in reports once registered as custom dimensions in GA4 → Admin →
+  Custom definitions; until then use Realtime and DebugView. Search Console still
+  carries the query data that matters.
 - **No backlinks.** One link from each Ko-fi product page to this page (and the
   one added here in the footer) is the cheapest first citation.
 - **Host limits.** `github.io` is a shared host: no host-root robots.txt, no
