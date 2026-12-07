@@ -758,6 +758,30 @@ html.nav-over-dark .nav-manual[open] > summary {
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
+.pair-soon {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 10px;
+  border-left: 2px solid color-mix(in oklab, var(--accent) 60%, transparent);
+  background: color-mix(in oklab, var(--accent) 7%, transparent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--fg-2);
+}
+.pair-soon-tag {
+  padding: 2px 8px;
+  border: 1px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
 .pair-facts { margin: 2px 0 0; border-top: 1px solid var(--border); }
 .pair-facts div {
   display: flex;
@@ -3392,7 +3416,7 @@ html.safelight .zb-range-text { background: var(--deep); }
     },
     {
       "@type": "Product",
-      "name": "SafelightIO Android Wired Dongle",
+      "name": "SafelightIO Android Wired Dongle - iPhone version coming soon",
       "description": "The same darkroom exposure meter as the 7″ Touchscreen, in a USB-C dongle that uses an Android phone as its screen. It computes exposure time, contrast grade, split-grade timing, calibration and a virtual proof; 22 papers and 6 filter systems are built in. Needs an Android phone with USB-C host support and a data cable.",
       "brand": { "@type": "Brand", "name": "Cyanowood" },
       "category": "Darkroom exposure meter",
@@ -3501,7 +3525,7 @@ html.safelight .zb-range-text { background: var(--deep); }
           "name": "Do I need a phone or a computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not for the 7-inch: it is standalone; the microSD card is optional — settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the SafelightIO app. Neither needs a computer except for firmware."
+            "text": "Not for the 7-inch: it is standalone; the microSD card is optional — settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the SafelightIO app. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware."
           }
         },
         {
@@ -3773,7 +3797,8 @@ html.safelight .zb-range-text { background: var(--deep); }
               <p class="pair-kicker">Wired</p>
               <span class="pair-badge is-now">Available now</span>
             </div>
-            <h3>SafelightIO Android Wired Dongle</h3>
+            <h3>SafelightIO Android Wired Dongle - iPhone version coming soon</h3>
+            <p class="pair-soon" data-od-id="dongle-iphone-soon"><span class="pair-soon-tag">Coming soon</span> Wireless connection on Android · an iPhone version, wireless only</p>
             <p class="pair-copy">The meter in a USB-C dongle. Your Android phone runs the app and becomes the screen — and powers the meter.</p>
             <p class="pair-need"><span>Needs</span> Android phone with USB-C and OTG · our free app, installed from the APK · a USB-C data cable</p>
             <dl class="pair-facts">
@@ -4927,7 +4952,7 @@ html.safelight .zb-range-text { background: var(--deep); }
           <details class="faq-item">
             <summary>Do I need a phone or a computer?</summary>
             <div class="faq-answer">
-              <p>Not for the 7-inch: it is standalone; the microSD card stores the settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the <a href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive">SafelightIO app (APK, 12.9&nbsp;MB)</a>. Neither needs a computer except for firmware.</p>
+              <p>Not for the 7-inch: it is standalone; the microSD card stores the settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the <a href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive">SafelightIO app (APK, 12.9&nbsp;MB)</a>. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware.</p>
             </div>
           </details>
           <details class="faq-item">
