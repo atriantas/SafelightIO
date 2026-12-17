@@ -23,7 +23,9 @@ The device uses short messages because the screen is small. Here is the full lis
 | `dark calib... n/24` | Sensor status | Dark calibration in progress | Wait |
 | `dark offsets set (24)` | Sensor status | Dark calibration complete | — |
 | `dark calib failed` | Sensor status | Light reached the sensor during calibration | Repeat in total darkness |
-| `gain calib... phase 1/2` | Sensor status | Light calibration, first phase | Wait for the prompt |
+| `gain calib... phase 1/2 n/4` | Sensor status | Light calibration, first phase; n gain stages measured | Wait for the prompt |
+| `gain calib... phase 2/2 n/4` | Sensor status | Light calibration, dim-light phase | Wait for `gain cal set` |
+| `gain cal already running` | Sensor status | **Calibrate Light** pressed during a calibration | Wait for the running one to finish |
 | `gain cal set` | Sensor status | Light calibration complete | — |
 | `gain cal failed - adjust light` | Sensor status | The light level was outside the usable range | Adjust the enlarger and repeat |
 | `- moved` | Sensor status | The light changed during calibration | Keep the light steady and repeat |
@@ -35,9 +37,13 @@ The device uses short messages because the screen is small. Here is the full lis
 | `Session load failed` | Data manager | The file is not a session export, its paper is no longer available, or the card could not be read to the end | The load was aborted and the current state is unchanged; reinsert the card, or re-save the slot |
 | `Settings not saved` | Control Panel status line | A settings write failed after three retries | Check the SD card and free space; change a setting to retry |
 | `SD: none (flash)` | Control Panel status line | No card; settings are in internal flash | Insert a card if you want file storage |
+| `SD: saving...` / `flash: saving...` | Control Panel status line | A change is still waiting to be written | Wait for the plain status before switching the power off |
+| `SD: low battery - not saving` | Control Panel status line | The write is held back because the pack is nearly flat | Charge the device; the change is written as soon as power is available |
+| `Low battery - not saved` | Control Panel status line | A deliberate save was refused for the same reason | Charge, then save again |
 | `Battery low` | Battery area | About 10% charge or less | Charge with USB-C |
-| `Charging...` | Battery area | USB-C connected, charging | — |
+| `Charging...` | Battery area | Evidence of USB power; the cell is not full yet | — |
 | `Fully charged` | Battery area | The cell reached the top voltage | Unplug when convenient |
+| Dim bar, no text | Battery area | The charge state cannot be confirmed | Wait for it to resolve, or plug into a computer |
 | `Battery absent` | Battery area | No battery detected | Use USB-C power, or fit the battery |
 
 > [!NOTE] The device uses ASCII punctuation
@@ -84,7 +90,7 @@ The **Start** tab also shows a QR code for the project page. The address is
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Every print is 2× too light or too dark | Enlarger height or aperture differs from calibration | Recalibrate the paper at the height/aperture you print at |
+| Every print is 2× too light or too dark, after moving the head or the aperture | The time is stale — it belongs to the setting before the change | Press **Measure LUX** again. Aperture and head height never need a new paper calibration |
 | Every print is 2× too light or too dark, at the same setup | Gain stages uncalibrated | Run **Calibrate Light** |
 | Readings disagree when you change gain | Gain stages uncalibrated | Run **Calibrate Light** |
 | One paper is off, others are fine | That paper's calibration | Recalibrate that paper |
@@ -133,7 +139,7 @@ The **Start** tab also shows a QR code for the project page. The address is
 | Screen dims during Measure | The backlight dims to 6% during reads | Normal; it restores afterwards |
 | Screen dark for several seconds | Long sample count at 600 ms | Reduce samples or integration time |
 | Battery bar empty but device runs | Voltage sag under load | Charge; **Battery low** is the real warning |
-| **Charging...** never ends | Charger stops just below the top voltage | Normal |
+| **Charging...** shown while unplugged | An unplug that coincided with a backlight change can be missed | The claim expires by itself within about ten minutes |
 | The device does not sleep | There is no sleep mode | Use **Brightness** and charge when needed |
 
 > [!TIP] Before assuming a fault
@@ -192,7 +198,7 @@ The firmware version is **v1.0**. You can see it:
 | Calibration Lux / Time | 0.00–99.99 | — |
 | Sensor Averaging Samples | 1–16 | 5 |
 | Sensor Gain | Auto, LOW, MED, HIGH, MAX | Auto |
-| Intergration Time | 100–600 ms | 200 ms |
+| Integration Time | 100–600 ms | 200 ms |
 | Brightness | 1–100 | — |
 | Grid width | 2–40 | — |
 | Grid height | 2–30 | — |
@@ -291,7 +297,7 @@ The firmware version is **v1.0**. You can see it:
 | **Help Center** | Help screen |
 | **HIGHLIGHTS** | Contrast, Split Grade |
 | **HISTOGRAM** | Virtual Proof |
-| **Intergration Time** | Sidebar |
+| **Integration Time** | Sidebar |
 | **ISO P** | Control Panel → Filter Values |
 | **ISO R** | Control Panel → Filter Values; Virtual Proof readout |
 | **ISO R Range** | Control Panel → Paper & Filter Editor |

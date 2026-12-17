@@ -48,7 +48,7 @@ def header(title, sub, width=940):
 
 def first_session():
     steps = [
-        ("1", "Connect", "Plug the dongle into", "the phone with USB-C."),
+        ("1", "Connect", "USB-C to the phone,", "or join its Wi-Fi."),
         ("2", "Allow USB", "Accept the Android", "USB permission."),
         ("3", "Choose paper", "Filter brand first,", "then the paper."),
         ("4", "Calibrate sensor", "Dark, then enlarger", "light. One-time."),
@@ -71,35 +71,30 @@ def first_session():
             out += arrow(x + 170, 158, x + 183, 158)
         x += 185
     out += text(24, 244, "Steps 1–5 are setup. After that, day-to-day work is only step 6.", 13, MUTED)
-    return svg(w, 252, "Your first session", "Six steps: connect, allow USB, choose paper, calibrate sensor, calibrate paper, measure", out)
+    return svg(w, 252, "Your first session", "Six steps: connect by USB or Wi-Fi, choose paper, calibrate sensor, calibrate paper, measure", out)
 
 
 def device_map():
     w, h = 940, 280
     out = f'<rect width="{w}" height="{h}" fill="{PAPER}"/>'
     out += text(24, 40, "The dongle is the meter; the phone is its screen", 24, INK, "bold", font=DISPLAY)
-    out += text(24, 66, "There is no display, keypad or battery in the dongle.", 14, MUTED)
-    out += box(28, 96, 250, 130)
-    out += text(48, 126, "RP2350 dongle", 16, INK, "bold")
-    out += text(48, 152, "sensor, USB-C,", 13, MUTED)
+    out += text(24, 66, "There is no display or battery in the dongle.", 14, MUTED)
+    out += box(28, 96, 250, 140)
+    out += text(48, 126, "ESP32-S3 dongle", 16, INK, "bold")
+    out += text(48, 152, "sensor, USB-C, Wi-Fi,", 13, MUTED)
     out += text(48, 170, "paper catalogue,", 13, MUTED)
     out += text(48, 188, "calibration and records", 13, MUTED)
-    out += text(48, 212, "no screen · no button", 11, ORANGE, "bold")
-    out += arrow(286, 160, 355, 160)
-    out += box(365, 96, 210, 130, "#171110", "#3A2620")
-    out += text(385, 126, "USB-C + OTG", 16, "#F4E8D6", "bold")
-    out += text(385, 152, "The phone is the host.", 13, "#C9A79A")
-    out += text(385, 170, "Allow the USB", 13, "#C9A79A")
-    out += text(385, 188, "permission once.", 13, "#C9A79A")
-    out += arrow(585, 160, 654, 160)
-    out += box(664, 96, 248, 130)
-    out += text(684, 126, "SafelightIO app", 16, INK, "bold")
-    out += text(684, 152, "Exposure · Contrast", 13, MUTED)
-    out += text(684, 170, "Split · Proof · Setup", 13, MUTED)
-    out += text(684, 188, "The five tools", 13, MUTED)
-    out += text(684, 212, "phone screen + touch", 11, ORANGE, "bold")
-    out += text(24, 260, "Unplug the dongle and the app says No meter. Your settings and the paper list stay on the dongle.", 12, MUTED)
-    return svg(w, h, "Dongle and phone", "The dongle is the meter and the phone is the screen", out)
+    out += text(48, 218, "no screen \u00b7 no battery", 11, ORANGE, "bold")
+    out += arrow(286, 134, 420, 125)
+    out += box(430, 92, 482, 66)
+    out += text(450, 120, "USB-C \u00b7 the Android app", 15, INK, "bold")
+    out += text(450, 140, "the phone is the host; allow the USB permission once", 12, MUTED)
+    out += arrow(286, 184, 420, 191)
+    out += box(430, 166, 482, 66)
+    out += text(450, 194, "Wi-Fi \u00b7 the web page", 15, INK, "bold")
+    out += text(450, 214, "any phone's browser, iPhone included; no app, no internet", 12, MUTED)
+    out += text(24, 260, "USB-C also carries firmware updates. Papers, calibrations and settings stay on the dongle.", 12, MUTED)
+    return svg(w, h, "Dongle and phone", "The dongle is the meter; an Android app or the dongle's web page is the screen", out)
 
 
 def app_map():
@@ -130,7 +125,7 @@ def app_map():
     out += text(768, 186, "Split", 13, MUTED)
     out += text(768, 204, "Proof", 13, MUTED)
     out += text(768, 222, "Setup", 13, MUTED)
-    out += text(24, 342, "Setup is the index: Device, Calibration and Work. The five tool tabs stay at the bottom.", 12, MUTED)
+    out += text(24, 342, "Setup is the index: Device, Calibration and Work. The page has the same shell; its link chip shows the same states.", 12, MUTED)
     return svg(w, h, "The app shell", "Top bar, selection bar, content and bottom navigation", out)
 
 
@@ -256,19 +251,19 @@ def calibration():
     out += text(640, 198, "Known time: the exposure", 13, MUTED)
     out += text(640, 216, "that produced the midtone.", 13, MUTED)
     out += text(640, 246, "The dongle does the division.", 12, ORANGE, "bold")
-    out += text(24, 282, "Calibrate the sensor first: dark, then enlarger light. The paper calibration is one-time per paper and filter.", 12, MUTED)
+    out += text(24, 282, "Calibrate the sensor first: dark, then enlarger light. Make the strip in white light (no filter): one K per paper and light source.", 12, MUTED)
     return svg(w, h, "Paper calibration", "A five-patch test strip and the two numbers to enter", out)
 
 
 def update_flow():
     w, h = 940, 250
     out = f'<rect width="{w}" height="{h}" fill="{PAPER}"/>'
-    out += text(24, 40, "Firmware update: no BOOTSEL button needed", 24, INK, "bold", font=DISPLAY)
-    out += text(24, 66, "The 1200-baud touch asks the running firmware to enter the ROM bootloader", 14, MUTED)
-    labels = [("1", "Open the port", "1200 baud from any", "serial terminal."),
-              ("2", "RP2350 appears", "The dongle re-enumerates", "as a USB drive."),
-              ("3", "Copy the UF2", "Drop the new firmware", "onto the drive."),
-              ("4", "Wait", "The drive disappears", "and the app reconnects.")]
+    out += text(24, 40, "Firmware update: over the USB cable from the browser", 24, INK, "bold", font=DISPLAY)
+    out += text(24, 66, "Chrome or Edge; no buttons, no Wi-Fi, no flashing tool", 14, MUTED)
+    labels = [("1", "Open the page", "Chrome or Edge, over", "https or localhost."),
+              ("2", "Connect", "Plug the dongle into USB", "and click Connect."),
+              ("3", "Install update", "The page verifies and", "writes the inactive slot."),
+              ("4", "Wait", "Both payloads are verified.", "It restarts; replug it.")]
     x = 24
     for num, title, l1, l2 in labels:
         out += box(x, 94, 210, 104)
@@ -280,8 +275,8 @@ def update_flow():
         if x < 730:
             out += arrow(x + 218, 146, x + 238, 146)
         x += 232
-    out += text(24, 234, "No SDK, Picotool or button. A failed update can leave the app unbootable; keep the cable connected until the drive disappears.", 12, MUTED)
-    return svg(w, h, "Firmware update flow", "1200-baud touch, RP2350 drive, copy UF2, wait", out)
+    out += text(24, 234, "The old image keeps booting until both payloads verify. Do not unplug until the dongle restarts.", 12, MUTED)
+    return svg(w, h, "Firmware update flow", "Open the page, connect over USB, install the encrypted signed package, wait for the restart", out)
 
 
 def main():

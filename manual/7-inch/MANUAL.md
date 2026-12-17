@@ -199,7 +199,7 @@ At the bottom of the sidebar the device shows **SafelightIO v.1.0**. This is the
 firmware version; it is also on the splash screen and in the Help Center.
 
 > [!NOTE] The screenshots are dim by design
-> The device uses a dim red-on-black screen to protect your night vision. The
+> The device uses a dim red-on-black screen. The
 > screenshots in this manual reproduce that look; they can seem darker on paper than
 > the screen does in a darkroom. They were taken before a reading, so values that have
 > no measurement yet show `--`.
@@ -227,13 +227,8 @@ full reference is chapter 8; in short:
 - **Battery** and **Brightness** at the top.
 - **Filter Brand**, **Paper Brand**, **Paper Type**.
 - **Calibration Lux Value**, **Calibration Time Value**.
-- **Sensor Averaging Samples**, **Sensor Gain**, **Intergration Time**.
+- **Sensor Averaging Samples**, **Sensor Gain**, **Integration Time**.
 - **SafelightIO v.1.0** and the **Help** button at the bottom.
-
-> [!NOTE] The device spells one label “Intergration Time”
-> The correct spelling is *Integration Time*. The manual uses the correct spelling
-> in prose and quotes **Intergration Time** when it refers to the on-screen label,
-> so you can find it on the device.
 
 ## 2.3 Common actions
 
@@ -408,8 +403,9 @@ and its own trims.
 will not get a time. The tab shows `calibrate` until the paper is calibrated.
 
 **The time looks wrong by exactly 2×.** Check that you measured the zone you think
-you did, and that the enlarger height and aperture match the calibration. If they
-do, run **Calibrate Light** again.
+you did, and that you pressed **Measure LUX** after your last change of aperture or
+head height — the time belongs to the reading, not to the current setting. If both
+are right, run **Calibrate Light** again.
 
 # 4. Contrast
 
@@ -981,8 +977,8 @@ Session** leaves the selected paper's trims unchanged.
 
 ### Calibrate Dark
 
-1. Put the sensor in **total darkness** — cap it, or close the enlarger and turn off
-   all light.
+1. Put the sensor in **total darkness** — close the enlarger and turn off all
+   light.
 2. Press **Calibrate Dark**.
 3. The device sweeps 24 combinations of gain and integration time. It shows
    `dark calib... n/24` while it works; at the slowest settings this takes a few
@@ -995,9 +991,13 @@ Session** leaves the selected paper's trims unchanged.
 1. Put the sensor in **steady enlarger light** — no negative, lens open, lamp warmed
    up. Use a mid-range light level, not the brightest the enlarger can produce.
 2. Press **Calibrate Light**. The device starts phase 1 and shows
-   `gain calib... phase 1/2`.
+   `gain calib... phase 1/2 0/4`, counting up as it measures the four gain
+   stages one at a time. Each stage takes a few seconds; the screen stays dimmed
+   for the phase (the backlight would disturb the reading) but the meter keeps
+   running and the count keeps updating.
 3. When it asks, dim the light by about **four stops** (close the aperture or use a
-   neutral density filter) and choose **Yes**.
+   neutral density filter) and choose **Yes**. Phase 2 counts `gain calib...
+   phase 2/2 0/4` the same way.
 4. Wait for `gain cal set`. If it says `gain cal failed - adjust light`, the level
    was too high or too low; adjust and repeat.
 5. The result is stored. If the light moved during the calibration, it reports
@@ -1022,7 +1022,7 @@ top to bottom the panels hold:
 - battery and **Brightness**;
 - **Filter Brand**, **Paper Brand** and **Paper Type**;
 - **Calibration Lux Value** and **Calibration Time Value**;
-- **Sensor Averaging Samples**, **Sensor Gain** and **Intergration Time**;
+- **Sensor Averaging Samples**, **Sensor Gain** and **Integration Time**;
 - the battery status line, the version and **Help**.
 
 ![The real Settings sidebar](manual/figures/screen-sidebar.png)
@@ -1038,7 +1038,7 @@ top to bottom the panels hold:
 | **Calibration Time Value** | The exposure time that produced the good test strip | 0.00–99.99 | Enter it during paper calibration |
 | **Sensor Averaging Samples** | How many readings are averaged per measurement | 1–16, default 5 | Raise for dim or flickering light; lower for speed |
 | **Sensor Gain** | Sensitivity stage | Auto, LOW, MED, HIGH, MAX; default Auto | Leave on Auto unless you need a fixed stage |
-| **Intergration Time** | How long each sensor reading lasts | 100–600 ms, default 200 | Longer is quieter and slower; shorter is faster |
+| **Integration Time** | How long each sensor reading lasts | 100–600 ms, default 200 | Longer is quieter and slower; shorter is faster |
 | **SafelightIO v.1.0** | Firmware version | — | Use it when checking an update |
 | **Help** | Opens the Help Center | — | Quick reference on the device |
 
@@ -1064,7 +1064,7 @@ These three controls trade speed against noise:
   light is bright enough. A fixed stage is useful when you want repeatable readings
   and you know the light level; if a fixed stage saturates, the reading shows
   `error`.
-- **Intergration Time**: the length of one reading. Longer readings collect more
+- **Integration Time**: the length of one reading. Longer readings collect more
   light and are less noisy; shorter readings make a proof scan faster.
 - **Sensor Averaging Samples**: how many readings are averaged. More samples make a
   steadier number; fewer make the device feel quicker.
@@ -1319,7 +1319,7 @@ old ones for that paper. You do not need to clear anything first.
 
 Calibrate again if:
 
-- you change the enlarger, lens or aperture you print at;
+- you change the enlarger or lamp;
 - you change the paper's developer or dilution significantly;
 - the prints are consistently off by a fixed factor and a trim no longer covers it;
 - you replace the sensor.
@@ -1362,21 +1362,7 @@ usual height and no contrast filter.
    read about **2.50 lux**, and the Exposure tab should show **12.0 s**. That is the
    check that the calibration is good.
 
-### Example 2 — recalibrating after a developer change
-
-You mix a new developer and the same paper now prints darker at the same time.
-
-1. The light reading is still **2.50 lux**.
-2. The test strip says the correct midtone is now **9.0 s**, not 12.0 s.
-3. Enter **2.50** and **9.0**. The constant becomes **22.5 lux-seconds**.
-4. The paper is now calibrated for this developer. The old value is overwritten;
-   there is nothing to clear first.
-
-The constant changed because the paper/developer combination changed. That is
-expected. If only the enlarger height or aperture changed, the light reading changes
-instead, and the constant should stay close to the old value.
-
-### Example 3 — a fixed-grade paper
+### Example 2 — a fixed-grade paper
 
 You are printing on **FOMA FOMASPEED Normal**, which has one contrast grade.
 
@@ -1389,7 +1375,7 @@ You are printing on **FOMA FOMASPEED Normal**, which has one contrast grade.
 The procedure is the same as for a variable-contrast paper. The only difference is
 that there is no grade to choose.
 
-### Example 4 — a second paper from a reference
+### Example 3 — a second paper from a reference
 
 You have already calibrated **Ilford MG FB Classic** at **1.42 lux** and **8.8 s**.
 You want a starting point for **FOMA FOMABROM Variant**.
@@ -1403,7 +1389,7 @@ You want a starting point for **FOMA FOMABROM Variant**.
 This is a starting point, not a measurement. Make a real test strip before you trust
 it for critical work.
 
-### Example 5 — no strip looks right
+### Example 4 — no strip looks right
 
 The 12-second strip is too dark and the 8-second strip is too light.
 
@@ -1447,18 +1433,20 @@ The **Filter Brand** list has **nine** entries:
 
 | Brand | Grade names you may see |
 |---|---|
-| **Ilford** | 00, 0, 1, 2, 3, 4, 5 |
+| **Ilford** | 00, 0, ½, 1, 1½, 2, 2½, 3, 3½, 4, 4½, 5 |
 | **FOMA** | Y, M, and Special variants |
-| **AGFA** | 00–5 |
-| **KODAK** | 00–5 |
-| **DURST** | 00–5 |
-| **MEOPTA** | 00–5 |
-| **BESELER** | 00–5 |
-| **OMEGA/CHROMEGA** | 00–5 |
-| **DE VERE** | 00–5 |
+| **AGFA** | 0–5 (Foma papers only) |
+| **KODAK** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **DURST** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **MEOPTA** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **BESELER** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **OMEGA/CHROMEGA** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **DE VERE** | 0–5; 00–5 in ½ steps on Ilford papers |
 
-The exact grades offered depend on the paper and the brand. If a grade is not
-available for the selected paper, it does not appear in the list.
+The half grades (½, 1½, 2½, 3½, 4½) are an Ilford-paper feature. Foma papers
+keep the whole-grade lists, because the Foma datasheets publish only whole
+grades. The exact grades offered depend on the paper and the brand. If a grade
+is not available for the selected paper, it does not appear in the list.
 
 ## 11.3 Adding your own papers
 
@@ -1550,7 +1538,9 @@ The device uses short messages because the screen is small. Here is the full lis
 | `dark calib... n/24` | Sensor status | Dark calibration in progress | Wait |
 | `dark offsets set (24)` | Sensor status | Dark calibration complete | — |
 | `dark calib failed` | Sensor status | Light reached the sensor during calibration | Repeat in total darkness |
-| `gain calib... phase 1/2` | Sensor status | Light calibration, first phase | Wait for the prompt |
+| `gain calib... phase 1/2 n/4` | Sensor status | Light calibration, first phase; n gain stages measured | Wait for the prompt |
+| `gain calib... phase 2/2 n/4` | Sensor status | Light calibration, dim-light phase | Wait for `gain cal set` |
+| `gain cal already running` | Sensor status | **Calibrate Light** pressed during a calibration | Wait for the running one to finish |
 | `gain cal set` | Sensor status | Light calibration complete | — |
 | `gain cal failed - adjust light` | Sensor status | The light level was outside the usable range | Adjust the enlarger and repeat |
 | `- moved` | Sensor status | The light changed during calibration | Keep the light steady and repeat |
@@ -1615,7 +1605,7 @@ The **Start** tab also shows a QR code for the project page. The address is
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Every print is 2× too light or too dark | Enlarger height or aperture differs from calibration | Recalibrate the paper at the height/aperture you print at |
+| Every print is 2× too light or too dark, after moving the head or the aperture | The time is stale — it belongs to the setting before the change | Press **Measure LUX** again. Aperture and head height never need a new paper calibration |
 | Every print is 2× too light or too dark, at the same setup | Gain stages uncalibrated | Run **Calibrate Light** |
 | Readings disagree when you change gain | Gain stages uncalibrated | Run **Calibrate Light** |
 | One paper is off, others are fine | That paper's calibration | Recalibrate that paper |
@@ -1723,7 +1713,7 @@ The firmware version is **v1.0**. You can see it:
 | Calibration Lux / Time | 0.00–99.99 | — |
 | Sensor Averaging Samples | 1–16 | 5 |
 | Sensor Gain | Auto, LOW, MED, HIGH, MAX | Auto |
-| Intergration Time | 100–600 ms | 200 ms |
+| Integration Time | 100–600 ms | 200 ms |
 | Brightness | 1–100 | — |
 | Grid width | 2–40 | — |
 | Grid height | 2–30 | — |
@@ -1822,7 +1812,7 @@ The firmware version is **v1.0**. You can see it:
 | **Help Center** | Help screen |
 | **HIGHLIGHTS** | Contrast, Split Grade |
 | **HISTOGRAM** | Virtual Proof |
-| **Intergration Time** | Sidebar |
+| **Integration Time** | Sidebar |
 | **ISO P** | Control Panel → Filter Values |
 | **ISO R** | Control Panel → Filter Values; Virtual Proof readout |
 | **ISO R Range** | Control Panel → Paper & Filter Editor |

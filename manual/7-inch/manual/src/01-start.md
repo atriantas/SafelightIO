@@ -199,7 +199,7 @@ At the bottom of the sidebar the device shows **SafelightIO v.1.0**. This is the
 firmware version; it is also on the splash screen and in the Help Center.
 
 > [!NOTE] The screenshots are dim by design
-> The device uses a dim red-on-black screen to protect your night vision. The
+> The device uses a dim red-on-black screen. The
 > screenshots in this manual reproduce that look; they can seem darker on paper than
 > the screen does in a darkroom. They were taken before a reading, so values that have
 > no measurement yet show `--`.
@@ -227,13 +227,8 @@ full reference is chapter 8; in short:
 - **Battery** and **Brightness** at the top.
 - **Filter Brand**, **Paper Brand**, **Paper Type**.
 - **Calibration Lux Value**, **Calibration Time Value**.
-- **Sensor Averaging Samples**, **Sensor Gain**, **Intergration Time**.
+- **Sensor Averaging Samples**, **Sensor Gain**, **Integration Time**.
 - **SafelightIO v.1.0** and the **Help** button at the bottom.
-
-> [!NOTE] The device spells one label “Intergration Time”
-> The correct spelling is *Integration Time*. The manual uses the correct spelling
-> in prose and quotes **Intergration Time** when it refers to the on-screen label,
-> so you can find it on the device.
 
 ## 2.3 Common actions
 
@@ -408,5 +403,6 @@ and its own trims.
 will not get a time. The tab shows `calibrate` until the paper is calibrated.
 
 **The time looks wrong by exactly 2×.** Check that you measured the zone you think
-you did, and that the enlarger height and aperture match the calibration. If they
-do, run **Calibrate Light** again.
+you did, and that you pressed **Measure LUX** after your last change of aperture or
+head height — the time belongs to the reading, not to the current setting. If both
+are right, run **Calibrate Light** again.

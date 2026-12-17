@@ -12,6 +12,10 @@ The dongle compares them and answers with a time and a suggested grade. The two
 readings are stored on the dongle; changing paper or grade asks the dongle to
 re-price the same two readings, so you do not have to go back to the easel.
 
+Take the contrast filter out of the light path before measuring (or set a
+colour head to zero filtration). The meter adds the filter for the grade it
+recommends; a filter left in the light path would be counted twice.
+
 ## 4.2 The screen
 
 ![Contrast: Time and Grade, the two spots, and the trims](manual/figures/screen-contrast.png)
@@ -32,7 +36,8 @@ third, it shrinks just enough instead of pushing the rest of the screen down.
 
 ![Contrast: two readings produce a time and a grade](manual/figures/fig-contrast-flow.svg)
 
-1. Confirm the paper and filter brand.
+1. Confirm the paper and filter brand, and take the contrast filter out of the
+   light path (colour head at zero).
 2. Tap **Measure** on **Highlights** and meter the dim spot.
 3. Tap **Measure** on **Shadows** and meter the bright spot.
 4. Read **Time** and **Grade** in the answer well.
@@ -86,7 +91,9 @@ fitted size. If you see a difference, the app is not the current build.
 
 A split-grade print uses two exposures through two filters: a **soft** leg for
 the highlights and a **hard** leg for the shadows. The dongle measures the same
-two spots as Contrast and answers with a soft time and a hard time.
+two spots as Contrast and answers with a soft time and a hard time. Measure
+with no filter in the light path (colour head at zero): the meter adds each
+leg's filter factor itself.
 
 ## 5.2 The screen
 
@@ -103,7 +110,8 @@ to the ladder's centre together with the four trims.
 
 ## 5.3 Step by step
 
-1. Choose the paper and brand.
+1. Choose the paper and brand, and take the contrast filter out of the light
+   path (colour head at zero).
 2. Meter the dim spot as **Highlights**.
 3. Meter the bright spot as **Shadows**.
 4. Read **Soft** and **Hard**.
@@ -188,7 +196,8 @@ this chapter.
 
 1. Choose the paper and filter brand.
 2. Open **Proof**.
-3. Set **Columns** and **Rows**; 3 × 3 is a good first proof.
+3. Set **Columns** and **Rows**; 3 × 3 is a good first proof. The range is 2–40
+   columns by 2–30 rows; the web page caps the grid at 25 × 25 (chapter 2.6).
 4. Tap **Start scan**. The dongle measures each cell in turn.
 5. If you scan by hand, move the sensor to the next cell and tap the action
    again. The app names the next cell.

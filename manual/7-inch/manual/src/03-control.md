@@ -20,8 +20,8 @@ sections in two columns:
 
 This section changes the numbers the meter uses for a **paper + filter grade**
 combination. It is for advanced users; the built-in data is good enough for most
-printing. Edits survive a power cycle: they are written to `SETTINGS.TXT` when a
-card is inserted, and to internal flash when there is no card.
+printing. Edits survive a power cycle: they are written to the card's settings
+slots when a card is inserted, and to internal flash when there is no card.
 
 | Element | What it is | What to do |
 |---|---|---|
@@ -130,8 +130,8 @@ Session** leaves the selected paper's trims unchanged.
 
 ### Calibrate Dark
 
-1. Put the sensor in **total darkness** — cap it, or close the enlarger and turn off
-   all light.
+1. Put the sensor in **total darkness** — close the enlarger and turn off all
+   light.
 2. Press **Calibrate Dark**.
 3. The device sweeps 24 combinations of gain and integration time. It shows
    `dark calib... n/24` while it works; at the slowest settings this takes a few
@@ -144,9 +144,13 @@ Session** leaves the selected paper's trims unchanged.
 1. Put the sensor in **steady enlarger light** — no negative, lens open, lamp warmed
    up. Use a mid-range light level, not the brightest the enlarger can produce.
 2. Press **Calibrate Light**. The device starts phase 1 and shows
-   `gain calib... phase 1/2`.
+   `gain calib... phase 1/2 0/4`, counting up as it measures the four gain
+   stages one at a time. Each stage takes a few seconds; the screen stays dimmed
+   for the phase (the backlight would disturb the reading) but the meter keeps
+   running and the count keeps updating.
 3. When it asks, dim the light by about **four stops** (close the aperture or use a
-   neutral density filter) and choose **Yes**.
+   neutral density filter) and choose **Yes**. Phase 2 counts `gain calib...
+   phase 2/2 0/4` the same way.
 4. Wait for `gain cal set`. If it says `gain cal failed - adjust light`, the level
    was too high or too low; adjust and repeat.
 5. The result is stored. If the light moved during the calibration, it reports
@@ -171,7 +175,7 @@ top to bottom the panels hold:
 - battery and **Brightness**;
 - **Filter Brand**, **Paper Brand** and **Paper Type**;
 - **Calibration Lux Value** and **Calibration Time Value**;
-- **Sensor Averaging Samples**, **Sensor Gain** and **Intergration Time**;
+- **Sensor Averaging Samples**, **Sensor Gain** and **Integration Time**;
 - the battery status line, the version and **Help**.
 
 ![The real Settings sidebar](manual/figures/screen-sidebar.png)
@@ -187,7 +191,7 @@ top to bottom the panels hold:
 | **Calibration Time Value** | The exposure time that produced the good test strip | 0.00–99.99 | Enter it during paper calibration |
 | **Sensor Averaging Samples** | How many readings are averaged per measurement | 1–16, default 5 | Raise for dim or flickering light; lower for speed |
 | **Sensor Gain** | Sensitivity stage | Auto, LOW, MED, HIGH, MAX; default Auto | Leave on Auto unless you need a fixed stage |
-| **Intergration Time** | How long each sensor reading lasts | 100–600 ms, default 200 | Longer is quieter and slower; shorter is faster |
+| **Integration Time** | How long each sensor reading lasts | 100–600 ms, default 200 | Longer is quieter and slower; shorter is faster |
 | **SafelightIO v.1.0** | Firmware version | — | Use it when checking an update |
 | **Help** | Opens the Help Center | — | Quick reference on the device |
 
@@ -213,7 +217,7 @@ These three controls trade speed against noise:
   light is bright enough. A fixed stage is useful when you want repeatable readings
   and you know the light level; if a fixed stage saturates, the reading shows
   `error`.
-- **Intergration Time**: the length of one reading. Longer readings collect more
+- **Integration Time**: the length of one reading. Longer readings collect more
   light and are less noisy; shorter readings make a proof scan faster.
 - **Sensor Averaging Samples**: how many readings are averaged. More samples make a
   steadier number; fewer make the device feel quicker.
@@ -230,22 +234,66 @@ paper's constant. You only touch them during calibration (chapter 10).
 ## 8.4 Battery, charging and power
 
 The battery bar is red and updates every five seconds. The device has no charger
-status pin, so it infers charging from the battery voltage:
+status pin and cannot sense USB power directly, so it infers the charge state
+from the battery voltage plus whether a USB host is talking to it:
 
 | Display | Meaning |
 |---|---|
-| **Discharging** + percentage | Running on the battery |
-| **Charging...** (bar hidden) | USB-C connected; the device is charging |
-| **Fully charged** | The cell has reached the charger's top voltage |
+| **Discharging** + percentage | Confirmed on the battery — the only numeric claim the device makes |
+| **Charging...** (bar hidden) | There is evidence of USB power: a host enumerated, a load step at plug-in, or a sustained rise |
+| **Fully charged** | The cell reached the charger's top voltage |
+| **Dim bar, no text** | The charge state cannot be confirmed; the bar shows the highest the level can be |
 | **Battery absent** (grey, empty) | No battery detected; USB-C power only |
 | **Battery low** | About 10% or less; charge now |
 
 Notes:
 
-- **Battery low** replaces the bar when the charge reaches about 10%. The device has
-  no sleep mode, so the warning stays visible until you charge it.
-- **Charging...** can stay on after the battery is effectively full, because some
-  chargers stop just below the top voltage the device looks for. This is normal.
+- **The percentage is only shown when the device is sure it is discharging.**
+  While charging, the terminal voltage sits above the true cell voltage, so a
+  percentage would read high; the state is shown instead of a number you cannot
+  trust.
+- **At power-on the bar shows the level stored on the card** — the number the
+  device was showing when it was last used. Starting the device loads the card
+  and draws the screen, which pulls this cell's voltage down by up to half a
+  volt, so the first readings are not the level; the stored number holds the
+  bar until the first measurement is ready. With no stored level (a fresh
+  card) the bar stays empty until then.
+- **The level updates once every five minutes**, and what it updates to is the
+  median of the previous ten minutes of readings. Between updates the bar does
+  not move at all. At the same charge this cell's loaded voltage can differ by
+  twenty points depending on what it was doing a moment earlier, so the middle
+  of a long window is a far better answer than the latest number. The same
+  five-minute update writes the new level to the card, so a power cut loses at
+  most one update.
+- **On the battery the level can only fall.** Without a charger no charge can
+  arrive, so an update that reads higher than the bar is the cell recovering
+  while it rests, and the bar keeps its lower value. The one exception is a
+  jump of more than twenty-five points: that is not the pack, it is a stored
+  value that was wrong, and the bar takes the measurement instead.
+- **The level and any running full-charge hold are remembered across restarts**
+  (in `BATT.TXT` on the card). Restarting the device cannot change the charge,
+  even though the cell's voltage moves as it rests, so the bar resumes where
+  it was: it may fall, it does not jump up, and a hold that was still running
+  continues instead of ending at the power cut. Charging clears the memory, so
+  a pack charged while the device is running reads normally afterwards. If the
+  pack is charged while the device is switched off, the remembered value is
+  stale until the charger is connected once with the device on.
+- **A dim bar with no text** means the evidence is ambiguous — typically a
+  charger that never enumerates (a plain wall charger), or an unplug that
+  happened while the screen was dim. It clears itself within about ten minutes.
+- **Charging** needs evidence: a USB host (a computer), a load step at plug-in,
+  or a sustained rise. A high resting voltage alone is not enough, because a
+  full cell at rest reads the same as one on a charger — believing it was the
+  old "Charging..." with no cable attached.
+- **Unplugging a full battery** leaves the bar full for ten minutes: the cell's
+  surface charge collapses in that window, and the voltage gauge would
+  otherwise report a drop that was never spent. After that the bar follows the
+  real level. Both charge-state labels, **Charging...** and **Fully charged**,
+  are red like the bar itself.
+- **Battery low** replaces the bar when the charge has read about 10% or less
+  for two readings in a row, and clears above 13%, so neither a single bad
+  reading nor a plug/unplug flicker can raise it. The device has no sleep mode,
+  so the warning stays visible until you charge it.
 - The bar is voltage-based. Under a heavy load it can sag; a bar that looks empty
   while the device still runs is not necessarily a dead battery.
 - Charge with USB-C. The battery is protected; unplug when you are done printing.
@@ -264,8 +312,7 @@ The meter can keep its data in two places:
 
 | File | Where | What it is |
 |---|---|---|
-| `SETTINGS.TXT` | SD card | The settings file |
-| `SETTINGS.BAK` | SD card | The previous settings file |
+| `SETTINGS.A`, `SETTINGS.B` | SD card | The two settings slots — the newest valid one is used |
 | `PAPERS.CSV` | SD card | Custom paper definitions |
 | `BACKUP.TXT` | SD card | A readable backup of the settings |
 | `SESSION1.CSV` … `SESSION8.CSV` | SD card | One saved session per slot |
@@ -279,9 +326,24 @@ The meter can keep its data in two places:
   device, not on the card.
 - Settings changes are flushed about half a second after the last edit. If you cut
   power immediately after a change, the last change may be lost.
-- With a card inserted, the device also keeps `SETTINGS.TXT` on the card. On first
-  boot with a card it copies the current settings to the card. If the card is
-  removed, the device falls back to flash.
+- **Powering off:** the status line says `SD: saving...` while a change is still
+  waiting to be written, and returns to `SD: settings.txt` once it is safe. Wait
+  for the plain status before switching off — that is the whole "safe to unplug"
+  discipline. With no card the same rule applies to the flash write
+  (`flash: saving...`).
+- Below about 0% charge the device stops starting new writes and the status line
+  says `SD: low battery - not saving`. A write on a nearly flat pack is what turns
+  a dying battery into a power cut in the middle of a sector, and that is how a
+  card gets damaged. Charge it; the pending change is written as soon as power is
+  available again.
+- With a card inserted, the device keeps its settings on the card. On first boot
+  with a card it copies the current settings to the card. If the card is removed,
+  the device falls back to flash.
+- The settings are written to **two slots** (`SETTINGS.A` and `SETTINGS.B`),
+  alternately, each with a generation number and a checksum. A power cut during a
+  save can therefore only damage the slot being written; the other one still holds
+  the previous save, and it is the one that loads. You lose at most the last
+  change — never the whole file.
 - A card inserted **while the device is running** is not used until the next
   reboot, because the device cannot tell whether the card or the current session
   holds the newer settings. The status line says `SD card found - reboot to
@@ -289,6 +351,13 @@ The meter can keep its data in two places:
 - Removing the card is not detected instantly; the sidebar can still say
   `SD: settings.txt` until the next save fails. If a save fails, reinsert the card
   and try again.
+- At boot the device tries the card at its full speed first and then at slower
+  speeds. A card that is healthy but marginal at full speed still mounts — file
+  access is simply slower — instead of failing and falling back to flash.
+- A file that cannot be **read** is not treated as a damaged file. If a settings
+  slot cannot be read, the device leaves the card exactly as it is, uses internal
+  flash for that session, and tries again at the next boot. It only rewrites a slot
+  that was read successfully and then rejected as invalid settings.
 
 ## 9.2 Sessions
 
@@ -403,7 +472,7 @@ old ones for that paper. You do not need to clear anything first.
 
 Calibrate again if:
 
-- you change the enlarger, lens or aperture you print at;
+- you change the enlarger or lamp;
 - you change the paper's developer or dilution significantly;
 - the prints are consistently off by a fixed factor and a trim no longer covers it;
 - you replace the sensor.
@@ -446,21 +515,7 @@ usual height and no contrast filter.
    read about **2.50 lux**, and the Exposure tab should show **12.0 s**. That is the
    check that the calibration is good.
 
-### Example 2 — recalibrating after a developer change
-
-You mix a new developer and the same paper now prints darker at the same time.
-
-1. The light reading is still **2.50 lux**.
-2. The test strip says the correct midtone is now **9.0 s**, not 12.0 s.
-3. Enter **2.50** and **9.0**. The constant becomes **22.5 lux-seconds**.
-4. The paper is now calibrated for this developer. The old value is overwritten;
-   there is nothing to clear first.
-
-The constant changed because the paper/developer combination changed. That is
-expected. If only the enlarger height or aperture changed, the light reading changes
-instead, and the constant should stay close to the old value.
-
-### Example 3 — a fixed-grade paper
+### Example 2 — a fixed-grade paper
 
 You are printing on **FOMA FOMASPEED Normal**, which has one contrast grade.
 
@@ -473,7 +528,7 @@ You are printing on **FOMA FOMASPEED Normal**, which has one contrast grade.
 The procedure is the same as for a variable-contrast paper. The only difference is
 that there is no grade to choose.
 
-### Example 4 — a second paper from a reference
+### Example 3 — a second paper from a reference
 
 You have already calibrated **Ilford MG FB Classic** at **1.42 lux** and **8.8 s**.
 You want a starting point for **FOMA FOMABROM Variant**.
@@ -487,7 +542,7 @@ You want a starting point for **FOMA FOMABROM Variant**.
 This is a starting point, not a measurement. Make a real test strip before you trust
 it for critical work.
 
-### Example 5 — no strip looks right
+### Example 4 — no strip looks right
 
 The 12-second strip is too dark and the 8-second strip is too light.
 
@@ -531,18 +586,20 @@ The **Filter Brand** list has **nine** entries:
 
 | Brand | Grade names you may see |
 |---|---|
-| **Ilford** | 00, 0, 1, 2, 3, 4, 5 |
+| **Ilford** | 00, 0, ½, 1, 1½, 2, 2½, 3, 3½, 4, 4½, 5 |
 | **FOMA** | Y, M, and Special variants |
-| **AGFA** | 00–5 |
-| **KODAK** | 00–5 |
-| **DURST** | 00–5 |
-| **MEOPTA** | 00–5 |
-| **BESELER** | 00–5 |
-| **OMEGA/CHROMEGA** | 00–5 |
-| **DE VERE** | 00–5 |
+| **AGFA** | 0–5 (Foma papers only) |
+| **KODAK** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **DURST** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **MEOPTA** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **BESELER** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **OMEGA/CHROMEGA** | 0–5; 00–5 in ½ steps on Ilford papers |
+| **DE VERE** | 0–5; 00–5 in ½ steps on Ilford papers |
 
-The exact grades offered depend on the paper and the brand. If a grade is not
-available for the selected paper, it does not appear in the list.
+The half grades (½, 1½, 2½, 3½, 4½) are an Ilford-paper feature. Foma papers
+keep the whole-grade lists, because the Foma datasheets publish only whole
+grades. The exact grades offered depend on the paper and the brand. If a grade
+is not available for the selected paper, it does not appear in the list.
 
 ## 11.3 Adding your own papers
 

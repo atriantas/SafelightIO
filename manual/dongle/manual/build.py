@@ -713,14 +713,14 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SafelightIO Dongle — User Manual</title>
-<meta name="description" content="Illustrated user manual for the SafelightIO USB dongle and Android app, firmware 0.11 and later.">
+<meta name="description" content="Illustrated user manual for the SafelightIO USB / Wi-Fi dongle, Android app and web app, firmware 1.1 and later.">
 <style>{CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the manual</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top"><img src="{logo}" alt="SafelightIO"><small>Dongle manual · firmware 0.11+</small></a>
+    <a class="brand" href="#top"><img src="{logo}" alt="SafelightIO"><small>Dongle manual · firmware 1.1+</small></a>
     <span class="spacer"></span>
     <button class="tool" id="search-open" type="button" aria-label="Search the manual">Search</button>
     <button class="tool" id="theme" type="button">Darkroom</button>
@@ -731,14 +731,14 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
 <section class="hero" id="top">
   <div class="hero-inner">
     <div>
-      <div class="eyebrow">Firmware 0.11+ · First edition</div>
+      <div class="eyebrow">Firmware 1.1+ · Second edition</div>
       <h1>Safelight<span>IO</span><br><em style="font-size:.55em;color:#E8D8C9">The dongle, explained</em></h1>
-      <p class="sub">From the first USB connection to a finished print: the dongle, the Android app, every control and every setting, in plain language.</p>
-      <div class="meta"><span class="chip">USB dongle + Android app</span><span class="chip">Five tools</span><span class="chip">Every control explained</span></div>
+      <p class="sub">From the first connection to a finished print: the dongle, the Android app and the web page, every control and every setting, in plain language.</p>
+      <div class="meta"><span class="chip">USB / Wi-Fi dongle</span><span class="chip">Android app + web page</span><span class="chip">Five tools</span><span class="chip">Every control explained</span></div>
     </div>
     <figure class="photo">
       <img src="{photo}" alt="The SafelightIO Exposure screen in the Android app">
-      <figcaption>The phone is the dongle’s screen. The app is shown at darkroom brightness; the labels match firmware 0.11 and later.</figcaption>
+      <figcaption>The phone is the dongle’s screen — the Android app over USB, or the web page over Wi-Fi. The screenshots show the app with the screen turned down low; the labels match firmware 1.1 and later.</figcaption>
     </figure>
   </div>
 </section>
@@ -749,7 +749,7 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
   </main>
 </div>
 <footer class="footer">
-  <span>SafelightIO Dongle · Firmware 0.11+ · First edition, November 2026</span>
+  <span>SafelightIO Dongle · Firmware 1.1+ · Second edition, December 2026</span>
   <span><a href="{pdf_href}">Download the print edition (PDF)</a> · <a href="#top">Back to top</a></span>
 </footer>
 <button class="backtop" id="backtop" type="button" aria-label="Back to top">↑</button>
@@ -867,13 +867,13 @@ def _draw_cover(page, fonts: dict, logo: Path):
     names = _register_fonts(page, fonts)
     if logo.exists():
         page.insert_image(pymupdf.Rect(54, 52, 294, 97), filename=str(logo))
-    page.insert_text((54, 146), "DONGLE MANUAL  ·  FIRMWARE 0.11+", fontsize=8.5,
+    page.insert_text((54, 146), "DONGLE MANUAL  ·  FIRMWARE 1.1+", fontsize=8.5,
                      fontname=names.get("bodyb", "helv"), color=(0.95, 0.64, 0.23))
     page.insert_text((54, 218), "The dongle", fontsize=35,
                      fontname=names.get("displayb", "times-bold"), color=(0.957, 0.91, 0.84))
     page.insert_text((54, 258), "explained", fontsize=35,
                      fontname=names.get("displayb", "times-bold"), color=(0.91, 0.45, 0.05))
-    page.insert_text((54, 300), "From the first USB connection to a finished print.", fontsize=11.5,
+    page.insert_text((54, 300), "From the first connection to a finished print.", fontsize=11.5,
                      fontname=names.get("body", "helv"), color=(0.86, 0.78, 0.70))
     page.draw_line((54, 325), (134, 325), color=(0.91, 0.45, 0.05), width=2)
 
@@ -901,7 +901,7 @@ def _draw_cover(page, fonts: dict, logo: Path):
         page.insert_text((54, 578 + index * 19), line, fontsize=9.2,
                          fontname=names.get("body", "helv"), color=(0.22, 0.20, 0.18))
     page.draw_line((54, 780), (541, 780), color=(0.85, 0.81, 0.76), width=0.6)
-    page.insert_text((54, 800), "First edition  ·  November 2026  ·  Firmware 0.11+", fontsize=8,
+    page.insert_text((54, 800), "Second edition  ·  December 2026  ·  Firmware 1.1+", fontsize=8,
                      fontname=names.get("body", "helv"), color=(0.42, 0.38, 0.34))
     if BLACK_LOGO.exists():
         page.insert_image(pymupdf.Rect(541 - 84, 788, 541, 804), filename=str(BLACK_LOGO))
@@ -1024,7 +1024,7 @@ def build_pdf(front: list[Block], body: list[Block]) -> None:
     final.set_metadata({
         "title": "SafelightIO Dongle - User Manual",
         "author": "SafelightIO",
-        "subject": "Darkroom exposure meter dongle, firmware 0.11 and later",
+        "subject": "Darkroom exposure meter dongle, Android app and web page, firmware 1.1 and later",
         "keywords": "darkroom, enlarger, exposure, contrast, split grade, virtual proof",
         "creator": "SafelightIO manual build",
         "producer": "PyMuPDF",

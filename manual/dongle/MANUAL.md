@@ -1,6 +1,6 @@
 # SafelightIO Dongle — User Manual
 
-**USB darkroom exposure meter · Android app · Firmware 0.11 and later · First edition, November 2026**
+**USB / Wi-Fi darkroom exposure meter · Android app and web app · Firmware 1.1 and later · Second edition, December 2026**
 
 > [!IDEA] The one idea
 > The meter measures the light on your easel and turns it into a printing time:
@@ -10,8 +10,10 @@
 
 ![The Exposure screen in the SafelightIO Android app](manual/figures/hero-app.png)
 
-*The phone is the dongle's screen. The screenshots in this manual show the app
-at its darkroom brightness; the labels match the current app and firmware 0.11.*
+*The phone is the dongle's screen — the Android app over USB, or the page in
+your phone's browser over the dongle's Wi-Fi. The screenshots show the Android
+app with the screen turned down low; the controls are the same on both, and
+the labels match firmware 1.1.*
 
 ## How to use this manual
 
@@ -20,17 +22,19 @@ There are three ways in:
 | If you want to… | Start at |
 |---|---|
 | Connect the dongle and make a first print | **1. Start here** |
+| Use the dongle from an iPhone or any browser | **1.4 Two ways to use the dongle** |
 | Look up one control you can see on screen | **15. Reference → Index of controls** |
 | Fix a problem | **13. Messages and troubleshooting** |
 
-The manual follows the product: first the dongle and the app shell, then the five
+The manual follows the product: first the dongle and its screens, then the five
 tools, then Setup and the jobs that need several steps (paper calibration,
 files, firmware updates).
 
 **Words in this manual.** A **control** is something you tap, drag or type into.
-A **readout** is a number or message the app shows you. Names printed in
-**bold** match the labels on screen. The dongle has no display: every screen in
-this manual is on the Android phone.
+A **readout** is a number or message the screen shows you. Names printed in
+**bold** match the labels on screen. The dongle has no display: the **app** is
+the Android app over USB, and the **page** is the dongle's web page in a phone
+browser over Wi-Fi. Both show the same tools and the same words.
 
 > [!TIP] Reading in the darkroom
 > The HTML edition (open `MANUAL.html` in a browser) has a **Darkroom** button
@@ -39,27 +43,29 @@ this manual is on the Android phone.
 
 > [!NOTE] The dongle owns the data
 > The paper catalogue, the calibration, the filter brand and grade, the trims
-> and the session settings live on the dongle. The app reads them on every
-> connection. There is no bundled paper list in the app, and no file is loaded
-> at launch. If the app says **Connect the meter to list papers**, the paper
-> list is simply not available until the dongle answers.
+> and the session settings live on the dongle. Both screens read them on every
+> connection. There is no bundled paper list in the app or the page, and no
+> file is loaded at launch. If the app says **Connect the meter to list
+> papers**, the paper list is simply not available until the dongle answers.
+> The Wi-Fi network name and password live on the dongle as well; custom
+> papers you add live on the phone or in the browser (chapter 8.4).
 
 ## Contents
 
 1. **Start here** — what the dongle does, the first session, the five tools
-2. **The app at a glance** — top bar, selection bar, sheet, Setup, connection
+2. **The screen at a glance** — Android app and web page, top bar, selection bar, sheet, Setup, connection, Wi-Fi
 3. **Exposure** — zone, measure, time, grade and burn
 4. **Contrast** — two readings, one time and a suggested grade
 5. **Split Grade** — a soft leg and a hard leg, added together
 6. **Virtual Proof** — preview the print and check the enlarger's evenness
-7. **Setup** — Meter, Paper & filter, Calibration, Sensor, Help and About
-8. **Tools & data** — paper editor, estimate and backups
+7. **Setup** — Meter, Wi-Fi network, Paper & filter, Custom papers, Calibration, Sensor, Help and About
+8. **Tools & data** — paper editor, estimate, backups and custom papers
 9. **Saving, loading and storage** — settings, sessions, phone files and dongle memory
 10. **Calibrating a paper** — the one-time job that makes the times accurate
-11. **The paper and filter database** — what the dongle holds and how to add a paper
+11. **The paper and filter database** — what the dongle holds, editing a paper, and adding your own
 12. **Filter factors** — why a filter costs time, and how to measure yours
-13. **Messages and troubleshooting** — what the app is telling you
-14. **Firmware updates** — 1200-baud touch, UF2, and what to do if it fails
+13. **Messages and troubleshooting** — what the screen is telling you
+14. **Firmware updates** — the USB update page, sealed units and what to do if it fails
 15. **Reference** — ranges, defaults, glossary, index and cheat sheet
 
 ---
@@ -68,24 +74,29 @@ this manual is on the Android phone.
 
 ## 1.1 What the dongle does
 
-The SafelightIO dongle is a small USB-C light meter. One end plugs into the
-phone; the other end carries the light sensor. It measures the light on the
-easel and works out how long to expose the paper.
+The SafelightIO dongle is a small USB-C and Wi-Fi light meter. One end carries
+the light sensor. It measures the light on the easel and works out how long to
+expose the paper. The current board is the **ESP32-S3 Zero** (8 MB flash,
+2 MB PSRAM).
 
 It is the same metering engine as the 7-inch SafelightIO, without the screen.
 The dongle has:
 
 - the TSL2591 light sensor and its dark/light calibration;
-- the RP2350 processor running the same exposure, contrast and split-grade
-  arithmetic;
-- the paper catalogue, the filter brands and grades, and the paper constants;
+- the ESP32-S3 processor running the same exposure, contrast, split-grade and
+  proof arithmetic;
+- the paper catalogue, the filter brands and grades, the paper constants and
+  the per-paper overrides;
 - the per-paper trims and burn records;
-- USB-C, which carries both power and the text protocol.
+- USB-C, carrying power, the Android app's link and firmware updates;
+- a Wi-Fi access point with a built-in web page: the same tools in any phone's
+  browser, iPhone included.
 
-It has **no display, no battery and no BOOTSEL button**. The phone supplies the
-screen, the keyboard and the touch input. The dongle supplies the measurement.
-A computer is not needed to use the meter; a computer is needed only for a
-firmware update.
+It has **no display and no battery**. The phone supplies the screen, the
+keyboard and the touch input; the dongle supplies the measurement. A computer is
+not needed to use the meter; a computer is needed only for a firmware update.
+A shipped unit is **sealed** (it runs only signed firmware and its flash cannot
+be read out) and carries its own **identity**, which the Android app checks.
 
 ![The dongle is the meter; the phone is the screen](manual/figures/fig-device-map.svg)
 
@@ -96,16 +107,29 @@ your paper and developer do with that light. The **paper calibration** is the
 bridge: one test strip gives the dongle two numbers, and it multiplies them
 to get the paper's constant.
 
-After that, the answer is just multiplication. The dongle does it; the app shows
-it. The phone never does the metering arithmetic and never needs a network
-connection.
+After that, the answer is just multiplication. The dongle does it; the screen
+shows it. The phone never does the metering arithmetic, and the dongle never
+needs an internet connection.
 
 ## 1.3 What you need
 
-- An Android phone with USB-C and USB host (OTG) support.
-- The SafelightIO Android app installed on the phone.
-- The SafelightIO dongle.
-- A USB-C cable or a USB-C OTG adapter that passes data, not just power.
+You need the SafelightIO dongle, your paper and filter brand, and a test strip
+for the paper calibration. Then choose one or both ways to show the screen:
+
+**The Android app (USB-C)**
+
+- an Android phone with USB-C and USB host (OTG) support;
+- the SafelightIO Android app installed on the phone;
+- a USB-C cable or USB-C OTG adapter that passes data, not just power.
+
+**The web page (Wi-Fi)**
+
+- any phone or tablet with a browser — iPhone, iPad or Android;
+- a USB charger or power bank to power the dongle (it has no battery);
+- the dongle's Wi-Fi network: by default **SafelightIO**, password
+  **safelightio**;
+- the page at `http://safelight.local` or `http://192.168.4.1`.
+
 - Your paper, your filter brand and a test strip for the paper calibration.
 - Optional: a computer and a USB cable for firmware updates.
 
@@ -113,32 +137,71 @@ connection.
 > Use a data cable. A charge-only cable can power the dongle but the app will
 > never see it. If the phone offers a USB permission dialog, choose **Allow**.
 
-## 1.4 Your first session
+> [!NOTE] No internet is needed
+> The dongle makes its own Wi-Fi network and serves the page itself. Joining it
+> takes a phone off its home Wi-Fi (and the internet) until you leave the
+> network again. Nothing leaves your darkroom.
+
+## 1.4 Two ways to use the dongle
+
+Both screens read the same dongle: the same paper catalogue, calibrations,
+trims, settings and answers. Use whichever is in reach; swap between them
+without redoing a calibration.
+
+### A. The Android app, over the USB-C cable
+
+1. Plug the dongle into the phone's USB-C port with a data cable (or an OTG
+   adapter).
+2. Android asks whether to allow the app to access the USB device; choose
+   **Allow**.
+3. The top bar moves from **No meter** to **Linking**, then to
+   **Ready · fw 1.1.0** (your version may be newer).
+
+The phone powers the dongle. On some phones the USB mode must be set to
+**File transfer / MTP** or **USB controlled by this device**; the app shows the
+permission dialog either way. **Setup → Meter → Reconnect** reopens the link.
+
+### B. The web page, over the dongle's Wi-Fi
+
+1. Power the dongle from a USB charger or power bank.
+2. On the phone, open the Wi-Fi settings and join the network **SafelightIO**
+   with the password **safelightio** (the defaults; you can change both in the
+   Wi-Fi card, chapter 7.5).
+3. Open `http://safelight.local` or `http://192.168.4.1` in the browser. The
+   link chip at the top goes to **Ready · fw …**.
+4. On an iPhone or iPad, tap **Share → Add to Home Screen** to keep the page
+   as an icon. iOS runs it full screen from there.
+
+No app is needed for the web page, and nothing is installed. The dongle is its
+own web server.
+
+> [!NOTE] The USB host has priority
+> While the Android app holds the USB link (or raised it in the last minute),
+> the page answers **In use by app** and waits: close the app, or unplug the
+> USB cable, then tap the link chip. Pages and assets still load while the page
+> is refused. The Android app keeps working while the page is in use.
+
+## 1.5 Your first session
 
 ![First session: six steps](manual/figures/fig-first-session.svg)
 
 | Step | What you do | Where |
 |---|---|---|
-| 1 | Plug the dongle into the phone | USB-C |
-| 2 | Allow the USB permission | Android dialog |
-| 3 | Choose the filter brand and the paper | **Paper & filter** sheet |
-| 4 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor → Sensor Calibration** |
-| 5 | Calibrate the paper with one test strip | **Setup → Calibration** or **Tools & data → Estimate Calibration** |
-| 6 | Measure the easel and print | **Exposure** |
+| 1 | Connect: USB-C to the phone, or join the dongle's Wi-Fi and open its page | **1.4** |
+| 2 | Choose the filter brand and the paper | **Paper & filter** sheet |
+| 3 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor → Sensor Calibration** |
+| 4 | Calibrate the paper with one test strip | **Setup → Calibration** or **Tools & data → Estimate Calibration** |
+| 5 | Measure the easel and print | **Exposure** |
 
-Steps 4 and 5 are one-time jobs per device and paper. Step 3 is repeated when
-you change paper. Step 6 is the everyday job.
+(With the Android app, allowing the USB permission is part of step 1.)
+Steps 3 and 4 are one-time jobs per device, paper and light source. Step 2 is
+repeated when you change paper. Step 5 is the everyday job.
 
 ### Step 1 — Connect the dongle
 
-Plug the dongle into the phone. Android asks whether to allow the app to access
-the USB device; choose **Allow**. The app's top bar moves from **No meter** to
-**Linking**, then to **Ready · fw 0.11** (your firmware version may be newer).
-
-If the app says **No meter** and no dialog appears, unplug the dongle, check that
-the cable is a data cable, and plug it in again. On some phones the USB mode
-must be set to **File transfer / MTP** or **USB controlled by this device**; the
-app will show the permission dialog either way.
+Use **1.4**: the Android app over USB, or the web page over Wi-Fi. Either way
+the top bar reaches **Ready · fw …** before you go on. If it stays **No meter**,
+chapter 13 has the routes.
 
 ### Step 2 — Choose the paper and filter
 
@@ -185,7 +248,7 @@ make the print.
 > The meter predicts; the strip confirms. If the print is consistently too light
 > or too dark, check the paper calibration before changing the meter's answer.
 
-## 1.5 The five tools at a glance
+## 1.6 The five tools at a glance
 
 | Tool | What it answers | What you do |
 |---|---|---|
@@ -200,7 +263,7 @@ answer yet, the answer area says so and tells you which measurement is missing.
 
 ---
 
-# 2. The app at a glance
+# 2. The screen at a glance
 
 ## 2.1 The shell
 
@@ -221,6 +284,16 @@ Every tool uses the same shell:
 
 The app hides the Android status bar while it is in front. The page background
 runs to the top of the screen, so there is no black strip above the interface.
+
+The **app** (Android, over USB) and the **page** (any browser, over Wi-Fi) share
+this shell, the same tools and the same words. A few details differ:
+
+- On the page the top-right control is the **link chip**: it reads **Linking**,
+  **Ready · fw …**, **No meter** or **In use by app**. Tap it to reconnect.
+- The page has a **full screen** button next to the link chip. On an iPhone,
+  use **Share → Add to Home Screen** for the full-screen view instead.
+- The page follows the phone's browser window; the app follows the Android
+  screen. Both are designed for a phone held in one hand.
 
 ## 2.2 The Paper & filter sheet
 
@@ -250,14 +323,16 @@ Tap **Setup** in the bottom navigation. The index has three groups:
 
 | Group | Pages |
 |---|---|
-| **Device** | **Meter**, **Paper & filter** |
+| **Device** | **Meter**, **Paper & filter**, **Custom papers** |
 | **Calibration** | **Calibration**, **Sensor** |
 | **Work** | **Tools & data**, **Help & messages**, **About** |
 
 The index is not a settings dump. Each row opens a page with one job. The
-**Meter** page reports the connection and firmware; **Paper & filter** opens
-the same sheet as the selection bar; **Calibration** is the paper's two
-numbers; **Sensor** is gain, integration time, averaging and the Sensor Calibration card.
+**Meter** page reports the connection, firmware and per-unit key, and carries
+the **Wi-Fi network** card; **Paper & filter** opens the same sheet as the
+selection bar; **Custom papers** lists the papers you added on this phone;
+**Calibration** is the paper's two numbers; **Sensor** is gain, integration
+time, averaging and the Sensor Calibration card.
 
 ## 2.4 Connecting, reconnecting and the USB permission
 
@@ -267,40 +342,79 @@ again.
 
 | Top bar says | Meaning |
 |---|---|
-| **No meter** | No dongle is attached, or Android has not granted access |
-| **Linking** | The app is opening the port and waiting for `HELLO` |
-| **Ready · fw 0.11** | The dongle answered; the app is reading its catalogue and settings |
-| A short error | The port opened but the dongle did not answer, or the firmware refused |
+| **No meter** | App: no dongle is attached, or Android has not granted access. Page: the phone is not on the dongle's Wi-Fi, or the page could not reach it |
+| **Linking** | The screen is opening the link and waiting for `HELLO` |
+| **Ready · fw 1.1.0** | The dongle answered; the screen is reading its catalogue and settings |
+| **In use by app** | Page only: the Android app holds the USB link |
+| A short error | The link opened but the dongle did not answer, or the firmware refused |
 
-If the state stays on **No meter**, open **Setup → Meter** and use **Reconnect**.
+If the app stays on **No meter**, open **Setup → Meter** and use **Reconnect**.
 If that fails, unplug and replug the dongle. If the phone has a USB mode switch,
 set it to allow the connected device.
+
+If the page says **No meter**, check that the phone is still joined to the
+dongle's Wi-Fi network (its name may have been changed), then tap the link chip
+at the top. If it says **In use by app**, close the Android app or unplug the
+USB cable, then tap the link chip again. If the Wi-Fi card says **Wi-Fi is
+off**, turn the radio back on from the Android app over USB (chapter 7.5).
 
 > [!IMPORTANT] One app, one dongle
 > Close any other app that is holding the USB port. Android gives the port to
 > one app at a time. The SafelightIO app will show **No meter** if another app
-> owns it.
+> owns it. The dongle can still serve its web page while another USB app holds
+> the port; only the app's own link is taken.
 
 ## 2.5 What the dongle keeps and what the phone keeps
 
 The dongle keeps the things that belong to the meter:
 
-- the paper and filter catalogue;
+- the paper and filter catalogue, and the per-paper overrides;
 - the paper calibrations;
 - the filter brand and grade in force;
 - the sensor gain, integration time and averaging;
 - the per-paper trims and burn;
-- the trims and burn the app writes back while you work.
+- the trims and burn the screen writes back while you work;
+- the Wi-Fi network name, password and radio state (in their own store, not in
+  a Settings file);
+- its per-unit identity (in the chip, not in any file).
 
 The phone keeps:
 
-- the app itself;
+- the app itself, or the browser and its current view of the page;
 - the saved settings and session files in the Data Manager;
-- the screen and the reader's current view.
+- the **custom papers** you added — in the app's storage, or in this browser's
+  storage on the page — and the reads they need.
 
-The app is not a copy of the dongle. If you connect the same dongle to another
-phone, the catalogue and calibrations are still there; the files on the old
-phone are not.
+Neither screen is a copy of the dongle. If you connect the same dongle to
+another phone — the app on USB or the page over Wi-Fi — the catalogue,
+calibrations and settings are still there; the custom papers and saved files
+that live on the old phone are not.
+
+## 2.6 The web page in detail
+
+The page is served by the dongle and has the same five tabs — **Exposure**,
+**Contrast**, **Split**, **Proof**, **Setup** — the same **Paper & filter** sheet
+and the same Setup pages as the Android app, including **Tools & data**,
+**Custom papers**, **Help & messages** and **About**.
+
+- **No install needed.** Open the address; on iOS add the page to the Home
+  Screen for a full-screen icon.
+- **Custom papers and saved files** belong to the browser that made them. The
+  page keeps its custom papers in the browser's local storage and downloads
+  settings and sessions as files. The Android app keeps its own copies on the
+  phone. Both send the same content to the dongle, and a settings file saved by
+  one loads in the other.
+- **The proof grid on the page is capped at 25 × 25 cells.** An HTTP reply must
+  fit the server's buffer; the Android app over USB can scan up to 40 × 30.
+- **Save Settings** also saves the Paper & Filter Editor values still pending
+  in the editor. **Load Settings** and **Load Session** show a preview and ask
+  before anything is written to the dongle.
+- **About** shows the firmware and the SafelightIO ID, and links to this manual
+  and the app download.
+- **The page is plain HTTP on the dongle's own network.** That is what lets an
+  iPhone open it with no certificate and no app. Treat the dongle's Wi-Fi
+  password as the key to the page; anyone who joins the network can use the
+  meter.
 
 ---
 
@@ -315,7 +429,7 @@ From top to bottom:
 1. **No reading** (or the time) in the answer well. Under it, one line of
    conditions: **burn**, **grade**, **zone**.
 2. A **zone rule** with a dot at the selected zone. It is a picture of where the
-   reading sits on the 0–X scale, not a second control.
+   reading sits on the tone scale, not a second control.
 3. **Measure** — the one action. It is disabled when the dongle is not ready.
 4. **Exposure Calculator** — the zone rail, the **Lux reading** and the
    **Calibration constant**.
@@ -330,10 +444,14 @@ when the conditions line wraps to two lines. The controls below do not jump.
 
 ### Zone rail
 
-**Zone of measurement** is a horizontal snap rail from **0** to **X**. The
+**Zone of measurement** is a horizontal snap rail from **I** to **IX**. The
 selected zone sits in the centre; the neighbouring zones peek in at the edges.
 Swipe the rail or tap a neighbour. The rail snaps to a whole zone, the dongle
-saves it, and the app recomputes the answer from the stored reading.
+saves it, and the screen recomputes the answer from the stored reading.
+
+Zones 0 (paper black) and X (paper white) are plateaus with no single printing
+time, so the meter refuses them and the rail does not offer them. A stored zone
+or an old session value of 0 or X is moved to I or IX when it is loaded.
 
 ### Lux reading
 
@@ -366,6 +484,30 @@ If there is no table for the paper and brand, the card says
 **No grade table for this paper and filter brand** instead of drawing an empty
 rail.
 
+#### Which grades you will see
+
+The ladder is the paper's and the brand's, never a fixed list. The rail offers
+only rows the dongle actually holds, because a token its table does not have is
+priced at **1.0 with nothing on screen to say so** — the time would come out as
+if no filter were fitted.
+
+| Paper | Filter brand | Grades |
+|---|---|---|
+| Ilford | Ilford Multigrade | `00`, `0`, `1/2`, `1`, `1 1/2`, `2`, `2 1/2`, `3`, `3 1/2`, `4`, `4 1/2`, `5` |
+| Ilford | colour head — Kodak, Durst, Beseler, Omega/Chromega, De Vere | the same twelve |
+| Ilford | colour head — Meopta | the same twelve without `5`; Meopta publishes no grade 5 |
+| Foma | Ilford Multigrade | `00`, `0`, `1`, `2`, `3`, `4`, `5` |
+| Foma | Foma Variant | `2xY`, `Y`, `None`, `M1`, `2xM1`, `M2`, `2xM2` |
+| Foma | colour head | `0`, `1`, `2`, `3`, `4`, `5` |
+
+**Half grades are an Ilford-paper feature.** `1 1/2` is one grade, not two — the
+space is part of its name, and the rail shows it whole. Foma papers use whole
+grades.
+
+**`None` is the first entry on an Ilford paper**, where no row of the table means
+"no filtration"; on a Foma paper it is a real row, so it sits inside the ladder
+where that table publishes it rather than at the top.
+
 ### Dodge & Burn
 
 A symmetric slider: the lit span runs from the centre to the thumb, and the
@@ -379,7 +521,9 @@ one trim on Exposure; the four trims live on Contrast and Split.
 1. Confirm the top bar says **Ready**.
 2. Choose the paper and filter brand from the selection bar.
 3. Swipe the zone rail to the zone you are metering; **V** is the usual start.
-4. Put the sensor on the easel and tap **Measure**.
+4. Take the contrast filter out of the light path (or set a colour head to
+   zero filtration). Put the sensor on the easel and tap **Measure**. The meter
+   adds the filter itself when you choose a grade.
 5. Read the time. Set the enlarger and the filter grade; the grade is the
    suggested one in the answer line.
 6. If the print needs a little more or less, use **Dodge & Burn** and measure
@@ -387,17 +531,19 @@ one trim on Exposure; the four trims live on Contrast and Split.
 
 ## 3.4 The zone list
 
-The rail runs 0 to X because those are the meter's own numbers.
+The rail runs **I to IX**: the tones that have a single printing time on the
+paper. Zone 0 (paper black) and Zone X (paper white) are the plateaus beyond
+the ends of the paper's range; the meter does not offer them.
 
 | Zone | What it represents |
 |---|---|
-| **0** | The black end: deep shadow with texture |
-| **I–III** | The low values |
+| **I** | The deepest shadow with texture (near paper black) |
+| **II–III** | The low values; the shadow with separation sits around II |
 | **IV** | A darker midtone |
 | **V** | Middle grey: the standard metering target |
 | **VI** | A lighter midtone |
-| **VII–IX** | The high values |
-| **X** | The white end: a specular or paper-base highlight |
+| **VII–VIII** | The high values; the textured highlight sits around VIII |
+| **IX** | The brightest highlight with texture (near paper white) |
 
 Meter the tone you want to print as middle grey. If you meter a highlight, the
 time will make that highlight middle grey, which is usually not what you want.
@@ -461,6 +607,10 @@ The dongle compares them and answers with a time and a suggested grade. The two
 readings are stored on the dongle; changing paper or grade asks the dongle to
 re-price the same two readings, so you do not have to go back to the easel.
 
+Take the contrast filter out of the light path before measuring (or set a
+colour head to zero filtration). The meter adds the filter for the grade it
+recommends; a filter left in the light path would be counted twice.
+
 ## 4.2 The screen
 
 ![Contrast: Time and Grade, the two spots, and the trims](manual/figures/screen-contrast.png)
@@ -481,7 +631,8 @@ third, it shrinks just enough instead of pushing the rest of the screen down.
 
 ![Contrast: two readings produce a time and a grade](manual/figures/fig-contrast-flow.svg)
 
-1. Confirm the paper and filter brand.
+1. Confirm the paper and filter brand, and take the contrast filter out of the
+   light path (colour head at zero).
 2. Tap **Measure** on **Highlights** and meter the dim spot.
 3. Tap **Measure** on **Shadows** and meter the bright spot.
 4. Read **Time** and **Grade** in the answer well.
@@ -535,7 +686,9 @@ fitted size. If you see a difference, the app is not the current build.
 
 A split-grade print uses two exposures through two filters: a **soft** leg for
 the highlights and a **hard** leg for the shadows. The dongle measures the same
-two spots as Contrast and answers with a soft time and a hard time.
+two spots as Contrast and answers with a soft time and a hard time. Measure
+with no filter in the light path (colour head at zero): the meter adds each
+leg's filter factor itself.
 
 ## 5.2 The screen
 
@@ -552,7 +705,8 @@ to the ladder's centre together with the four trims.
 
 ## 5.3 Step by step
 
-1. Choose the paper and brand.
+1. Choose the paper and brand, and take the contrast filter out of the light
+   path (colour head at zero).
 2. Meter the dim spot as **Highlights**.
 3. Meter the bright spot as **Shadows**.
 4. Read **Soft** and **Hard**.
@@ -637,7 +791,8 @@ this chapter.
 
 1. Choose the paper and filter brand.
 2. Open **Proof**.
-3. Set **Columns** and **Rows**; 3 × 3 is a good first proof.
+3. Set **Columns** and **Rows**; 3 × 3 is a good first proof. The range is 2–40
+   columns by 2–30 rows; the web page caps the grid at 25 × 25 (chapter 2.6).
 4. Tap **Start scan**. The dongle measures each cell in turn.
 5. If you scan by hand, move the sensor to the next cell and tap the action
    again. The app names the next cell.
@@ -677,8 +832,9 @@ Tap **Setup**. The index groups the pages by what they belong to:
 
 | Group | Row | What it opens |
 |---|---|---|
-| **Device** | **Meter** | Connection, firmware, serial and board |
+| **Device** | **Meter** | Connection, firmware, serial, board, per-unit key and the **Wi-Fi network** card |
 | **Device** | **Paper & filter** | The same sheet as the selection bar |
+| **Device** | **Custom papers** | The papers you added; kept on this phone or in this browser |
 | **Calibration** | **Calibration** | The paper's known lux and known time |
 | **Calibration** | **Sensor** | Gain, integration time, averaging and Sensor Calibration |
 | **Work** | **Tools & data** | Paper editor, estimate and files |
@@ -690,12 +846,26 @@ Tap **Setup**. The index groups the pages by what they belong to:
 The **Meter** page reports what the dongle said when it connected: the firmware
 version, the protocol, the board and the serial number. The **SafelightIO ID**
 is shown as `SN: ...`, the chip's uppercase unique board ID, just as the
-7-inch device shows it. Use it to tell two dongles apart. **Reconnect** asks the app
-to open the port and send `HELLO` again.
+7-inch device shows it. Use it to tell two dongles apart. **Reconnect** asks the
+app to open the port and send `HELLO` again.
 
-Use it when the top bar is stuck on **No meter** or **Linking**, or after a
-firmware update. If the dongle is not attached, the page says so; it cannot
-invent a connection.
+Below the ID, **Per-unit key** reports the identity check. On the Android app it
+reads one of:
+
+- **genuine** — the dongle proved it holds the key burned in at the factory;
+- **not provisioned** — the dongle carries no identity (a bench or development
+  board);
+- **not checked** — the firmware or client did not run the check;
+- **not genuine** — the answer did not prove a genuine unit. Contact the seller
+  with the order for this dongle.
+
+The web page shows the line as **not checked**: it does not run the identity
+check. A shipped unit always shows **genuine** in the Android app.
+
+Use this page when the top bar is stuck on **No meter** or **Linking**, or after
+a firmware update. If the dongle is not attached (app) or the page cannot reach
+it, the page says so; it cannot invent a connection. The page also carries the
+**Wi-Fi network** card, described in 7.5.
 
 ## 7.3 Calibration
 
@@ -706,7 +876,10 @@ The **Calibration** page is the paper's two numbers:
 
 The page shows the paper the dongle has in force, whether it has a calibration,
 the meter's constant and the phone's copy when one exists. Enter the pair and
-send it; the dongle stores it for that paper.
+send it; the dongle stores it for that paper. **Known lux** takes 0.01–99.99 and
+**Known time (s)** takes 0.01–999.9 seconds, so a long strip on a dense negative
+can be entered as it was made. Make the strip and meter it in white light — see
+chapter 10.
 
 For a fixed-grade paper, the page still takes the pair; there is no grade
 ladder to choose. Use the same midtone procedure.
@@ -742,6 +915,37 @@ numbers trustworthy.
 > numbers under it are not trustworthy. The sensor calibration is the foundation
 > for the paper calibration, not an optional extra.
 
+When the sensor calibration is incomplete, the meter's answer names what is
+missing and the page says which calibration to run. A calibration run that is
+refused, unsteady or sees light during the dark sweep is not installed; run it
+again.
+
+## 7.5 Wi-Fi network
+
+The **Wi-Fi network** card is on the **Meter** page, in both the Android app and
+the web page.
+
+- The first line names the network in force and whether it uses the **default
+  password** or **your password**, or says **Wi-Fi is off.**
+- **New network name** — 1 to 32 plain ASCII characters (letters, digits and
+  punctuation; no `"` or backslash; no leading or trailing space).
+- **New password** — 8 to 63 of the same characters.
+- **Change network** — asks for confirmation, then the dongle answers and
+  restarts its Wi-Fi with the new name and password a moment later. The phone
+  drops off the old network: join the new one and reload the page. The app on
+  the USB cable keeps working.
+- **Back to the default network** — sets the name **SafelightIO**, the password
+  **safelightio**, and turns the radio back on. This is the way back from a
+  forgotten password; over USB it always reaches the dongle.
+- **Turn Wi-Fi off / Turn Wi-Fi on** — switches the radio. While it is off, the
+  page cannot be reached; turn it back on from the Android app over USB or the
+  update page on a computer. The state survives a reset.
+
+The Wi-Fi name, password and radio state live on the dongle in their own store,
+separate from its settings record: they are not part of a **Settings** backup
+and **RESTORE** does not change them. The password is never shown; the card
+only says whether it is the default or one you chose.
+
 ---
 
 # 8. Tools & data
@@ -755,8 +959,12 @@ and the paper; the editor shows the **Lengthening Factor**, the **ISO R Range**
 and the **Base ISO P**. For a fixed-grade paper, the factor and ISO R fields are
 inert and the fixed grade is shown instead; the Base ISO P is editable.
 
+The dongle stores up to **100 filter-grade overrides** and **22 Base ISO P
+overrides**. A save that would go past those is refused rather than dropped.
+
 The editor is an advanced tool. If you only need to choose a paper that is
-already in the catalogue, use **Paper & filter** instead.
+already in the catalogue, use **Paper & filter** instead. To add a paper the
+dongle does not have, use **Custom papers** (8.4).
 
 ## 8.2 Estimate Calibration
 
@@ -773,8 +981,29 @@ The Data Manager saves and loads two kinds of file on the phone:
 - **Session**: the current tool's readings, trims and selections.
 
 A load always shows a preview and asks for confirmation before it writes
-anything to the dongle. **Save** writes a text file to the phone; **Load** opens
-one after the preview. The app never silently restores a file at launch.
+anything to the dongle. **Save** writes a text file to the phone (on the page,
+it downloads one); **Load** opens one after the preview. A settings file saved
+by the app loads in the page and the other way round. The app never silently
+restores a file at launch, and the page does not either.
+
+On the page, **Save Settings** also sends any Paper & Filter Editor values
+still waiting in the editor before it reads the backup, so the file carries
+every changed value you typed.
+
+## 8.4 Custom papers
+
+Open **Setup → Custom papers**. A custom paper is a paper the dongle does not
+ship with. Add it from a **PAPERS.CSV** file — the 7-inch's format: `P` rows for
+the paper and its `F` rows for the grades — or **Import…** a
+`custom-papers.json` from another phone. **Export…** writes that file. An id
+that belongs to one of the dongle's own papers is refused.
+
+The definition is kept on the phone: the app keeps the paper with its
+calibration, trims, split pair and editor values; the page keeps it in this
+browser's storage with its calibration pair. It is sent to the meter again on
+every connection, because the dongle's custom-paper table lives in RAM only.
+**Delete** forgets the paper on this phone and tells the meter; the meter's copy
+is only ever in RAM.
 
 ---
 
@@ -796,7 +1025,13 @@ dongle.
 A **Settings** file is a backup of the dongle's persistent state. Use it when
 you want a copy on the phone, or when you are moving to another dongle. The
 file is a text document; the Data Manager preview shows what it contains before
-you load it.
+you load it. The page downloads the file and loads one from the phone's files;
+the file can be moved between the app and the page.
+
+A settings backup includes the paper calibrations only when it is saved with
+them included. When you restore a file it includes, the restore replaces the
+whole calibration group; when it does not, the dongle's own calibrations are
+left alone. The preview names what the file holds before you confirm.
 
 ## 9.3 Session files
 
@@ -812,17 +1047,20 @@ The preview always says what will be written.
 
 | Data | Lives on |
 |---|---|
-| Paper catalogue | Dongle |
+| Paper catalogue and per-paper overrides | Dongle |
 | Paper calibration | Dongle (and in a Settings file when saved) |
 | Filter brand and grade | Dongle |
 | Sensor gain, integration, averaging | Dongle |
 | Trims and burn | Dongle, per paper and per tool |
-| Current readings | App session; not on the dongle after a power cycle |
-| Settings and Session files | Phone documents, only when you save them |
-| App version and code | Phone |
+| Wi-Fi name, password and radio state | Dongle, in their own store; not in a Settings file |
+| Per-unit identity | Dongle chip (eFuse); never in a file |
+| Custom papers | Phone/browser; sent to the dongle's RAM on every connection |
+| Current readings | Screen's session; not on the dongle after a power cycle |
+| Settings and Session files | Phone documents (or browser downloads), only when you save them |
+| App or web-page code | Phone |
 
 The dongle does not persist the current readings. If you unplug it, the readings
-leave with the app's session; save a Session file if you need them later.
+leave with the screen's session; save a Session file if you need them later.
 
 ---
 
@@ -833,23 +1071,31 @@ leave with the app's session; save a Session file if you need them later.
 You need:
 
 - a calibrated sensor (chapter 7.4);
-- the paper and the filter brand you will print with;
+- the paper you will print with, at the grade you will print at;
 - a test strip and the reference print you are matching;
 - a way to measure the light on the strip.
 
-The paper calibration is one-time per paper and filter. Redo it when you change
-developer, toner, or the paper's response.
+**Make the strip and meter it in white light — no contrast filter in the light
+path, and a colour head at zero filtration.** The meter adds the filter's
+factor for the grade separately; a filter in the light path at calibration time
+would be counted twice.
+
+The paper calibration is one-time per paper **and light source**. A calibration
+constant is valid for the enlarger, bulb and light source it was made with; redo
+it when you change developer, toner, the light source, or the paper's response.
 
 ![Paper calibration: one strip, choose the midtone, enter two numbers](manual/figures/fig-calibration.svg)
 
 ## 10.2 Procedure
 
-1. Make a test strip with a series of exposures, usually in half or third
+1. Take the contrast filter out of the light path (colour head at zero).
+   Make a test strip with a series of exposures, usually in half or third
    stops.
 2. Develop it exactly as you will develop the print.
 3. Choose the patch that matches the reference midtone. This is the **known
    time**: the exposure that produced that patch.
-4. Measure the light on that patch with the meter. This is the **known lux**.
+4. Without moving the enlarger or its settings, measure the light on that
+   patch with the meter, still in white light. This is the **known lux**.
 5. Open **Setup → Calibration** (or **Tools & data → Estimate Calibration**).
 6. Enter **Known lux** and **Known time (s)**; send the pair.
 7. The dongle multiplies the known lux by the known time to get the paper's
@@ -872,7 +1118,8 @@ viewing light.
 Redo the paper calibration when:
 
 - you change developer or dilution;
-- you change the paper's grade or the paper itself;
+- you change the paper or anything about the paper's response;
+- you change the enlarger bulb, its colour or the light source;
 - the prints are consistently off in the same direction;
 - you have replaced the sensor or the dongle.
 
@@ -890,11 +1137,12 @@ calibration page show the fixed grade and make the factor/ISO R fields inert.
 
 - Sensor dark calibration done.
 - Sensor light calibration done with the enlarger at the working height.
-- Paper and filter brand selected.
+- Paper selected; the strip made and metered in white light (no filter, colour
+  head at zero).
 - Test strip developed exactly like the print.
 - Midtone chosen under consistent light.
-- Known lux and known time entered for the right paper.
-- The dongle answered with a constant; the app shows it.
+- Known lux and known time entered for the right paper and light source.
+- The dongle answered with a constant; the screen shows it.
 - A confirm print matches the reference.
 
 ## 10.7 Worked examples
@@ -937,10 +1185,13 @@ starting point, not a calibration.
 
 ## 11.1 Where the catalogue lives
 
-The paper catalogue is on the dongle. The app does not ship a copy. On every
-connection the app reads the dongle's `PAPERS` block: the paper brands, the
-paper types and the filter brands. That is why the sheet says **Connect the
+The built-in paper catalogue is on the dongle. Neither screen ships a copy. On
+every connection the screen reads the dongle's `PAPERS` block: the paper brands,
+the paper types and the filter brands. That is why the sheet says **Connect the
 meter to list papers** when no dongle is attached.
+
+Custom papers you add (8.4) live on the phone or in the browser, not in the
+built-in catalogue; they are sent to the dongle on each connection.
 
 The catalogue includes the paper's filter system, its kind (variable or fixed
 grade) and its filter table. The app uses those fields to decide which grades
@@ -952,7 +1203,12 @@ The **Filter brand** rail lists the brands the dongle knows. A brand is half of
 the selection: `FILTER brand= grade=`. The brand is shown in the selection bar;
 the grade is chosen on Exposure.
 
-## 11.3 Adding your own paper
+The rail offers only the grades the paper's table holds for that brand; a grade
+the paper does not have is refused (`no_data`), not priced as "no filter".
+Colour-head rows are starting estimates except where a manufacturer's datasheet
+gives the value; your own measured override always wins.
+
+## 11.3 Editing a built-in paper
 
 Open **Setup → Tools & data → Paper & Filter Editor**. Choose the paper and the
 filter, then edit the coefficients:
@@ -962,12 +1218,27 @@ filter, then edit the coefficients:
 - **Base ISO P**: the paper's ISO speed.
 
 For a fixed-grade paper, the factor and ISO R fields are inert; the Base ISO P
-is editable. **Reset** restores the paper's defaults after a confirmation.
+is editable. **Reset** restores the paper's defaults after a confirmation. The
+dongle stores up to 100 filter-grade overrides and 22 Base ISO P overrides.
 
 > [!NOTE] The dongle is the source of truth
 > The editor writes to the dongle. Another phone will see the edited paper only
 > after it reads the dongle's catalogue again. There is no cloud copy and no
 > bundled fallback.
+
+## 11.4 Adding your own paper (Custom papers)
+
+Open **Setup → Custom papers**. Add a paper from a **PAPERS.CSV** file (`P` rows
+and their `F` rows — the 7-inch's file format) or **Import…** a
+`custom-papers.json`. **Export…** writes one. An id that belongs to a built-in
+paper is refused.
+
+The definition belongs to the phone or browser that made it; the app also keeps
+the paper's calibration, trims, split pair and editor values, while the page
+keeps the definition and its calibration pair. It is sent to the meter again on
+every connection because the dongle's custom-paper table is memory only. A
+custom paper is therefore available on another phone only after you export and
+import it there.
 
 ---
 
@@ -996,10 +1267,11 @@ confirmation.
 
 ## 12.4 Long exposures
 
-Very long exposures can lose contrast through reciprocity. The meter does not
-invent a reciprocity correction; if your paper's data sheet gives one, apply it
-as a deliberate exposure adjustment and note it in the session, not as a paper
-calibration.
+Modern papers lose very little sensitivity at long exposures, so the meter
+applies **no reciprocity correction** to the built-in papers: for them the time
+is the linear formula's. If your paper's data sheet gives a reciprocity
+correction, apply it yourself as a deliberate adjustment to the meter's answer
+and note it in the session — not in the paper calibration.
 
 # 13. Messages and troubleshooting
 
@@ -1007,11 +1279,13 @@ calibration.
 
 | What you see | What it means | What to do |
 |---|---|---|
-| **No meter** | No dongle, or Android has not granted access | Check the cable and the USB permission |
-| **Linking** | The port is open; the app is waiting for `HELLO` | Wait a moment; then **Setup → Meter → Reconnect** |
+| **No meter** | App: no dongle, or Android has not granted access. Page: the phone is not on the dongle's Wi-Fi | App: check the cable and USB permission. Page: join the dongle's Wi-Fi and tap the link chip |
+| **Linking** | The port is open; the screen is waiting for `HELLO` | Wait a moment; then **Setup → Meter → Reconnect** (app) or tap the link chip (page) |
 | **Ready · fw …** | The dongle answered | Normal |
-| **No reply** / a short error | The port opened but the dongle did not answer | Unplug, replug, reconnect |
+| **In use by app** | Page only: the Android app holds the USB link | Close the app or unplug USB, then tap the link chip |
+| **No reply** / a short error | The link opened but the dongle did not answer | Unplug, replug, reconnect |
 | **Firmware too old** | The dongle cannot list papers | Update the firmware (chapter 14) |
+| **Wi-Fi is off** | Shown on the Wi-Fi card; the radio is off | Turn it on from the Android app over USB or the update page |
 
 ## 13.2 The common refusals
 
@@ -1028,6 +1302,9 @@ summary.
 | **measure the highlight and the shadow first** | Contrast/Split needs both readings | Measure both tiles |
 | **select a measured cell** | Set V Zone has no valid selected cell | Tap a measured cell |
 | **scan already running** | A proof scan is in progress | Wait or Stop |
+| **zone must be I..IX** | Zones 0 and X have no single printing time | Choose a zone from I to IX |
+| **not restored** | The dongle refused a settings block before applying it | Nothing changed; check the sentence under the box |
+| **reply too large** (page only) | The answer does not fit the page's HTTP buffer | Use a smaller proof grid (25 × 25 or less), or the Android app for larger grids |
 
 The **Help & messages** page in the app explains the current sentence and the
 route to the fix.
@@ -1042,6 +1319,17 @@ route to the fix.
 - Try another USB-C port or OTG adapter.
 - Open **Setup → Meter → Reconnect**.
 
+### The page says No meter or In use by app
+
+- **No meter:** the phone is not on the dongle's Wi-Fi, or the network name was
+  changed. Join the network (default **SafelightIO**, password **safelightio**)
+  and tap the link chip at the top.
+- **In use by app:** the Android app holds the USB link. Close the app or unplug
+  the USB cable; then tap the link chip.
+- If the **Wi-Fi network** card says **Wi-Fi is off**, turn the radio back on
+  from the Android app over USB or from the update page on a computer. The page
+  itself cannot turn it back on, because it is served over that Wi-Fi.
+
 ### The top bar says Ready but there is no paper
 
 - The dongle may have no paper selected; open **Paper & filter**.
@@ -1051,7 +1339,10 @@ route to the fix.
 ### The times are consistently wrong
 
 - Check the sensor calibration: dark and enlarger light.
-- Check the paper calibration pair.
+- Check the paper calibration pair — made and metered in white light, with no
+  filter and a colour head at zero.
+- Check that the calibration and the print use the same enlarger, bulb and light
+  source: one constant is valid for one light source.
 - Check that the paper in force is the paper on the easel.
 - Check the filter brand and grade; a wrong brand gives a wrong factor.
 
@@ -1070,10 +1361,12 @@ route to the fix.
 
 ### A firmware update fails
 
-- Do not unplug until the `RP2350` drive disappears.
-- If the update is interrupted, try the 1200-baud touch again.
-- If the app no longer starts and the touch does not work, the unit needs a
-  service recovery; a sealed unit has no BOOTSEL button. See chapter 14.
+- On the ESP32-S3 dongle, the dongle keeps booting the image it already had;
+  plug it in again and run the update again. Do not pull the cable until it
+  restarts. Chapter 14 has the page's replies and the recovery path.
+- On the earlier RP2350 dongle, do not unplug until the `RP2350` drive
+  disappears; if the update is interrupted, try the 1200-baud touch again. See
+  14.7.
 
 ---
 
@@ -1081,17 +1374,131 @@ route to the fix.
 
 ## 14.1 Check your version
 
-The top bar shows **Ready · fw 0.11** (or your version). **Setup → Meter** shows
-the firmware, protocol, board and serial number. Write the version down before
-an update.
+The top bar shows **Ready · fw 1.1.0** (or your version). **Setup → Meter** shows
+the firmware, protocol, board, serial number and per-unit key state. Write the
+version down before an update.
 
-## 14.2 Update with the 1200-baud touch
+The update method depends on the board:
 
-The dongle has no BOOTSEL button. Its USB serial stack supports the standard
-Pico 1200-baud touch: opening the port at 1200 baud asks the running firmware to
-reset into the RP2350 ROM bootloader. The ROM exposes the **RP2350** USB drive.
+- **ESP32-S3 Zero** (the current board, 8 MB flash): update over USB from the
+  **update page** in Chrome or Edge — 14.2 to 14.6.
+- **RP2350 dongle** (earlier boards, firmware 0.11): the 1200-baud touch and a
+  UF2 file on an **RP2350** drive — 14.7.
 
-![Firmware update: 1200-baud touch, RP2350, UF2](manual/figures/fig-firmware-update.svg)
+## 14.2 The update page
+
+The dongle updates itself over its USB cable. No buttons, no Wi-Fi and no
+flashing tool on the customer's machine are needed. The update page is a small
+web page that talks to the dongle over Web Serial; use **Chrome or Edge** on a
+computer (Safari cannot do Web Serial).
+
+An update package carries two payloads: the firmware and the dongle's own web
+page. Each is **encrypted** and **signed**; a dongle accepts only a package
+signed for its key set and built for its board and flash layout. It writes the
+inactive slot, verifies both payloads, and only then points the bootloader at
+the new slot. A pulled cable or a failed write leaves the dongle booting the
+firmware it already had.
+
+![Firmware update: the page, the USB cable and the two verified payloads](manual/figures/fig-firmware-update.svg)
+
+## 14.3 Update an ESP32-S3 dongle
+
+1. Save a **Settings** file if you want a copy of the dongle's persistent
+   settings (Data Manager). The update keeps the paper catalogue and
+   calibrations, but a backup is cheap.
+2. Plug the dongle into the computer with a USB data cable.
+3. Open the update page in Chrome or Edge. The page must be served from a
+   secure context — `https`, `localhost` or `127.0.0.1`. A browser cannot check
+   the package over a plain `http://` LAN address, and the page says so.
+4. Click **Connect to dongle**. The page finds the dongle's port and shows the
+   current `OTA INFO`: firmware, slot, state and key set.
+5. Click **Install update**. Before sending anything, the page checks the
+   package against `releases.json` and against the hashes in the package's own
+   header; a damaged file or a stale browser cache is refused while nothing is
+   at stake.
+6. Wait while the bar fills. The dongle writes the inactive slot and the web
+   page image, verifies both, switches and restarts.
+7. Unplug and replug the dongle; **Connect to dongle** again shows the new
+   version.
+
+Do not pull the cable or reset the dongle in the first seconds after it
+restarts: a freshly installed image is on probation until the core loop adopts
+it (a few seconds with every transport up). A reset inside that window makes the
+bootloader return to the previous version.
+
+## 14.4 The dongle's Wi-Fi from the update page
+
+The same page turns the dongle's Wi-Fi on and off over the cable (**Turn Wi-Fi
+on** / **Turn Wi-Fi off**) and shows whether the radio is on. **Reset the Wi-Fi
+to the default** sends `WIFI RESET` over the cable: the network becomes
+**SafelightIO**, the password **safelightio**, and the radio turns back on.
+Settings and calibrations are not touched.
+
+- While Wi-Fi is off, the dongle's web page cannot be reached; the meter keeps
+  working over USB and the page can turn the radio back on.
+- The Android app's **Setup → Meter → Wi-Fi network** card has the same controls
+  and also lets you rename the network and change the password (chapter 7.5).
+
+## 14.5 What the dongle says about an update
+
+| Reply | Meaning |
+|---|---|
+| `OTA INFO layout=… part=… ver=… state=… keys=dev\|ship` | What is running, from which slot, and with which key set (`dev` = the bench key set, never a shipped unit) |
+| `OTA READY app=… fs=… part=…` | Header accepted, slot erased, body may be sent |
+| `DATA` | The body reader is armed; the first chunk may be sent |
+| `+` | One chunk written |
+| `OTA OK` | Both payloads verified, boot switched, restarting |
+| `OTA ERR magic` | Not a `.sfw`, or a format-1 (unencrypted) package: every package must be encrypted |
+| `OTA ERR sig` | Not signed with a release key this dongle accepts |
+| `OTA ERR write` on the first chunk | The payload does not decrypt to an app image: packaged with another key set's package key |
+| `OTA ERR key` / `decrypt` | The dongle could not load its package key or decrypt the stream; nothing was switched |
+| `OTA ERR board` | The package was built for another board or flash layout |
+| `OTA ERR fs align` | The web page image is not a whole number of 4 KiB sectors |
+| `OTA ERR sha got=…` | The app image received does not hash to the signed value; nothing was switched |
+| `OTA ERR fs sha got=…` | The same for the web page image; the app is still untouched, but the page may be missing until the update is repeated |
+| `OTA ERR fs erase` / `fs write` | The web page partition would not erase or take the bytes; run the update again |
+| `OTA ERR end` | The written app is not a loadable image; nothing was switched |
+| `OTA ERR size` | The app image does not fit the update slot |
+| `OTA ERR verifying` | The dongle booted moments ago and has not adopted the running image yet — wait a few seconds and retry |
+| `OTA ERR timeout` | The host stopped sending; nothing was switched |
+| `OTA ERR busy` | An update is already in progress on this connection |
+| `OTA ERR noota` | This build has no OTA (the 4 MB bench build); flash it over USB instead |
+
+> [!NOTE] The page says it in words
+> The page translates these refusals. When it says the dongle rejected the
+> package's signature, the package was not signed with a key this dongle
+> accepts; when it says the package does not decrypt to an application image,
+> it was packaged with another key set's package key.
+
+## 14.6 If an update fails or does not start
+
+- **A failed or interrupted update:** the dongle keeps booting its previous
+  image. Plug it in again and run the update again. If it was interrupted while
+  writing the web page image, the dongle's own page may be missing until the
+  update is repeated — the meter keeps working, and the update page runs over
+  USB, so it can still repair the dongle. Re-sending a package whose app image
+  is identical to the running one is allowed on purpose: that is the
+  interrupted-page case.
+- **Both app slots unusable:** the bootloader boots the factory recovery image
+  (512 KiB at `0x780000`), which is USB-only, skips slots the bootloader marked
+  invalid, and hands the chip back to a usable image. The owner never presses a
+  button; a sealed unit has no user-accessible buttons.
+- **The page cannot find the dongle:** use a data cable, close any app that
+  holds the port, and use Chrome or Edge. On a sealed unit BOOT + RESET no
+  longer repairs it; the update page and the recovery image are the way back.
+- **`OTA ERR verifying`:** the dongle booted moments ago; wait a few seconds
+  and connect again.
+- **A sealed unit** — the state every shipped unit is in — has Secure Boot v2
+  and flash encryption on. It runs only firmware signed with the production
+  key and its flash cannot be read out. `SECURITY` over USB answers
+  `secure_boot=1 flash_enc=release dl_mode=secure jtag=off identity=ready
+  genuine=1 keys=ship` on a good unit. The USB update page is the one supported
+  update path.
+
+## 14.7 The earlier RP2350 dongle
+
+The earlier RP2350 dongle (firmware 0.11) has no update page and no Wi-Fi. Its
+updates use the 1200-baud touch and a UF2 file on an **RP2350** USB drive.
 
 1. Save any Session file you need. The update does not change the paper
    catalogue or the calibrations, but a backup is cheap.
@@ -1106,34 +1513,12 @@ reset into the RP2350 ROM bootloader. The ROM exposes the **RP2350** USB drive.
 7. Reconnect the dongle to the phone; the top bar should return to **Ready**
    with the new version.
 
-No SDK or Picotool is required on the computer. The 1200-baud touch is a
-feature of the firmware's USB serial stack, not a separate program.
-
 > [!WARNING] No button, no easy recovery
 > The 1200-baud touch only works while the current firmware runs. If an update
-> is interrupted, the app may no longer start and the touch may not respond.
-> The unit then needs a service recovery. Keep the cable connected until the
-> `RP2350` drive disappears, and do not update on a low phone battery or a
+> is interrupted, the app may no longer start and the touch may not respond;
+> the unit then needs a service recovery. Keep the cable connected until the
+> RP2350 drive disappears, and do not update on a low phone battery or a
 > flaky hub.
-
-## 14.3 What is kept
-
-The firmware update replaces the program, not the paper catalogue or the
-calibrations. The dongle's persistent records are kept. The phone's Settings
-and Session files are not touched.
-
-If the update includes a storage-format change, the release notes will say so;
-read them before updating.
-
-## 14.4 If the update does not start
-
-- Check the cable is a data cable.
-- Close the app on the phone; the phone and the computer cannot both own the
-  port.
-- Try another serial terminal; the port name changes each time the dongle
-  reconnects.
-- If the port opens but no `RP2350` appears, the firmware may not be running;
-  see the warning above.
 
 ---
 
@@ -1143,16 +1528,21 @@ read them before updating.
 
 | Control | Range | Default |
 |---|---|---|
-| Zone | 0–X | V |
+| Zone | I–IX (0 and X refused) | V |
 | Filter grade | The paper/brand table | None |
 | Burn | ±2.25 stops in ¼-stop steps | 0.00 |
 | Contrast/Split trims | ±1.50 stops in ⅙-stop steps | 0.00 |
+| Calibration lux | 0.01–99.99 lux | — |
+| Calibration time | 0.01–999.9 s | — |
 | Sensor gain | Auto, Low, Med, High, Max | Auto |
 | Integration time | 100–600 ms | 200 ms |
 | Averaging samples | 1–16 | 5 |
-| Proof grid | 1–40 columns, 1–30 rows | 3 × 3 |
+| Proof grid | 2–40 columns, 2–30 rows; the page caps at 25 × 25 | 3 × 3 |
 | Proof stability | On/off | From the dongle |
-| Proof uniformity limit | 0.5–99.5% | 15% |
+| Proof uniformity limit | 5–50% | 15% |
+| Paper overrides | 100 filter-grade, 22 Base ISO P | — |
+| Wi-Fi network name | 1–32 plain ASCII characters | SafelightIO |
+| Wi-Fi password | 8–63 plain ASCII characters | safelightio |
 
 ## 15.2 Glossary
 
@@ -1162,8 +1552,24 @@ divides by the light reading.
 **Contrast** — the tool that reads a highlight and a shadow and returns a time
 and a grade.
 
-**Dongle** — the USB meter: sensor, RP2350, catalogue and records. It has no
-screen.
+**App** — the Android app, connected to the dongle over USB-C.
+
+**Dongle** — the USB-C / Wi-Fi meter: sensor, ESP32-S3, catalogue and records.
+It has no screen.
+
+**Page** — the dongle's own web page, opened in a phone browser over the
+dongle's Wi-Fi.
+
+**Per-unit key** — the identity burned into a shipped dongle at the factory.
+The Android app reports it as **genuine**, **not provisioned**, **not checked**
+or **not genuine**.
+
+**Sealed** — a shipped dongle with Secure Boot and flash encryption; it runs
+only signed firmware and its flash cannot be read out.
+
+**Wi-Fi network card** — the card on **Setup → Meter** that names the network,
+changes its name and password, resets it to the default, and turns the radio on
+or off.
 
 **Exposure** — the one-spot tool: choose a zone, measure, get a time.
 
@@ -1211,21 +1617,38 @@ or shadows.
 | **Averaging samples** | Setup → Sensor | Number of samples |
 | **Known lux / Known time** | Setup → Calibration | Paper calibration pair |
 | **Calibrate Dark / Calibrate Enlarger Light** | Setup → Sensor → Sensor Calibration | Sensor calibration |
-| **Save / Load Settings / Session** | Tools & data → Data Manager | Phone files |
+| **Save / Load Settings / Session** | Tools & data → Data Manager | Phone files (downloaded/opened on the page) |
 | **Reconnect** | Setup → Meter | Reopens the USB port |
+| **Per-unit key** | Setup → Meter | genuine, not provisioned, not checked or not genuine |
+| **New network name / New password** | Setup → Meter → Wi-Fi network | Changes the dongle's Wi-Fi network |
+| **Change network** | Setup → Meter → Wi-Fi network | Applies the new name and password (after a confirmation) |
+| **Back to the default network** | Setup → Meter → Wi-Fi network; update page | Resets to SafelightIO / safelightio and turns Wi-Fi on |
+| **Turn Wi-Fi off / Turn Wi-Fi on** | Setup → Meter → Wi-Fi network; update page | Switches the Wi-Fi radio |
+| **Link chip** | Top bar of the page | Reconnects; shows Linking, Ready, No meter, In use by app |
+| **Full screen** | Top bar of the page | Toggles the browser's full-screen view (iPhone: Add to Home Screen) |
+| **Add paper (CSV) / Export… / Import…** | Setup → Custom papers | Adds, exports or imports a custom paper |
 
 ## 15.4 One-page cheat sheet
 
-1. **Connect:** dongle → phone; allow USB; wait for **Ready**.
+1. **Connect:** Android app — dongle → phone over USB-C; allow USB; wait for
+   **Ready**. Or join the dongle's Wi-Fi (default **SafelightIO** /
+   **safelightio**) and open `http://safelight.local` in the browser.
 2. **Choose:** selection bar → Filter brand, then paper.
-3. **Exposure:** zone rail → V; **Measure**; use the time and grade.
-4. **Contrast:** meter **Highlights**, then **Shadows**; use **Time** and
-   **Grade**.
+3. **Exposure:** zone rail → V; filter out (colour head at zero); **Measure**;
+   use the time and grade.
+4. **Contrast:** filter out; meter **Highlights**, then **Shadows**; use
+   **Time** and **Grade**.
 5. **Split:** the same two spots; use **Soft** and **Hard**; **Midtones** in
    **Fine tune**.
 6. **Proof:** set the grid; **Start scan**; tap a cell; read **Result**.
-7. **Calibrate:** sensor first, then paper; one test strip sets the constant.
-8. **Update:** open the serial port at 1200; copy the UF2 to **RP2350**; wait.
+7. **Calibrate:** sensor first, then paper; one test strip in white light sets
+   the constant for that paper and light source.
+8. **Update:** connect the dongle to the computer; open the update page in
+   Chrome or Edge; **Connect to dongle** → **Install update**; wait for
+   `OTA OK`; unplug and replug.
+9. **Wi-Fi settings:** **Setup → Meter → Wi-Fi network** (Android app or page):
+   rename the network, change the password, turn the radio on/off or reset to
+   the default.
 
 > [!TIP] If in doubt
 > The app's **Help & messages** page quotes the dongle's own refusal and the
