@@ -2,23 +2,30 @@
 
 ## 7.1 The index
 
-Tap **Setup**. The index groups the pages by what they belong to:
+Tap **Setup**. The index is grouped by what you are setting up, in the order a
+new owner does it: the meter, then the paper, then your files. Each row shows
+where its job stands — for example **Dark done · Light good** or **Not
+calibrated** — once the meter has answered; until then it shows what the page
+is for.
 
 | Group | Row | What it opens |
 |---|---|---|
-| **Device** | **Meter** | Connection, firmware, serial, board, per-unit key and the **Wi-Fi network** card |
-| **Device** | **Paper & filter** | The same sheet as the selection bar |
-| **Device** | **Custom papers** | The papers you added; kept on this phone or in this browser |
-| **Calibration** | **Calibration** | The paper's known lux and known time |
-| **Calibration** | **Sensor** | Gain, integration time, averaging and Sensor Calibration |
-| **Work** | **Tools & data** | Paper editor, estimate and files |
-| **Work** | **Help & messages** | What a refusal means and where to fix it |
-| **Work** | **About** | Version and the data rule |
+| **Meter** | **Connection & Wi-Fi** | Connection, serial, per-unit key and the **Wi-Fi network** card |
+| **Meter** | **Sensor calibration** | Calibrate Dark and Calibrate Enlarger Light |
+| **Meter** | **Sensor settings** | Gain, integration time and averaging |
+| **Paper** | **Paper & filter** | The same sheet as the selection bar |
+| **Paper** | **Paper calibration** | The paper's known lux and known time, and Estimate Calibration |
+| **Paper** | **Filter factors & ISO** | The Paper & Filter Editor |
+| **Paper** | **Custom papers** | The papers you added; kept on this phone or in this browser |
+| **Data** | **Backup & restore** | The Data Manager: settings and session files |
+| **Help** | **Help & messages** | What a refusal means and where to fix it |
+| **Help** | **About** | Version and the data rule |
 
-## 7.2 Meter
+## 7.2 Connection & Wi-Fi
 
-The **Meter** page reports what the dongle said when it connected: the firmware
-version, the protocol, the board and the serial number. The **SafelightIO ID**
+The **Connection & Wi-Fi** page reports what the dongle said when it
+connected: the firmware version, the protocol, the board and the serial number.
+The **DarkroomMeter ID**
 is shown as `SN: ...`, the chip's uppercase unique board ID, just as the
 7-inch device shows it. Use it to tell two dongles apart. **Reconnect** asks the
 app to open the port and send `HELLO` again.
@@ -38,47 +45,37 @@ check. A shipped unit always shows **genuine** in the Android app.
 
 Use this page when the top bar is stuck on **No meter** or **Linking**, or after
 a firmware update. If the dongle is not attached (app) or the page cannot reach
-it, the page says so; it cannot invent a connection. The page also carries the
-**Wi-Fi network** card, described in 7.5.
+it, the page says so; it cannot invent a connection.
 
-## 7.3 Calibration
+### Wi-Fi network
 
-The **Calibration** page is the paper's two numbers:
+The **Wi-Fi network** card is on the **Connection & Wi-Fi** page, in both the
+Android app and the web page.
 
-- **Known lux**: the light measured on the test strip;
-- **Known time (s)**: the exposure that produced the chosen midtone.
+- The first line names the network in force and whether it uses the **default
+  password** or **your password**, or says **Wi-Fi is off.**
+- **New network name** — 1 to 32 plain ASCII characters (letters, digits and
+  punctuation; no `"` or backslash; no leading or trailing space).
+- **New password** — 8 to 63 of the same characters.
+- **Change network** — asks for confirmation, then the dongle answers and
+  restarts its Wi-Fi with the new name and password a moment later. The phone
+  drops off the old network: join the new one and reload the page. The app on
+  the USB cable keeps working.
+- **Back to the default network** — sets the name **DarkroomMeter**, the password
+  **darkroommeter**, and turns the radio back on. This is the way back from a
+  forgotten password; over USB it always reaches the dongle.
+- **Turn Wi-Fi off / Turn Wi-Fi on** — switches the radio. While it is off, the
+  page cannot be reached; turn it back on from the Android app over USB or the
+  update page on a computer. The state survives a reset.
 
-The page shows the paper the dongle has in force, whether it has a calibration,
-the meter's constant and the phone's copy when one exists. Enter the pair and
-send it; the dongle stores it for that paper. **Known lux** takes 0.01–99.99 and
-**Known time (s)** takes 0.01–999.9 seconds, so a long strip on a dense negative
-can be entered as it was made. Make the strip and meter it in white light — see
-chapter 10.
+The Wi-Fi name, password and radio state live on the dongle in their own store,
+separate from its settings record: they are not part of a **Settings** backup
+and **RESTORE** does not change them. The password is never shown; the card
+only says whether it is the default or one you chose.
 
-For a fixed-grade paper, the page still takes the pair; there is no grade
-ladder to choose. Use the same midtone procedure.
+## 7.3 Sensor calibration
 
-## 7.4 Sensor
-
-The **Sensor** page has three controls:
-
-- **Gain** — a snap rail: **Auto**, **Low**, **Med**, **High**, **Max**.
-- **Integration time (ms)** — a snap rail from 100 to 600 ms.
-- **Averaging samples** — a number field, 1–16.
-
-The page also shows:
-
-- **Effective gain** — the rung the meter resolved, or the manual gain it is
-  using;
-- **A read may take** — the time budget for one reading;
-- the provenance line — whether the settings came from the meter or the phone;
-- the phone's backup copy, when one exists.
-
-Auto is the normal choice; a manual rung is for a difficult subject or for checking the sensor's behaviour.
-
-### Sensor Calibration
-
-At the bottom of the Sensor page is the **Sensor Calibration** card. It holds
+The **Sensor calibration** page holds the **Sensor Calibration** card:
 **Calibrate Dark** and **Calibrate Enlarger Light**, plus **Clear Dark** and
 **Clear Light**. Do the dark calibration with the sensor covered and the light
 calibration with the enlarger on. This is the one-time job that makes the lux
@@ -94,42 +91,58 @@ missing and the page says which calibration to run. A calibration run that is
 refused, unsteady or sees light during the dark sweep is not installed; run it
 again.
 
-## 7.5 Wi-Fi network
+## 7.4 Sensor settings
 
-The **Wi-Fi network** card is on the **Meter** page, in both the Android app and
-the web page.
+The **Sensor settings** page has three controls:
 
-- The first line names the network in force and whether it uses the **default
-  password** or **your password**, or says **Wi-Fi is off.**
-- **New network name** — 1 to 32 plain ASCII characters (letters, digits and
-  punctuation; no `"` or backslash; no leading or trailing space).
-- **New password** — 8 to 63 of the same characters.
-- **Change network** — asks for confirmation, then the dongle answers and
-  restarts its Wi-Fi with the new name and password a moment later. The phone
-  drops off the old network: join the new one and reload the page. The app on
-  the USB cable keeps working.
-- **Back to the default network** — sets the name **SafelightIO**, the password
-  **safelightio**, and turns the radio back on. This is the way back from a
-  forgotten password; over USB it always reaches the dongle.
-- **Turn Wi-Fi off / Turn Wi-Fi on** — switches the radio. While it is off, the
-  page cannot be reached; turn it back on from the Android app over USB or the
-  update page on a computer. The state survives a reset.
+- **Gain** — a snap rail: **Auto**, **Low**, **Med**, **High**, **Max**.
+- **Integration time (ms)** — a snap rail from 100 to 600 ms.
+- **Averaging samples** — a number field, 1–16.
 
-The Wi-Fi name, password and radio state live on the dongle in their own store,
-separate from its settings record: they are not part of a **Settings** backup
-and **RESTORE** does not change them. The password is never shown; the card
-only says whether it is the default or one you chose.
+The page also shows:
+
+- **Effective gain** — the rung the meter resolved, or the manual gain it is
+  using;
+- **A read may take** — the time budget for one reading;
+- the provenance line — whether the settings came from the meter or the phone;
+- the phone's backup copy, when one exists.
+
+Auto is the normal choice; a manual rung is for a difficult subject or for checking the sensor's behaviour.
+
+## 7.5 Paper calibration
+
+The **Paper calibration** page is the paper's two numbers:
+
+- **Known lux**: the light measured on the test strip;
+- **Known time (s)**: the exposure that produced the chosen midtone.
+
+The page shows the paper the dongle has in force, whether it has a calibration,
+the meter's constant and the phone's copy when one exists. Enter the pair and
+send it; the dongle stores it for that paper. **Known lux** takes 0.01–99.99 and
+**Known time (s)** takes 0.01–999.9 seconds, so a long strip on a dense negative
+can be entered as it was made. Make the strip and meter it in white light — see
+chapter 10.
+
+For a fixed-grade paper, the page still takes the pair; there is no grade
+ladder to choose. Use the same midtone procedure.
+
+### Estimate Calibration
+
+Below the calibration card, **Estimate Calibration** gives a starting
+calibration when you do not have a test strip. It uses the paper's ISO P and
+the reference paper to estimate the pair, and the card above it shows the
+result as soon as the dongle has stored it. Treat the result as a starting
+point and confirm it with a real strip.
 
 ---
 
-# 8. Tools & data
+# 8. Filter factors, custom papers and backups
 
-Open **Setup → Work → Tools & data**. It has three cards.
+## 8.1 Filter factors & ISO
 
-## 8.1 Paper & Filter Editor
-
-The editor changes the paper's coefficients on the dongle. Choose the filter
-and the paper; the editor shows the **Lengthening Factor**, the **ISO R Range**
+Open **Setup → Filter factors & ISO**. The Paper & Filter Editor changes the
+paper's coefficients on the dongle. Choose the filter and the paper; the editor
+shows the **Lengthening Factor**, the **ISO R Range**
 and the **Base ISO P**. For a fixed-grade paper, the factor and ISO R fields are
 inert and the fixed grade is shown instead; the Base ISO P is editable.
 
@@ -138,33 +151,9 @@ overrides**. A save that would go past those is refused rather than dropped.
 
 The editor is an advanced tool. If you only need to choose a paper that is
 already in the catalogue, use **Paper & filter** instead. To add a paper the
-dongle does not have, use **Custom papers** (8.4).
+dongle does not have, use **Custom papers** (8.2).
 
-## 8.2 Estimate Calibration
-
-The estimate card gives a starting calibration when you do not have a test
-strip. It uses the paper's ISO P and the reference paper to estimate the pair.
-Treat the result as a starting point and confirm it with a real strip.
-
-## 8.3 Data Manager
-
-The Data Manager saves and loads two kinds of file on the phone:
-
-- **Settings**: the dongle's persistent settings, including the paper
-  catalogue and calibrations;
-- **Session**: the current tool's readings, trims and selections.
-
-A load always shows a preview and asks for confirmation before it writes
-anything to the dongle. **Save** writes a text file to the phone (on the page,
-it downloads one); **Load** opens one after the preview. A settings file saved
-by the app loads in the page and the other way round. The app never silently
-restores a file at launch, and the page does not either.
-
-On the page, **Save Settings** also sends any Paper & Filter Editor values
-still waiting in the editor before it reads the backup, so the file carries
-every changed value you typed.
-
-## 8.4 Custom papers
+## 8.2 Custom papers
 
 Open **Setup → Custom papers**. A custom paper is a paper the dongle does not
 ship with. Add it from a **PAPERS.CSV** file — the 7-inch's format: `P` rows for
@@ -178,6 +167,24 @@ browser's storage with its calibration pair. It is sent to the meter again on
 every connection, because the dongle's custom-paper table lives in RAM only.
 **Delete** forgets the paper on this phone and tells the meter; the meter's copy
 is only ever in RAM.
+
+## 8.3 Backup & restore
+
+Open **Setup → Backup & restore**. The Data Manager saves and loads two kinds
+of file on the phone:
+
+- **Settings**: the dongle's persistent settings, including the paper
+  catalogue and calibrations;
+- **Session**: the current tool's readings, trims and selections.
+
+A load always shows a preview and asks for confirmation before it writes
+anything to the dongle. **Save** writes a text file to the phone (on the page,
+it downloads one); **Load** opens one after the preview. A settings file saved
+by the app loads in the page and the other way round. The app never silently
+restores a file at launch, and the page does not either.
+
+A value typed in the Paper & Filter Editor is sent when you leave the field or
+the page, so a settings file saved afterwards carries it.
 
 ---
 
@@ -244,7 +251,7 @@ leave with the screen's session; save a Session file if you need them later.
 
 You need:
 
-- a calibrated sensor (chapter 7.4);
+- a calibrated sensor (chapter 7.3);
 - the paper you will print with, at the grade you will print at;
 - a test strip and the reference print you are matching;
 - a way to measure the light on the strip.
@@ -270,7 +277,7 @@ it when you change developer, toner, the light source, or the paper's response.
    time**: the exposure that produced that patch.
 4. Without moving the enlarger or its settings, measure the light on that
    patch with the meter, still in white light. This is the **known lux**.
-5. Open **Setup → Calibration** (or **Tools & data → Estimate Calibration**).
+5. Open **Setup → Paper calibration** (or its **Estimate Calibration** card).
 6. Enter **Known lux** and **Known time (s)**; send the pair.
 7. The dongle multiplies the known lux by the known time to get the paper's
 constant. The app confirms
@@ -364,7 +371,7 @@ every connection the screen reads the dongle's `PAPERS` block: the paper brands,
 the paper types and the filter brands. That is why the sheet says **Connect the
 meter to list papers** when no dongle is attached.
 
-Custom papers you add (8.4) live on the phone or in the browser, not in the
+Custom papers you add (8.2) live on the phone or in the browser, not in the
 built-in catalogue; they are sent to the dongle on each connection.
 
 The catalogue includes the paper's filter system, its kind (variable or fixed
@@ -384,7 +391,7 @@ gives the value; your own measured override always wins.
 
 ## 11.3 Editing a built-in paper
 
-Open **Setup → Tools & data → Paper & Filter Editor**. Choose the paper and the
+Open **Setup → Filter factors & ISO**. Choose the paper and the
 filter, then edit the coefficients:
 
 - **Lengthening Factor**: the paper's speed factor;

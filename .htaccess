@@ -1,0 +1,79 @@
+# DarkroomMeter — Hostinger / LiteSpeed (Apache-compatible) server rules.
+# Lives in public_html next to index.html.
+
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+ErrorDocument 404 /404.html
+
+# ── Canonical URLs ───────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # http → https on the real domain only; Hostinger preview hostnames stay usable.
+  RewriteCond %{HTTP_HOST} ^(www\.)?darkroommeter\.com$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://www.darkroommeter.com%{REQUEST_URI} [R=301,L,NE]
+
+  # Bare domain → www.
+  RewriteCond %{HTTP_HOST} ^darkroommeter\.com$ [NC]
+  RewriteRule ^ https://www.darkroommeter.com%{REQUEST_URI} [R=301,L,NE]
+
+  # /index.html is not a second URL for the home page.
+  RewriteCond %{THE_REQUEST} \s/+index\.html[\s?] [NC]
+  RewriteRule ^index\.html$ / [R=301,L]
+
+  # Never serve repository metadata.
+  RewriteRule (^|/)\.git(/|$) - [F,L]
+  RewriteRule (^|/)\.DS_Store$ - [F,L]
+</IfModule>
+
+# ── Do not serve hidden files or the repo's working notes ───────────
+<IfModule mod_authz_core.c>
+  <FilesMatch "^\.(?!well-known)">
+    Require all denied
+  </FilesMatch>
+  <FilesMatch "^(README\.md|SEO\.md|DESIGN-.*|HELP_ONDEVICE\.txt)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# ── MIME types ──────────────────────────────────────────────────────
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType video/mp4 .mp4
+  AddType video/webm .webm
+  AddType application/vnd.android.package-archive .apk
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# ── Compression ─────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# ── Caching + security headers ──────────────────────────────────────
+<IfModule mod_headers.c>
+  # HTML always revalidates, so a deploy is visible immediately.
+  <FilesMatch "\.(html|htm)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(webp|jpg|jpeg|png|gif|svg|ico|avif|mp4|webm|woff2?)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(xml|txt|json|webmanifest)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

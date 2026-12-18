@@ -5,7 +5,7 @@
 | What you see | What it means | What to do |
 |---|---|---|
 | **No meter** | App: no dongle, or Android has not granted access. Page: the phone is not on the dongle's Wi-Fi | App: check the cable and USB permission. Page: join the dongle's Wi-Fi and tap the link chip |
-| **Linking** | The port is open; the screen is waiting for `HELLO` | Wait a moment; then **Setup → Meter → Reconnect** (app) or tap the link chip (page) |
+| **Linking** | The port is open; the screen is waiting for `HELLO` | Wait a moment; then **Setup → Connection & Wi-Fi → Reconnect** (app) or tap the link chip (page) |
 | **Ready · fw …** | The dongle answered | Normal |
 | **In use by app** | Page only: the Android app holds the USB link | Close the app or unplug USB, then tap the link chip |
 | **No reply** / a short error | The link opened but the dongle did not answer | Unplug, replug, reconnect |
@@ -42,12 +42,12 @@ route to the fix.
 - Accept the Android USB permission.
 - Close any other app that holds the USB port.
 - Try another USB-C port or OTG adapter.
-- Open **Setup → Meter → Reconnect**.
+- Open **Setup → Connection & Wi-Fi → Reconnect**.
 
 ### The page says No meter or In use by app
 
 - **No meter:** the phone is not on the dongle's Wi-Fi, or the network name was
-  changed. Join the network (default **SafelightIO**, password **safelightio**)
+  changed. Join the network (default **DarkroomMeter**, password **darkroommeter**)
   and tap the link chip at the top.
 - **In use by app:** the Android app holds the USB link. Close the app or unplug
   the USB cable; then tap the link chip.
@@ -59,7 +59,7 @@ route to the fix.
 
 - The dongle may have no paper selected; open **Paper & filter**.
 - The catalogue read may still be in flight; wait a moment.
-- Use **Setup → Meter** to see the firmware and the catalogue state.
+- Use **Setup → Connection & Wi-Fi** to see the firmware and the catalogue state.
 
 ### The times are consistently wrong
 
@@ -99,7 +99,7 @@ route to the fix.
 
 ## 14.1 Check your version
 
-The top bar shows **Ready · fw 1.1.0** (or your version). **Setup → Meter** shows
+The top bar shows **Ready · fw 1.1.0** (or your version). **Setup → Connection & Wi-Fi** shows
 the firmware, protocol, board, serial number and per-unit key state. Write the
 version down before an update.
 
@@ -156,13 +156,13 @@ bootloader return to the previous version.
 The same page turns the dongle's Wi-Fi on and off over the cable (**Turn Wi-Fi
 on** / **Turn Wi-Fi off**) and shows whether the radio is on. **Reset the Wi-Fi
 to the default** sends `WIFI RESET` over the cable: the network becomes
-**SafelightIO**, the password **safelightio**, and the radio turns back on.
+**DarkroomMeter**, the password **darkroommeter**, and the radio turns back on.
 Settings and calibrations are not touched.
 
 - While Wi-Fi is off, the dongle's web page cannot be reached; the meter keeps
   working over USB and the page can turn the radio back on.
-- The Android app's **Setup → Meter → Wi-Fi network** card has the same controls
-  and also lets you rename the network and change the password (chapter 7.5).
+- The Android app's **Setup → Connection & Wi-Fi → Wi-Fi network** card has the same controls
+  and also lets you rename the network and change the password (chapter 7.2).
 
 ## 14.5 What the dongle says about an update
 
@@ -266,8 +266,8 @@ updates use the 1200-baud touch and a UF2 file on an **RP2350** USB drive.
 | Proof stability | On/off | From the dongle |
 | Proof uniformity limit | 5–50% | 15% |
 | Paper overrides | 100 filter-grade, 22 Base ISO P | — |
-| Wi-Fi network name | 1–32 plain ASCII characters | SafelightIO |
-| Wi-Fi password | 8–63 plain ASCII characters | safelightio |
+| Wi-Fi network name | 1–32 plain ASCII characters | DarkroomMeter |
+| Wi-Fi password | 8–63 plain ASCII characters | darkroommeter |
 
 ## 15.2 Glossary
 
@@ -292,7 +292,7 @@ or **not genuine**.
 **Sealed** — a shipped dongle with Secure Boot and flash encryption; it runs
 only signed firmware and its flash cannot be read out.
 
-**Wi-Fi network card** — the card on **Setup → Meter** that names the network,
+**Wi-Fi network card** — the card on **Setup → Connection & Wi-Fi** that names the network,
 changes its name and password, resets it to the default, and turns the radio on
 or off.
 
@@ -325,7 +325,7 @@ or shadows.
 |---|---|---|
 | **Exposure / Contrast / Split / Proof / Setup** | Bottom navigation | Switches tool |
 | Paper and brand bar | Under the top bar | Opens **Paper & filter** |
-| Meter state | Top right | Opens **Setup → Meter** |
+| Meter state | Top right | Opens **Setup → Connection & Wi-Fi** |
 | **Measure** | Exposure | One sensor reading and a compute |
 | **Highlights / Shadows** | Contrast, Split | Capture the two spots |
 | **Measure** in a capture tile | Contrast, Split | Measures that spot |
@@ -338,17 +338,17 @@ or shadows.
 | **Columns / Rows** | Proof | Grid size |
 | **Filter brand** | Paper & filter | Chooses the brand rail |
 | Paper brand row | Paper & filter | Opens the paper list |
-| **Gain / Integration time** | Setup → Sensor | Sensor rails |
-| **Averaging samples** | Setup → Sensor | Number of samples |
-| **Known lux / Known time** | Setup → Calibration | Paper calibration pair |
-| **Calibrate Dark / Calibrate Enlarger Light** | Setup → Sensor → Sensor Calibration | Sensor calibration |
-| **Save / Load Settings / Session** | Tools & data → Data Manager | Phone files (downloaded/opened on the page) |
-| **Reconnect** | Setup → Meter | Reopens the USB port |
-| **Per-unit key** | Setup → Meter | genuine, not provisioned, not checked or not genuine |
-| **New network name / New password** | Setup → Meter → Wi-Fi network | Changes the dongle's Wi-Fi network |
-| **Change network** | Setup → Meter → Wi-Fi network | Applies the new name and password (after a confirmation) |
-| **Back to the default network** | Setup → Meter → Wi-Fi network; update page | Resets to SafelightIO / safelightio and turns Wi-Fi on |
-| **Turn Wi-Fi off / Turn Wi-Fi on** | Setup → Meter → Wi-Fi network; update page | Switches the Wi-Fi radio |
+| **Gain / Integration time** | Setup → Sensor settings | Sensor rails |
+| **Averaging samples** | Setup → Sensor settings | Number of samples |
+| **Known lux / Known time** | Setup → Paper calibration | Paper calibration pair |
+| **Calibrate Dark / Calibrate Enlarger Light** | Setup → Sensor calibration | Sensor calibration |
+| **Save / Load Settings / Session** | Setup → Backup & restore | Phone files (downloaded/opened on the page) |
+| **Reconnect** | Setup → Connection & Wi-Fi | Reopens the USB port |
+| **Per-unit key** | Setup → Connection & Wi-Fi | genuine, not provisioned, not checked or not genuine |
+| **New network name / New password** | Setup → Connection & Wi-Fi → Wi-Fi network | Changes the dongle's Wi-Fi network |
+| **Change network** | Setup → Connection & Wi-Fi → Wi-Fi network | Applies the new name and password (after a confirmation) |
+| **Back to the default network** | Setup → Connection & Wi-Fi → Wi-Fi network; update page | Resets to DarkroomMeter / darkroommeter and turns Wi-Fi on |
+| **Turn Wi-Fi off / Turn Wi-Fi on** | Setup → Connection & Wi-Fi → Wi-Fi network; update page | Switches the Wi-Fi radio |
 | **Link chip** | Top bar of the page | Reconnects; shows Linking, Ready, No meter, In use by app |
 | **Full screen** | Top bar of the page | Toggles the browser's full-screen view (iPhone: Add to Home Screen) |
 | **Add paper (CSV) / Export… / Import…** | Setup → Custom papers | Adds, exports or imports a custom paper |
@@ -356,8 +356,8 @@ or shadows.
 ## 15.4 One-page cheat sheet
 
 1. **Connect:** Android app — dongle → phone over USB-C; allow USB; wait for
-   **Ready**. Or join the dongle's Wi-Fi (default **SafelightIO** /
-   **safelightio**) and open `http://safelight.local` in the browser.
+   **Ready**. Or join the dongle's Wi-Fi (default **DarkroomMeter** /
+   **darkroommeter**) and open `http://safelight.local` in the browser.
 2. **Choose:** selection bar → Filter brand, then paper.
 3. **Exposure:** zone rail → V; filter out (colour head at zero); **Measure**;
    use the time and grade.
@@ -371,11 +371,11 @@ or shadows.
 8. **Update:** connect the dongle to the computer; open the update page in
    Chrome or Edge; **Connect to dongle** → **Install update**; wait for
    `OTA OK`; unplug and replug.
-9. **Wi-Fi settings:** **Setup → Meter → Wi-Fi network** (Android app or page):
+9. **Wi-Fi settings:** **Setup → Connection & Wi-Fi → Wi-Fi network** (Android app or page):
    rename the network, change the password, turn the radio on/off or reset to
    the default.
 
 > [!TIP] If in doubt
 > The app's **Help & messages** page quotes the dongle's own refusal and the
-> route to the fix. The **Setup → Meter** page is the first place to look when
+> route to the fix. The **Setup → Connection & Wi-Fi** page is the first place to look when
 > the connection is not **Ready**.

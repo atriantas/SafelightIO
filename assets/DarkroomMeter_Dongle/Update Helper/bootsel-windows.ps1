@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Put the SafelightIO Dongle into BOOTSEL mode.
+Put the DarkroomMeter Dongle into BOOTSEL mode.
 
 .DESCRIPTION
 Finds the meter's USB CDC port by USB VID/PID, opens it at 1200 baud,
@@ -63,9 +63,9 @@ function Get-AllComPorts {
 function Select-Port([string[]]$Ports) {
     if ($Ports.Count -eq 1) { return $Ports[0] }
     if (-not [Environment]::UserInteractive) {
-        throw "More than one SafelightIO Dongle serial port was found: $($Ports -join ', '). Use -Port."
+        throw "More than one DarkroomMeter Dongle serial port was found: $($Ports -join ', '). Use -Port."
     }
-    Write-Step 'Several SafelightIO Dongle serial ports were found:'
+    Write-Step 'Several DarkroomMeter Dongle serial ports were found:'
     for ($i = 0; $i -lt $Ports.Count; $i++) {
         Write-Step ("  [{0}] {1}" -f ($i + 1), $Ports[$i])
     }
@@ -95,18 +95,18 @@ if (-not $Port) {
     $rpPorts = @(Get-RpSerialPorts)
     if ($rpPorts.Count -eq 0) {
         $all = @(Get-AllComPorts)
-        Write-Step "No SafelightIO Dongle USB CDC port (VID 0x$Vid, PID 0x0009/0x000A) was found."
+        Write-Step "No DarkroomMeter Dongle USB CDC port (VID 0x$Vid, PID 0x0009/0x000A) was found."
         if ($all.Count -gt 0) {
             Write-Step "Visible COM ports: $($all -join ', ')."
         }
-        Write-Step 'Check the data cable and that the SafelightIO Dongle is running its normal firmware.'
+        Write-Step 'Check the data cable and that the DarkroomMeter Dongle is running its normal firmware.'
         Write-Step "If it is already in BOOTSEL, the BOOTSEL drive should be visible."
         exit 1
     }
     $Port = Select-Port $rpPorts
 }
 
-Write-Step "SafelightIO Dongle serial port: $Port"
+Write-Step "DarkroomMeter Dongle serial port: $Port"
 Write-Step 'Opening it at 1200 baud to request BOOTSEL mode...'
 
 $serial = $null
@@ -139,7 +139,7 @@ $deadline = (Get-Date).AddSeconds(20)
 while ((Get-Date) -lt $deadline) {
     $drive = Get-BootselDrive
     if ($drive) {
-        Write-Step "Done: the SafelightIO Dongle is in BOOTSEL mode at $($drive.DeviceID)."
+        Write-Step "Done: the DarkroomMeter Dongle is in BOOTSEL mode at $($drive.DeviceID)."
         Write-Step 'Copy the .uf2 to that drive, then wait for it to disappear.'
         exit 0
     }

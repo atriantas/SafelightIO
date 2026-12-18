@@ -192,7 +192,7 @@ top to bottom the panels hold:
 | **Sensor Averaging Samples** | How many readings are averaged per measurement | 1–16, default 5 | Raise for dim or flickering light; lower for speed |
 | **Sensor Gain** | Sensitivity stage | Auto, LOW, MED, HIGH, MAX; default Auto | Leave on Auto unless you need a fixed stage |
 | **Integration Time** | How long each sensor reading lasts | 100–600 ms, default 200 | Longer is quieter and slower; shorter is faster |
-| **SafelightIO v.1.0** | Firmware version | — | Use it when checking an update |
+| **DarkroomMeter v.1.0** | Firmware version | — | Use it when checking an update |
 | **Help** | Opens the Help Center | — | Quick reference on the device |
 
 ## 8.1 Choosing paper and filter

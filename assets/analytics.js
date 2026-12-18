@@ -1,4 +1,4 @@
-/* SafelightIO — behaviour events for GA4.
+/* DarkroomMeter — behaviour events for GA4.
  *
  * The page already sends a page_view through gtag (G-GDYVRYCJWP). This file adds
  * the things GA4 cannot see by itself: how far down the page someone got, which

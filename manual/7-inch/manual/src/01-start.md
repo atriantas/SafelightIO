@@ -1,4 +1,4 @@
-# SafelightIO — User Manual
+# DarkroomMeter — User Manual
 
 **Digital darkroom exposure meter · Firmware 1.0 · Second edition, October 2026**
 
@@ -8,7 +8,7 @@
 > that one number. Once your paper is calibrated, any new light reading becomes a
 > time immediately.
 
-![The SafelightIO on its easel](ManualImage.png)
+![The DarkroomMeter on its easel](ManualImage.png)
 
 *Prototype hardware. The screen in this photo shows an early build; the labels in
 this manual are the ones you will see on firmware 1.0.*
@@ -69,7 +69,7 @@ so labels are often abbreviated; the full name is given the first time.
 
 ## 1.1 What the meter does
 
-SafelightIO is a light meter for black-and-white enlarger printing. You put its
+DarkroomMeter is a light meter for black-and-white enlarger printing. You put its
 sensor where the print will be, press **Measure LUX**, and it tells you how many
 seconds to expose the paper. It can also:
 
@@ -124,7 +124,7 @@ print.
 
 Connect USB-C to charge if the battery is low. Press the power button; the splash
 screen appears with a photography quote, a darkroom tip, the firmware banner
-(**SafelightIO Darkroom Meter v.1.0**, **Prototype - Not for Sale**) and the serial
+(**DarkroomMeter Darkroom Meter v.1.0**, **Prototype - Not for Sale**) and the serial
 number. After a few seconds the main screen opens.
 
 The backlight is deliberately dim while the device boots, then returns to your
@@ -195,7 +195,7 @@ The main screen has three parts:
 - **The sidebar** on the right: paper, filter, sensor, calibration values,
   brightness, battery and the **Help** button. The sidebar is visible on every tab.
 
-At the bottom of the sidebar the device shows **SafelightIO v.1.0**. This is the
+At the bottom of the sidebar the device shows **DarkroomMeter v.1.0**. This is the
 firmware version; it is also on the splash screen and in the Help Center.
 
 > [!NOTE] The screenshots are dim by design
@@ -228,7 +228,7 @@ full reference is chapter 8; in short:
 - **Filter Brand**, **Paper Brand**, **Paper Type**.
 - **Calibration Lux Value**, **Calibration Time Value**.
 - **Sensor Averaging Samples**, **Sensor Gain**, **Integration Time**.
-- **SafelightIO v.1.0** and the **Help** button at the bottom.
+- **DarkroomMeter v.1.0** and the **Help** button at the bottom.
 
 ## 2.3 Common actions
 
@@ -259,7 +259,7 @@ Read the question, then choose. **No** returns without changing anything.
 
 At power-on, before the main screen:
 
-- the banner **SafelightIO Darkroom Meter v.1.0**;
+- the banner **DarkroomMeter Darkroom Meter v.1.0**;
 - **Prototype - Not for Sale**;
 - an **Inspirational quote** and a practical darkroom tip (they change at random);
   for example **Tip: Pre-flash your paper for highlight detail**;

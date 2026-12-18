@@ -6,12 +6,12 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 OUT = Path(__file__).resolve().parent / "figures"
-PAPER = "#FBF8F2"
-INK = "#211E1B"
-MUTED = "#6D635B"
-LINE = "#D9CEBF"
-ORANGE = "#E8730C"
-SOFT = "#F2A33A"
+PAPER = "#F7F6F2"
+INK = "#141414"
+MUTED = "#5C5C57"
+LINE = "#DCD9D0"
+ORANGE = "#C92A2A"
+SOFT = "#F59E0B"
 WHITE = "#FFFFFF"
 BODY = "Segoe UI, Helvetica, Arial, sans-serif"
 DISPLAY = "Georgia, Times New Roman, serif"
@@ -49,8 +49,8 @@ def header(title, sub, width=940):
 def first_session():
     steps = [
         ("1", "Connect", "USB-C to the phone,", "or join its Wi-Fi."),
-        ("2", "Allow USB", "Accept the Android", "USB permission."),
-        ("3", "Choose paper", "Filter brand first,", "then the paper."),
+        ("2", "Choose paper", "Filter brand first,", "then the paper."),
+        ("3", "Choose zone", "Zone V is the usual", "start; swipe to change."),
         ("4", "Calibrate sensor", "Dark, then enlarger", "light. One-time."),
         ("5", "Calibrate paper", "One test strip sets", "the constant."),
         ("6", "Measure & print", "Zone V, Measure,", "use the time."),
@@ -70,8 +70,8 @@ def first_session():
         if i < len(steps) - 1:
             out += arrow(x + 170, 158, x + 183, 158)
         x += 185
-    out += text(24, 244, "Steps 1–5 are setup. After that, day-to-day work is only step 6.", 13, MUTED)
-    return svg(w, 252, "Your first session", "Six steps: connect by USB or Wi-Fi, choose paper, calibrate sensor, calibrate paper, measure", out)
+    out += text(24, 244, "The one-time setup is steps 4 and 5; the rest is each session.", 13, MUTED)
+    return svg(w, 252, "Your first session", "Six steps: connect by USB or Wi-Fi, choose paper, choose a zone, calibrate sensor, calibrate paper, measure", out)
 
 
 def device_map():
@@ -104,10 +104,10 @@ def app_map():
     out += text(24, 66, "The same shell on every tool", 14, MUTED)
     out += box(28, 96, 250, 210)
     out += text(48, 126, "Top bar", 16, INK, "bold")
-    out += text(48, 150, "SafelightIO wordmark", 13, MUTED)
+    out += text(48, 150, "DarkroomMeter wordmark", 13, MUTED)
     out += text(48, 168, "Meter state: No meter,", 13, MUTED)
     out += text(48, 186, "Linking, Ready fw …", 13, MUTED)
-    out += text(48, 216, "Tap the state for Setup > Meter", 11, ORANGE, "bold")
+    out += text(48, 216, "Tap the state for Setup > Connection", 11, ORANGE, "bold")
     out += box(298, 96, 250, 210)
     out += text(318, 126, "Selection bar", 16, INK, "bold")
     out += text(318, 150, "Paper name", 13, MUTED)
@@ -125,7 +125,7 @@ def app_map():
     out += text(768, 186, "Split", 13, MUTED)
     out += text(768, 204, "Proof", 13, MUTED)
     out += text(768, 222, "Setup", 13, MUTED)
-    out += text(24, 342, "Setup is the index: Device, Calibration and Work. The page has the same shell; its link chip shows the same states.", 12, MUTED)
+    out += text(24, 342, "Setup is the index: Meter, Paper, Data and Help. The page has the same shell; its link chip shows the same states.", 12, MUTED)
     return svg(w, h, "The app shell", "Top bar, selection bar, content and bottom navigation", out)
 
 
@@ -220,7 +220,7 @@ def proof_grid():
                 out += f'<rect x="{x0+c*cw}" y="{y0+r*ch}" width="{cw-3}" height="{ch-3}" fill="none" stroke="#FF0000" stroke-width="4"/>'
             if idx == 12:
                 out += f'<rect x="{x0+c*cw}" y="{y0+r*ch}" width="{cw-3}" height="{ch-3}" fill="none" stroke="{ORANGE}" stroke-width="4"/>'
-            out += text(x0 + c * cw + 8, y0 + r * ch + 18, str(idx), 10, "#211E1B")
+            out += text(x0 + c * cw + 8, y0 + r * ch + 18, str(idx), 10, "#141414")
     out += box(650, 96, 266, 164)
     out += text(670, 124, "The frames", 16, INK, "bold")
     out += text(670, 150, "Red: selected cell", 13, MUTED)

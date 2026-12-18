@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build the SafelightIO manual from its Markdown sources.
+"""Build the DarkroomMeter manual from its Markdown sources.
 
 Outputs (all next to the manual):
   examples/eez_ui/MANUAL.md                     canonical Markdown
   examples/eez_ui/MANUAL.html                   self-contained learning edition
-  examples/eez_ui/SafelightIO Dongle — User Manual.pdf  print edition
+  examples/eez_ui/DarkroomMeter Dongle — User Manual.pdf  print edition
 
 Only the standard library and PyMuPDF are required for the PDF.  Run:
 
@@ -36,19 +36,20 @@ FIG = HERE / "figures"
 SOURCES = ["01-start.md", "02-tools.md", "03-control.md", "04-reference.md"]
 MD_OUT = EEZ / "MANUAL.md"
 HTML_OUT = EEZ / "MANUAL.html"
-PDF_OUT = EEZ / "SafelightIO Dongle — User Manual.pdf"
+PDF_OUT = EEZ / "DarkroomMeter Dongle — User Manual.pdf"
 INVENTORY = HERE / "dongle_inventory.json"
 
-PAPER = "#FBF8F2"
-INK = "#211E1B"
-MUTED = "#6D635B"
-LINE = "#D9CEBF"
-ORANGE = "#E8730C"
+PAPER = "#F7F6F2"
+INK = "#141414"
+MUTED = "#5C5C57"
+LINE = "#DCD9D0"
+ORANGE = "#C92A2A"
 
 BANNED = []
 
 COVER_LOGO = HERE / "assets" / "wordmark.png"
 BLACK_LOGO = HERE / "assets" / "wordmark-black.png"
+TAB_ICON = HERE / "assets" / "icon.png"
 DEVICE_PHOTO = HERE / "figures" / "hero-app.png"
 
 FONT_CANDIDATES = {
@@ -504,13 +505,13 @@ def search_data(body: list[Block]) -> list[dict]:
 
 CSS = """
 :root{
-  --paper:#FBF8F2; --ink:#211E1B; --muted:#6D635B; --line:#D9CEBF;
-  --accent:#E8730C; --accent2:#F2A33A; --panel:#FFFFFF; --code:#F2ECE2;
-  --shadow:0 10px 30px rgba(40,30,20,.08); --max:1180px;
+  --paper:#F7F6F2; --ink:#141414; --muted:#5C5C57; --line:#DCD9D0;
+  --accent:#C92A2A; --accent2:#F59E0B; --panel:#FFFFFF; --code:#EFECE5;
+  --shadow:0 10px 30px rgba(20,18,16,.10); --max:1180px;
 }
 html[data-theme="darkroom"]{
-  --paper:#0D0908; --ink:#F4E8D6; --muted:#C9A79A; --line:#3A2620;
-  --accent:#FF4B3E; --accent2:#F2A33A; --panel:#171110; --code:#241A17;
+  --paper:#171412; --ink:#F5F0E8; --muted:#B2A79B; --line:#3B332C;
+  --accent:#FF6F61; --accent2:#F59E0B; --panel:#211C19; --code:#2C2520;
   --shadow:0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
@@ -524,32 +525,32 @@ code{font-family:Consolas,"SFMono-Regular",monospace;background:var(--code);
 hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 .skip{position:absolute;left:-9999px;top:0;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:100}
 .skip:focus{left:10px;top:10px}
-.topbar{position:sticky;top:0;z-index:40;background:rgba(18,15,14,.96);
-  color:#F4E8D6;border-bottom:1px solid rgba(244,232,214,.14);backdrop-filter:blur(8px)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(14,12,11,.96);
+  color:#F5F0E8;border-bottom:1px solid rgba(245,240,232,.14);backdrop-filter:blur(8px)}
 .topbar-inner{max-width:var(--max);margin:0 auto;padding:10px 24px;display:flex;align-items:center;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;color:#F4E8D6;font-weight:600;letter-spacing:.01em}
-.brand img{height:26px;width:auto}
-.brand small{color:#C9A79A;font-weight:400;font-size:12px}
+.brand{display:flex;align-items:center;gap:10px;color:#F5F0E8;font-weight:600;letter-spacing:.01em}
+.brand img{height:22px;width:auto}
+.brand small{color:#B2A79B;font-weight:400;font-size:12px}
 .topbar .spacer{flex:1}
-.tool{border:1px solid rgba(244,232,214,.28);background:transparent;color:#F4E8D6;
+.tool{border:1px solid rgba(245,240,232,.28);background:transparent;color:#F5F0E8;
   border-radius:8px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer}
-.tool:hover{border-color:#F2A33A;color:#F2A33A}
-.tool.primary{background:#E8730C;border-color:#E8730C;color:#fff}
-.hero{background:linear-gradient(145deg,#151110 0%,#211A16 58%,#2B2018 100%);color:#F4E8D6}
+.tool:hover{border-color:#F59E0B;color:#F59E0B}
+.tool.primary{background:#C92A2A;border-color:#C92A2A;color:#fff}
+.hero{background:linear-gradient(145deg,#0E0C0B 0%,#1B1714 58%,#241D19 100%);color:#F5F0E8}
 .hero-inner{max-width:var(--max);margin:auto;padding:52px 24px 44px;
   display:grid;grid-template-columns:1.15fr .85fr;gap:38px;align-items:center}
-.hero .eyebrow{color:#F2A33A;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
+.hero .eyebrow{color:#F59E0B;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:700}
 .hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,5vw,62px);
   line-height:1.03;margin:14px 0 10px;font-weight:700}
-.hero h1 span{color:#E8730C}
-.hero .sub{font-size:18px;color:#D8C8BB;max-width:46ch;margin:0 0 20px}
+.hero h1 span{color:#C92A2A}
+.hero .sub{font-size:18px;color:#DAD1C5;max-width:46ch;margin:0 0 20px}
 .hero .meta{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid rgba(244,232,214,.25);border-radius:999px;padding:5px 11px;
-  font-size:12.5px;color:#E8D8C9}
+.chip{border:1px solid rgba(245,240,232,.25);border-radius:999px;padding:5px 11px;
+  font-size:12.5px;color:#DAD1C5}
 .hero .photo{position:relative;text-align:center}
 .hero .photo img{max-width:100%;border-radius:18px;box-shadow:0 22px 50px rgba(0,0,0,.45);
-  border:1px solid rgba(244,232,214,.2)}
-.hero .photo figcaption{font-size:11.5px;color:#B9A99A;margin-top:10px}
+  border:1px solid rgba(245,240,232,.2)}
+.hero .photo figcaption{font-size:11.5px;color:#9A9085;margin-top:10px}
 .layout{max-width:var(--max);margin:0 auto;padding:34px 24px 70px;
   display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;align-items:start}
 .sidebar{position:sticky;top:78px;max-height:calc(100vh - 100px);overflow:auto;
@@ -581,7 +582,7 @@ th{background:var(--code);font-size:12.5px;text-transform:uppercase;letter-spaci
 tr:last-child td{border-bottom:0}
 figure{margin:22px 0;text-align:center}
 figure img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--line);
-  background:#FBF8F2}
+  background:#F7F6F2}
 .caption{font-size:12.5px;color:var(--muted);font-style:italic;margin:7px 0 0}
 .callout{border-left:4px solid var(--accent);background:var(--code);padding:14px 18px;
   margin:20px 0;border-radius:0 8px 8px 0}
@@ -598,7 +599,7 @@ figure img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--
 .backtop{position:fixed;right:22px;bottom:22px;z-index:30;border:0;border-radius:50%;
   width:44px;height:44px;background:var(--accent);color:#fff;font-size:18px;cursor:pointer;
   display:none;box-shadow:var(--shadow)}
-.search-overlay{position:fixed;inset:0;background:rgba(15,12,10,.72);z-index:60;
+.search-overlay{position:fixed;inset:0;background:rgba(14,12,11,.72);z-index:60;
   display:none;padding:8vh 18px}
 .search-overlay.open{display:block}
 .search-box{max-width:720px;margin:auto;background:var(--paper);border:1px solid var(--line);
@@ -624,11 +625,11 @@ figure img{max-width:100%;height:auto;border-radius:10px;border:1px solid var(--
   .hero{background:#fff;color:#111}
   .hero-inner{display:block;padding:0 0 12pt}
   .hero h1{color:#111;font-size:30pt}
-  .hero h1 span{color:#B3540A}
+  .hero h1 span{color:#A61F1F}
   .hero .sub{color:#333}
   .layout{display:block;padding:0}
   main{max-width:none}
-  main h1{page-break-before:always;break-before:page;border-bottom:1pt solid #B3540A}
+  main h1{page-break-before:always;break-before:page;border-bottom:1pt solid #A61F1F}
   main h1:first-of-type{page-break-before:auto;break-before:auto}
   figure,table,.callout{page-break-inside:avoid;break-inside:avoid}
   .table-wrap{border:0}
@@ -704,6 +705,7 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
     content = intro + "\n" + render_blocks(body, "html")
     search_json = json.dumps(search, ensure_ascii=False).replace("</", "<\\/")
     logo = data_uri(COVER_LOGO)
+    tab_icon = data_uri(TAB_ICON)
     photo = data_uri(DEVICE_PHOTO)
     pdf_href = quote(PDF_OUT.name)
 
@@ -712,15 +714,16 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SafelightIO Dongle — User Manual</title>
-<meta name="description" content="Illustrated user manual for the SafelightIO USB / Wi-Fi dongle, Android app and web app, firmware 1.1 and later.">
+<title>DarkroomMeter Dongle — User Manual</title>
+<link rel="icon" type="image/png" href="{tab_icon}">
+<meta name="description" content="Illustrated user manual for the DarkroomMeter USB / Wi-Fi dongle, Android app and web app, firmware 1.1 and later.">
 <style>{CSS}</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the manual</a>
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#top"><img src="{logo}" alt="SafelightIO"><small>Dongle manual · firmware 1.1+</small></a>
+    <a class="brand" href="#top"><img src="{logo}" alt="DarkroomMeter"><small>Dongle manual · firmware 1.1+</small></a>
     <span class="spacer"></span>
     <button class="tool" id="search-open" type="button" aria-label="Search the manual">Search</button>
     <button class="tool" id="theme" type="button">Darkroom</button>
@@ -732,12 +735,12 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Firmware 1.1+ · Second edition</div>
-      <h1>Safelight<span>IO</span><br><em style="font-size:.55em;color:#E8D8C9">The dongle, explained</em></h1>
+      <h1>Darkroom<span>Meter</span><br><em style="font-size:.55em;color:#DAD1C5">The dongle, explained</em></h1>
       <p class="sub">From the first connection to a finished print: the dongle, the Android app and the web page, every control and every setting, in plain language.</p>
       <div class="meta"><span class="chip">USB / Wi-Fi dongle</span><span class="chip">Android app + web page</span><span class="chip">Five tools</span><span class="chip">Every control explained</span></div>
     </div>
     <figure class="photo">
-      <img src="{photo}" alt="The SafelightIO Exposure screen in the Android app">
+      <img src="{photo}" alt="The DarkroomMeter Exposure screen in the Android app">
       <figcaption>The phone is the dongle’s screen — the Android app over USB, or the web page over Wi-Fi. The screenshots show the app with the screen turned down low; the labels match firmware 1.1 and later.</figcaption>
     </figure>
   </div>
@@ -749,7 +752,7 @@ def build_html(front: list[Block], body: list[Block], toc: list[dict], search: l
   </main>
 </div>
 <footer class="footer">
-  <span>SafelightIO Dongle · Firmware 1.1+ · Second edition, December 2026</span>
+  <span>DarkroomMeter Dongle · Firmware 1.1+ · Second edition, December 2026</span>
   <span><a href="{pdf_href}">Download the print edition (PDF)</a> · <a href="#top">Back to top</a></span>
 </footer>
 <button class="backtop" id="backtop" type="button" aria-label="Back to top">↑</button>
@@ -774,30 +777,30 @@ PDF_CSS = """
 @font-face { font-family: Display; src: url(georgia.ttf); }
 @font-face { font-family: DisplayB; src: url(georgiab.ttf); }
 @font-face { font-family: Mono; src: url(consola.ttf); }
-body { font-family: Body; font-size: 9.3pt; line-height: 1.42; color: #26221F; }
-h1 { font-family: DisplayB; font-size: 22pt; color: #211E1B; margin: 0 0 10pt 0;
-     padding-bottom: 4pt; border-bottom: 1.5pt solid #E8730C; }
-h2 { font-family: BodyB; font-size: 13pt; color: #211E1B; margin: 13pt 0 4pt 0; }
-h3 { font-family: BodyB; font-size: 10.5pt; color: #211E1B; margin: 10pt 0 2pt 0; }
-h4 { font-family: BodyB; font-size: 9.5pt; color: #6D635B; margin: 8pt 0 2pt 0; }
+body { font-family: Body; font-size: 9.3pt; line-height: 1.42; color: #141414; }
+h1 { font-family: DisplayB; font-size: 22pt; color: #141414; margin: 0 0 10pt 0;
+     padding-bottom: 4pt; border-bottom: 1.5pt solid #C92A2A; }
+h2 { font-family: BodyB; font-size: 13pt; color: #141414; margin: 13pt 0 4pt 0; }
+h3 { font-family: BodyB; font-size: 10.5pt; color: #141414; margin: 10pt 0 2pt 0; }
+h4 { font-family: BodyB; font-size: 9.5pt; color: #5C5C57; margin: 8pt 0 2pt 0; }
 p { margin: 0 0 5.5pt 0; }
 ul, ol { margin: 0 0 6pt 16pt; }
 li { margin: 0 0 2.5pt 0; }
 table { width: 100%; border-collapse: collapse; font-size: 7.9pt; margin: 5pt 0 8pt 0; }
-th { background: transparent; text-align: left; padding: 3pt; border: 0.5pt solid #D9CEBF;
-     border-bottom: 1pt solid #B3540A; }
-td { padding: 3pt; border: 0.5pt solid #D9CEBF; vertical-align: top; }
-.callout { background: #FDF3E7; border-left: 3pt solid #E8730C; padding: 6pt 8pt; margin: 7pt 0; }
+th { background: transparent; text-align: left; padding: 3pt; border: 0.5pt solid #DCD9D0;
+     border-bottom: 1pt solid #A61F1F; }
+td { padding: 3pt; border: 0.5pt solid #DCD9D0; vertical-align: top; }
+.callout { background: #F3EFE8; border-left: 3pt solid #C92A2A; padding: 6pt 8pt; margin: 7pt 0; }
 .callout.note { background: #EEF3F7; border-left-color: #3D6E9E; }
 .callout.tip { background: #EDF5F2; border-left-color: #2A7F7F; }
 .callout.warning { background: #F8E9E6; border-left-color: #B3261E; }
-.callout-title { font-family: BodyB; font-size: 7.5pt; color: #B3540A; margin: 0 0 2pt 0; }
+.callout-title { font-family: BodyB; font-size: 7.5pt; color: #A61F1F; margin: 0 0 2pt 0; }
 .figure { text-align: center; margin: 6pt 0 0 0; }
-.caption { font-family: BodyI; font-size: 7.8pt; color: #6D635B; text-align: center;
+.caption { font-family: BodyI; font-size: 7.8pt; color: #5C5C57; text-align: center;
            margin: 2pt 0 8pt 0; }
-code { font-family: Mono; font-size: 8pt; background: #F2ECE2; }
-hr { border-top: 0.5pt solid #D9CEBF; margin: 8pt 0; }
-a { color: #B3540A; }
+code { font-family: Mono; font-size: 8pt; background: #EFECE5; }
+hr { border-top: 0.5pt solid #DCD9D0; margin: 8pt 0; }
+a { color: #A61F1F; }
 strong { font-family: BodyB; }
 """
 
@@ -837,11 +840,11 @@ def _chapter_html(chapter: dict) -> str:
 
 
 def _page_footer(page, chapter_title: str, number: int, fonts: dict, pdf):
-    page.draw_line((54, 806), (541, 806), color=(0.85, 0.81, 0.76), width=0.5)
+    page.draw_line((54, 806), (541, 806), color=(0.863, 0.851, 0.816), width=0.5)
     page.insert_text((54, 820), chapter_title, fontsize=7, fontname="helv",
-                     color=(0.42, 0.38, 0.34))
+                     color=(0.361, 0.361, 0.341))
     page.insert_text((541 - 24, 820), str(number), fontsize=7, fontname="helv",
-                     color=(0.42, 0.38, 0.34))
+                     color=(0.361, 0.361, 0.341))
 
 
 def _register_fonts(page, fonts: dict):
@@ -862,36 +865,36 @@ def _register_fonts(page, fonts: dict):
 def _draw_cover(page, fonts: dict, logo: Path):
     import pymupdf
 
-    page.draw_rect(page.rect, color=None, fill=(0.984, 0.973, 0.949))
-    page.draw_rect(pymupdf.Rect(0, 0, 595, 430), color=None, fill=(0.082, 0.071, 0.063))
+    page.draw_rect(page.rect, color=None, fill=(0.969, 0.965, 0.949))
+    page.draw_rect(pymupdf.Rect(0, 0, 595, 430), color=None, fill=(0.055, 0.047, 0.043))
     names = _register_fonts(page, fonts)
     if logo.exists():
         page.insert_image(pymupdf.Rect(54, 52, 294, 97), filename=str(logo))
     page.insert_text((54, 146), "DONGLE MANUAL  ·  FIRMWARE 1.1+", fontsize=8.5,
-                     fontname=names.get("bodyb", "helv"), color=(0.95, 0.64, 0.23))
+                     fontname=names.get("bodyb", "helv"), color=(0.961, 0.620, 0.043))
     page.insert_text((54, 218), "The dongle", fontsize=35,
-                     fontname=names.get("displayb", "times-bold"), color=(0.957, 0.91, 0.84))
+                     fontname=names.get("displayb", "times-bold"), color=(0.961, 0.941, 0.910))
     page.insert_text((54, 258), "explained", fontsize=35,
-                     fontname=names.get("displayb", "times-bold"), color=(0.91, 0.45, 0.05))
+                     fontname=names.get("displayb", "times-bold"), color=(0.788, 0.165, 0.165))
     page.insert_text((54, 300), "From the first connection to a finished print.", fontsize=11.5,
-                     fontname=names.get("body", "helv"), color=(0.86, 0.78, 0.70))
-    page.draw_line((54, 325), (134, 325), color=(0.91, 0.45, 0.05), width=2)
+                     fontname=names.get("body", "helv"), color=(0.855, 0.820, 0.773))
+    page.draw_line((54, 325), (134, 325), color=(0.788, 0.165, 0.165), width=2)
 
     strip_y = 470
     page.insert_text((54, 454), "THE TONE SCALE", fontsize=7.5,
-                     fontname=names.get("bodyb", "helv"), color=(0.42, 0.38, 0.34))
+                     fontname=names.get("bodyb", "helv"), color=(0.361, 0.361, 0.341))
     count = 11
     width = 487 / count
     for index in range(count):
         value = index / (count - 1)
         shade = 0.06 + value * 0.88
         page.draw_rect(pymupdf.Rect(54 + index * width, strip_y, 54 + (index + 1) * width, strip_y + 24),
-                       color=(0.85, 0.81, 0.76), fill=(shade, shade, shade), width=0.4)
+                       color=(0.863, 0.851, 0.816), fill=(shade, shade, shade), width=0.4)
         page.insert_text((54 + index * width + width / 2 - 2, strip_y + 36), str(index),
                          fontsize=6.5, fontname=names.get("body", "helv"),
-                         color=(0.42, 0.38, 0.34))
+                         color=(0.361, 0.361, 0.341))
     page.insert_text((54, 550), "Inside", fontsize=16,
-                     fontname=names.get("displayb", "times-bold"), color=(0.13, 0.12, 0.11))
+                     fontname=names.get("displayb", "times-bold"), color=(0.078, 0.078, 0.078))
     lines = [
         "Five tools: Exposure, Contrast, Split Grade, Virtual Proof, Setup.",
         "Every control and readout, with screen maps and step diagrams.",
@@ -899,42 +902,42 @@ def _draw_cover(page, fonts: dict, logo: Path):
     ]
     for index, line in enumerate(lines):
         page.insert_text((54, 578 + index * 19), line, fontsize=9.2,
-                         fontname=names.get("body", "helv"), color=(0.22, 0.20, 0.18))
-    page.draw_line((54, 780), (541, 780), color=(0.85, 0.81, 0.76), width=0.6)
+                         fontname=names.get("body", "helv"), color=(0.184, 0.184, 0.173))
+    page.draw_line((54, 780), (541, 780), color=(0.863, 0.851, 0.816), width=0.6)
     page.insert_text((54, 800), "Second edition  ·  December 2026  ·  Firmware 1.1+", fontsize=8,
-                     fontname=names.get("body", "helv"), color=(0.42, 0.38, 0.34))
+                     fontname=names.get("body", "helv"), color=(0.361, 0.361, 0.341))
     if BLACK_LOGO.exists():
-        page.insert_image(pymupdf.Rect(541 - 84, 788, 541, 804), filename=str(BLACK_LOGO))
+        page.insert_image(pymupdf.Rect(541 - 129, 788, 541, 804), filename=str(BLACK_LOGO))
     else:
-        page.insert_text((541 - 84, 800), "SafelightIO", fontsize=8,
-                         fontname=names.get("bodyb", "helv"), color=(0.91, 0.45, 0.05))
+        page.insert_text((541 - 84, 800), "DarkroomMeter", fontsize=8,
+                         fontname=names.get("bodyb", "helv"), color=(0.788, 0.165, 0.165))
 
 
 def _draw_toc(page, chapters: list[dict], page_numbers: list[int], fonts: dict):
     import pymupdf
 
     names = _register_fonts(page, fonts)
-    page.draw_rect(page.rect, color=None, fill=(0.984, 0.973, 0.949))
+    page.draw_rect(page.rect, color=None, fill=(0.969, 0.965, 0.949))
     page.insert_text((54, 86), "Contents", fontsize=28,
-                     fontname=names.get("displayb", "times-bold"), color=(0.13, 0.12, 0.11))
-    page.draw_line((54, 104), (541, 104), color=(0.91, 0.45, 0.05), width=1.5)
+                     fontname=names.get("displayb", "times-bold"), color=(0.078, 0.078, 0.078))
+    page.draw_line((54, 104), (541, 104), color=(0.788, 0.165, 0.165), width=1.5)
     page.insert_text((54, 130), "Fifteen chapters, in the order you will use them.", fontsize=9,
-                     fontname=names.get("body", "helv"), color=(0.42, 0.38, 0.34))
+                     fontname=names.get("body", "helv"), color=(0.361, 0.361, 0.341))
     y = 168
     for chapter, number in zip(chapters, page_numbers):
         title = chapter["title"]
         page.insert_text((54, y), title, fontsize=10.2,
-                         fontname=names.get("body", "helv"), color=(0.13, 0.12, 0.11))
+                         fontname=names.get("body", "helv"), color=(0.078, 0.078, 0.078))
         width = pymupdf.get_text_length(title, fontname="helv", fontsize=10.2)
         x1 = 54 + width + 6
         x2 = 541 - 20
         for x in range(int(x1), int(x2), 5):
-            page.draw_circle((x, y - 2), 0.35, color=(0.55, 0.50, 0.45), fill=(0.55, 0.50, 0.45), width=0)
+            page.draw_circle((x, y - 2), 0.35, color=(0.420, 0.420, 0.392), fill=(0.420, 0.420, 0.392), width=0)
         page.insert_text((541 - 14, y), str(number), fontsize=10,
-                         fontname=names.get("bodyb", "helv"), color=(0.91, 0.45, 0.05))
+                         fontname=names.get("bodyb", "helv"), color=(0.788, 0.165, 0.165))
         y += 27
     page.insert_text((54, 790), "Page numbers match the printed footer.", fontsize=7.5,
-                     fontname=names.get("bodyi", "helv"), color=(0.42, 0.38, 0.34))
+                     fontname=names.get("bodyi", "helv"), color=(0.361, 0.361, 0.341))
 
 
 def build_pdf(front: list[Block], body: list[Block]) -> None:
@@ -1022,11 +1025,11 @@ def build_pdf(front: list[Block], body: list[Block]) -> None:
         toc.append([1, chapter["title"], number])
     final.set_toc(toc)
     final.set_metadata({
-        "title": "SafelightIO Dongle - User Manual",
-        "author": "SafelightIO",
+        "title": "DarkroomMeter Dongle - User Manual",
+        "author": "DarkroomMeter",
         "subject": "Darkroom exposure meter dongle, Android app and web page, firmware 1.1 and later",
         "keywords": "darkroom, enlarger, exposure, contrast, split grade, virtual proof",
-        "creator": "SafelightIO manual build",
+        "creator": "DarkroomMeter manual build",
         "producer": "PyMuPDF",
     })
     try:
@@ -1082,7 +1085,7 @@ def lint(markdown: str) -> list[str]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build the SafelightIO manual.")
+    parser = argparse.ArgumentParser(description="Build the DarkroomMeter manual.")
     parser.add_argument("--check", action="store_true", help="run the coverage/lint checks")
     parser.add_argument("--html-only", action="store_true")
     parser.add_argument("--pdf-only", action="store_true")

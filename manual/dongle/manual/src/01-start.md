@@ -1,4 +1,4 @@
-# SafelightIO Dongle — User Manual
+# DarkroomMeter Dongle — User Manual
 
 **USB / Wi-Fi darkroom exposure meter · Android app and web app · Firmware 1.1 and later · Second edition, December 2026**
 
@@ -8,7 +8,7 @@
 > number. Once your paper is calibrated, any new reading becomes a time
 > immediately.
 
-![The Exposure screen in the SafelightIO Android app](manual/figures/hero-app.png)
+![The Exposure screen in the DarkroomMeter Android app](manual/figures/hero-app.png)
 
 *The phone is the dongle's screen — the Android app over USB, or the page in
 your phone's browser over the dongle's Wi-Fi. The screenshots show the Android
@@ -48,7 +48,7 @@ browser over Wi-Fi. Both show the same tools and the same words.
 > file is loaded at launch. If the app says **Connect the meter to list
 > papers**, the paper list is simply not available until the dongle answers.
 > The Wi-Fi network name and password live on the dongle as well; custom
-> papers you add live on the phone or in the browser (chapter 8.4).
+> papers you add live on the phone or in the browser (chapter 8.2).
 
 ## Contents
 
@@ -58,8 +58,8 @@ browser over Wi-Fi. Both show the same tools and the same words.
 4. **Contrast** — two readings, one time and a suggested grade
 5. **Split Grade** — a soft leg and a hard leg, added together
 6. **Virtual Proof** — preview the print and check the enlarger's evenness
-7. **Setup** — Meter, Wi-Fi network, Paper & filter, Custom papers, Calibration, Sensor, Help and About
-8. **Tools & data** — paper editor, estimate, backups and custom papers
+7. **Setup** — the index; Connection & Wi-Fi, sensor calibration and settings, paper calibration
+8. **Filter factors, custom papers and backups** — the paper editor, your own papers and files
 9. **Saving, loading and storage** — settings, sessions, phone files and dongle memory
 10. **Calibrating a paper** — the one-time job that makes the times accurate
 11. **The paper and filter database** — what the dongle holds, editing a paper, and adding your own
@@ -74,12 +74,12 @@ browser over Wi-Fi. Both show the same tools and the same words.
 
 ## 1.1 What the dongle does
 
-The SafelightIO dongle is a small USB-C and Wi-Fi light meter. One end carries
+The DarkroomMeter dongle is a small USB-C and Wi-Fi light meter. One end carries
 the light sensor. It measures the light on the easel and works out how long to
 expose the paper. The current board is the **ESP32-S3 Zero** (8 MB flash,
 2 MB PSRAM).
 
-It is the same metering engine as the 7-inch SafelightIO, without the screen.
+It is the same metering engine as the 7-inch DarkroomMeter, without the screen.
 The dongle has:
 
 - the TSL2591 light sensor and its dark/light calibration;
@@ -113,21 +113,21 @@ needs an internet connection.
 
 ## 1.3 What you need
 
-You need the SafelightIO dongle, your paper and filter brand, and a test strip
+You need the DarkroomMeter dongle, your paper and filter brand, and a test strip
 for the paper calibration. Then choose one or both ways to show the screen:
 
 **The Android app (USB-C)**
 
 - an Android phone with USB-C and USB host (OTG) support;
-- the SafelightIO Android app installed on the phone;
+- the DarkroomMeter Android app installed on the phone;
 - a USB-C cable or USB-C OTG adapter that passes data, not just power.
 
 **The web page (Wi-Fi)**
 
 - any phone or tablet with a browser — iPhone, iPad or Android;
 - a USB charger or power bank to power the dongle (it has no battery);
-- the dongle's Wi-Fi network: by default **SafelightIO**, password
-  **safelightio**;
+- the dongle's Wi-Fi network: by default **DarkroomMeter**, password
+  **darkroommeter**;
 - the page at `http://safelight.local` or `http://192.168.4.1`.
 
 - Your paper, your filter brand and a test strip for the paper calibration.
@@ -159,14 +159,15 @@ without redoing a calibration.
 
 The phone powers the dongle. On some phones the USB mode must be set to
 **File transfer / MTP** or **USB controlled by this device**; the app shows the
-permission dialog either way. **Setup → Meter → Reconnect** reopens the link.
+permission dialog either way. **Setup → Connection & Wi-Fi → Reconnect** reopens
+the link.
 
 ### B. The web page, over the dongle's Wi-Fi
 
 1. Power the dongle from a USB charger or power bank.
-2. On the phone, open the Wi-Fi settings and join the network **SafelightIO**
-   with the password **safelightio** (the defaults; you can change both in the
-   Wi-Fi card, chapter 7.5).
+2. On the phone, open the Wi-Fi settings and join the network **DarkroomMeter**
+   with the password **darkroommeter** (the defaults; you can change both in the
+   Wi-Fi card, chapter 7.2).
 3. Open `http://safelight.local` or `http://192.168.4.1` in the browser. The
    link chip at the top goes to **Ready · fw …**.
 4. On an iPhone or iPad, tap **Share → Add to Home Screen** to keep the page
@@ -189,13 +190,14 @@ own web server.
 |---|---|---|
 | 1 | Connect: USB-C to the phone, or join the dongle's Wi-Fi and open its page | **1.4** |
 | 2 | Choose the filter brand and the paper | **Paper & filter** sheet |
-| 3 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor → Sensor Calibration** |
-| 4 | Calibrate the paper with one test strip | **Setup → Calibration** or **Tools & data → Estimate Calibration** |
-| 5 | Measure the easel and print | **Exposure** |
+| 3 | Choose the zone: **V** is the usual start | **Exposure** |
+| 4 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor calibration** |
+| 5 | Calibrate the paper with one test strip | **Setup → Paper calibration** |
+| 6 | Measure the easel and print | **Exposure** |
 
 (With the Android app, allowing the USB permission is part of step 1.)
-Steps 3 and 4 are one-time jobs per device, paper and light source. Step 2 is
-repeated when you change paper. Step 5 is the everyday job.
+Steps 4 and 5 are one-time jobs per device, paper and light source. Steps 2, 3
+and 6 are repeated as you work.
 
 ### Step 1 — Connect the dongle
 
@@ -226,16 +228,16 @@ answer.
 
 ### Step 4 — Calibrate the sensor
 
-Open **Setup → Sensor → Sensor Calibration**. Do **Calibrate Dark** with
+Open **Setup → Sensor calibration**. Do **Calibrate Dark** with
 the sensor covered, then **Calibrate Enlarger Light** with the enlarger on and
 the sensor in the light. This is the sensor's zero and its reference; it is one
 of the two calibrations that make the lux numbers trustworthy.
 
 ### Step 5 — Calibrate the paper
 
-Open **Setup → Calibration** and enter the **Known lux** and **Known time**
-from a test strip, or use **Setup → Tools & data → Estimate Calibration** to
-estimate the pair. Follow the steps in chapter 10. The dongle stores the paper's
+Open **Setup → Paper calibration** and enter the **Known lux** and **Known
+time** from a test strip, or use the **Estimate Calibration** card on the same
+page to estimate the pair. Follow the steps in chapter 10. The dongle stores the paper's
 constant; the app reads it back on every connection.
 
 ### Step 6 — Measure and print
@@ -269,9 +271,9 @@ answer yet, the answer area says so and tells you which measurement is missing.
 
 Every tool uses the same shell:
 
-- **Top bar:** the SafelightIO wordmark on the left and the meter state on the
+- **Top bar:** the DarkroomMeter wordmark on the left and the meter state on the
   right. The state is **No meter**, **Linking**, **Ready · fw …** or a short
-  error. Tap it to open **Setup → Meter**.
+  error. Tap it to open **Setup → Connection & Wi-Fi**.
 - **Selection bar:** the paper on the left and the filter brand on the right.
   Tap it to open **Paper & filter**. This is the only place the paper and brand
   are chosen.
@@ -319,20 +321,26 @@ competing authority for the same number.
 
 ## 2.3 Setup is the index
 
-Tap **Setup** in the bottom navigation. The index has three groups:
+Tap **Setup** in the bottom navigation. The index has four groups, in the
+order you set things up:
 
 | Group | Pages |
 |---|---|
-| **Device** | **Meter**, **Paper & filter**, **Custom papers** |
-| **Calibration** | **Calibration**, **Sensor** |
-| **Work** | **Tools & data**, **Help & messages**, **About** |
+| **Meter** | **Connection & Wi-Fi**, **Sensor calibration**, **Sensor settings** |
+| **Paper** | **Paper & filter**, **Paper calibration**, **Filter factors & ISO**, **Custom papers** |
+| **Data** | **Backup & restore** |
+| **Help** | **Help & messages**, **About** |
 
-The index is not a settings dump. Each row opens a page with one job. The
-**Meter** page reports the connection, firmware and per-unit key, and carries
-the **Wi-Fi network** card; **Paper & filter** opens the same sheet as the
-selection bar; **Custom papers** lists the papers you added on this phone;
-**Calibration** is the paper's two numbers; **Sensor** is gain, integration
-time, averaging and the Sensor Calibration card.
+The index is not a settings dump. Each row opens a page with one job, and its
+second line says where that job stands — **Not calibrated**, **Dark done ·
+Light good**, **Calibrated** — once the meter has answered. **Connection &
+Wi-Fi** reports the connection, firmware and per-unit key, and carries the
+**Wi-Fi network** card; **Sensor calibration** is the dark and enlarger-light
+calibrations; **Sensor settings** is gain, integration time and averaging;
+**Paper & filter** opens the same sheet as the selection bar; **Paper
+calibration** is the paper's two numbers and the estimator; **Filter factors &
+ISO** is the paper editor; **Custom papers** lists the papers you added on this
+phone; **Backup & restore** saves and loads files.
 
 ## 2.4 Connecting, reconnecting and the USB permission
 
@@ -348,7 +356,7 @@ again.
 | **In use by app** | Page only: the Android app holds the USB link |
 | A short error | The link opened but the dongle did not answer, or the firmware refused |
 
-If the app stays on **No meter**, open **Setup → Meter** and use **Reconnect**.
+If the app stays on **No meter**, open **Setup → Connection & Wi-Fi** and use **Reconnect**.
 If that fails, unplug and replug the dongle. If the phone has a USB mode switch,
 set it to allow the connected device.
 
@@ -356,11 +364,11 @@ If the page says **No meter**, check that the phone is still joined to the
 dongle's Wi-Fi network (its name may have been changed), then tap the link chip
 at the top. If it says **In use by app**, close the Android app or unplug the
 USB cable, then tap the link chip again. If the Wi-Fi card says **Wi-Fi is
-off**, turn the radio back on from the Android app over USB (chapter 7.5).
+off**, turn the radio back on from the Android app over USB (chapter 7.2).
 
 > [!IMPORTANT] One app, one dongle
 > Close any other app that is holding the USB port. Android gives the port to
-> one app at a time. The SafelightIO app will show **No meter** if another app
+> one app at a time. The DarkroomMeter app will show **No meter** if another app
 > owns it. The dongle can still serve its web page while another USB app holds
 > the port; only the app's own link is taken.
 
@@ -394,7 +402,7 @@ that live on the old phone are not.
 
 The page is served by the dongle and has the same five tabs — **Exposure**,
 **Contrast**, **Split**, **Proof**, **Setup** — the same **Paper & filter** sheet
-and the same Setup pages as the Android app, including **Tools & data**,
+and the same Setup pages as the Android app, including **Backup & restore**,
 **Custom papers**, **Help & messages** and **About**.
 
 - **No install needed.** Open the address; on iOS add the page to the Home
@@ -409,7 +417,7 @@ and the same Setup pages as the Android app, including **Tools & data**,
 - **Save Settings** also saves the Paper & Filter Editor values still pending
   in the editor. **Load Settings** and **Load Session** show a preview and ask
   before anything is written to the dongle.
-- **About** shows the firmware and the SafelightIO ID, and links to this manual
+- **About** shows the firmware and the DarkroomMeter ID, and links to this manual
   and the app download.
 - **The page is plain HTTP on the dongle's own network.** That is what lets an
   iPhone open it with no certificate and no app. Treat the dongle's Wi-Fi
@@ -589,6 +597,6 @@ the paper (chapter 10).
 card says so. Try another brand, or edit the paper in the Paper & Filter Editor.
 
 **The app says No meter.** Check the cable and the Android USB permission; open
-**Setup → Meter → Reconnect**.
+**Setup → Connection & Wi-Fi → Reconnect**.
 
 ---

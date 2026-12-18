@@ -3,32 +3,35 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<!-- SEO: the page is canonical on GitHub Pages until it moves to its own server.
-     When it moves, change the four absolute URLs below (canonical, og:url,
-     og:image, twitter:image) and sitemap.xml together — they must agree. -->
-<title>SafelightIO — darkroom exposure meter for the enlarger</title>
+<!-- SEO: the canonical home is https://www.darkroommeter.com/ — the four absolute
+     URLs below (canonical, og:url, og:image, twitter:image) and sitemap.xml
+     must agree with it. -->
+<title>DarkroomMeter — darkroom exposure meter for the enlarger</title>
 <meta name="description" content="Darkroom exposure meter: one easel reading gives exposure, grade and split-grade timing before you cut paper. A USB-C dongle, or a 7″ standalone." />
 <meta name="color-scheme" content="light" />
-<meta name="theme-color" content="#f5f4ed" />
+<meta name="theme-color" content="#F7F6F2" />
+<meta name="apple-mobile-web-app-title" content="DarkroomMeter" />
 <meta name="robots" content="index, follow, max-image-preview:large" />
-<link rel="canonical" href="https://atriantas.github.io/SafelightIO/" />
+<link rel="canonical" href="https://www.darkroommeter.com/" />
 <link rel="icon" href="assets/favicon.png" sizes="48x48" type="image/png" />
+<link rel="icon" href="favicon.ico" sizes="any" />
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
 <link rel="preload" as="image" href="assets/Hero.webp" type="image/webp" fetchpriority="high" />
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Cyanowood" />
-<meta property="og:title" content="SafelightIO — darkroom exposure meter for the enlarger" />
+<meta property="og:site_name" content="DarkroomMeter" />
+<meta property="og:title" content="DarkroomMeter — darkroom exposure meter for the enlarger" />
 <meta property="og:description" content="Darkroom exposure meter: one easel reading gives exposure, grade and split-grade timing before you cut paper. A USB-C dongle, or a 7″ standalone." />
-<meta property="og:url" content="https://atriantas.github.io/SafelightIO/" />
-<meta property="og:image" content="https://atriantas.github.io/SafelightIO/assets/og-safelightio.jpg" />
+<meta property="og:url" content="https://www.darkroommeter.com/" />
+<meta property="og:image" content="https://www.darkroommeter.com/assets/og-darkroommeter.jpg" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="SafelightIO, a darkroom exposure meter on the easel of an enlarger, beside the line: measure the print before you make it." />
+<meta property="og:image:alt" content="DarkroomMeter, a darkroom exposure meter on the easel of an enlarger, beside the line: measure the print before you make it." />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="SafelightIO — darkroom exposure meter for the enlarger" />
+<meta name="twitter:title" content="DarkroomMeter — darkroom exposure meter for the enlarger" />
 <meta name="twitter:description" content="An Android wired dongle for darkroom printing, or a standalone 7″ meter. One easel reading gives exposure, grade and split-grade timing." />
-<meta name="twitter:image" content="https://atriantas.github.io/SafelightIO/assets/og-safelightio.jpg" />
+<meta name="twitter:image" content="https://www.darkroommeter.com/assets/og-darkroommeter.jpg" />
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GDYVRYCJWP"></script>
 <script>
@@ -41,10 +44,10 @@
 <script>
 document.documentElement.classList.add('js');
 try {
-  if (localStorage.getItem('safelightio:room') === 'on') {
+  if (localStorage.getItem('darkroommeter:room') === 'on') {
     document.documentElement.classList.add('safelight');
     var themeMeta = document.querySelector('meta[name="theme-color"]');
-    if (themeMeta) themeMeta.setAttribute('content', '#220d07');
+    if (themeMeta) themeMeta.setAttribute('content', '#171412');
   }
 } catch (e) {}
 </script>
@@ -76,34 +79,38 @@ try {
 
 :root {
   /* ─── Surface (3 levels) ─────────────────────────────────────────
-   * Parchment (bg) → Ivory (surface) → Warm Sand (surface-warm).
-   * Never pure white as the page background: the warm cream is the brand. */
-  --bg: #f5f4ed;
-  --surface: #faf9f5;
-  --surface-warm: #e8e6dc;   /* Warm Sand — button bg, prominent interactive surfaces */
+   * Warm Fiber-Base Paper (bg) → Clean Matte White (surface) → a
+   * deeper paper stock for media wells and pressed controls.
+   * Never pure white as the page background: the warm paper is the brand. */
+  --bg: #F7F6F2;
+  --surface: #FFFFFF;
+  --surface-warm: #EFECE5;   /* Deeper paper stock — media wells, pressed controls */
 
   /* ─── Foreground ramp (4 levels) ────────────────────────────────
-   * Every gray carries a yellow-brown undertone. No cool blue-grays. */
-  --fg: #141413;             /* Near-black with a warm brown cast, never a neutral #000 */
-  --fg-2: #3d3d3a;           /* Dark Warm — dark text links, emphasized secondary text */
-  --muted: #5e5d59;          /* Olive Gray — secondary body text */
-  --meta: #6f6e68;           /* Stone Gray — tertiary text, footnotes, metadata.
-                              * Darkened from #87867f so 9.5–10px labels clear AA
-                              * (4.85 on --surface, 4.64 on --bg). */
+   * Dmax Rich Black down to Midtone Grey. Warm-neutral, never cool blue. */
+  --fg: #141414;             /* Dmax Rich Black — primary text; never pure #000 */
+  --fg-2: #2F2F2C;           /* Dark Warm — dark text links, emphasized secondary text */
+  --muted: #5C5C57;          /* Midtone Grey — secondary body text */
+  --meta: #6B6B64;           /* Stone Grey — tertiary text, footnotes, metadata.
+                              * 5.37 on --surface, 4.96 on --bg, 4.55 on
+                              * --surface-warm; clear AA at the 9.5–10px labels. */
 
   /* ─── Border (2 levels) ──────────────────────────────────────────
-   * Cream-tinted borders — the gentlest possible containment. */
-  --border: #f0eee6;         /* Border Cream — standard light-theme border */
-  --border-soft: #e8e6dc;    /* Border Warm — section dividers, emphasized containment */
+   * Subtle paper edge; the soft level is a lighter cut of the same paper. */
+  --border: #DCD9D0;         /* Subtle Paper Edge — standard light-theme border */
+  --border-soft: #E8E5DD;    /* Lighter Paper Edge — section dividers, containment */
 
   /* ─── Accent ──────────────────────────────────────────────────────
-   * Cyanotype Brand — the only chromatic element on most screens.
-   * Used for primary CTA buttons and highest-signal brand moments only. */
-  --accent: #0E6774;
-  --accent-on: #faf9f5;      /* Ivory — fg when cyanotype is the bg */
-  --accent-text: #0B5561;    /* Cyanotype as TYPE. The fill colour above gives
-                              * 6.21:1 with its ivory label; this one is 8.02:1 on
-                              * --surface and 6.75:1 on --surface-warm. */
+   * Safelight Red — the only chromatic element on most screens. Used
+   * sparingly for primary CTA buttons, active states and badges.
+   * Warm Amber is the secondary accent, reserved for hover feedback. */
+  --accent: #C92A2A;
+  --accent-on: #FFFFFF;      /* Clean Matte White — fg when Safelight Red is the bg */
+  --accent-text: #C92A2A;    /* Safelight Red as TYPE: 5.46:1 on --surface and
+                              * 5.05:1 on --bg — clear AA at body sizes. */
+  --accent-hover: #F59E0B;   /* Warm Amber — hover borders, washes and fills */
+  --accent-hover-on: #141414; /* Dmax Rich Black — fg when Warm Amber is the bg */
+  --accent-hover-ink: #8A5A00; /* Warm Amber as TYPE on paper: 5.48 on --bg. */
   /* No status palette: this page has no forms, no async states and no
    * errors to report. Anything added later has to be derived per theme
    * and checked against the surface it lands on. */
@@ -258,19 +265,19 @@ html.nav-over-dark .topnav.is-stuck {
 html.nav-over-dark .brand-logo-day { display: none; }
 html.nav-over-dark .brand-logo-room { display: block; }
 html.nav-over-dark .nav-links a { color: color-mix(in oklab, var(--surface) 76%, transparent); }
-html.nav-over-dark .nav-links a:hover { color: var(--surface); }
+html.nav-over-dark .nav-links a:hover { color: var(--accent-hover); }
 html.nav-over-dark .nav-utils { border-left-color: color-mix(in oklab, var(--surface) 18%, transparent); }
 html.nav-over-dark .nav-util { color: color-mix(in oklab, var(--surface) 76%, transparent); }
 html.nav-over-dark .nav-util:hover {
-  color: var(--surface);
-  background: color-mix(in oklab, var(--surface) 12%, transparent);
+  color: var(--accent-hover);
+  background: color-mix(in oklab, var(--accent-hover) 14%, transparent);
 }
 html.nav-over-dark .nav-util:active { background: color-mix(in oklab, var(--surface) 18%, transparent); }
 html.nav-over-dark .menu-btn {
   color: var(--surface);
   border-color: color-mix(in oklab, var(--surface) 30%, transparent);
 }
-html.nav-over-dark .menu-btn:hover { border-color: var(--surface); }
+html.nav-over-dark .menu-btn:hover { border-color: var(--accent-hover); }
 .nav-inner {
   display: flex;
   align-items: center;
@@ -318,7 +325,7 @@ html.safelight .brand-logo-room { display: block; }
 .nav-util svg { width: 15px; height: 15px; flex: 0 0 auto; }
 .nav-util:hover {
   color: var(--fg);
-  background: color-mix(in oklab, var(--fg) 5%, transparent);
+  background: color-mix(in oklab, var(--accent-hover) 14%, transparent);
 }
 .nav-util:active { background: color-mix(in oklab, var(--fg) 9%, transparent); }
 
@@ -378,7 +385,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   color: var(--fg);
 }
 .manual-link + .manual-link { margin-top: 2px; }
-.manual-link:hover { background: color-mix(in oklab, var(--fg) 5%, transparent); }
+.manual-link:hover { background: color-mix(in oklab, var(--accent-hover) 13%, transparent); }
 .manual-link .ml-name {
   font-size: 14px;
   line-height: 1.3;
@@ -411,7 +418,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   text-transform: uppercase;
   color: var(--accent-text);
 }
-.manual-all:hover { color: color-mix(in oklab, var(--accent-text), black 14%); }
+.manual-all:hover { color: var(--accent-hover-ink); }
 .nav-links { display: flex; align-items: center; gap: 14px; flex: 0 0 auto; }
 .nav-links a {
   padding-block: 11px;
@@ -420,7 +427,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   white-space: nowrap;
   transition: color var(--motion-fast) var(--ease-standard);
 }
-.nav-links a:hover { color: var(--fg); }
+.nav-links a:hover { color: var(--accent-hover-ink); }
 .menu-btn {
   display: none;
   align-items: center;
@@ -437,7 +444,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-.menu-btn:hover { border-color: var(--muted); }
+.menu-btn:hover { border-color: var(--accent-hover); }
 .mobile-nav { display: none; border-top: 1px solid var(--border); background: var(--bg); }
 .mobile-nav ul { list-style: none; padding: 4px 0 20px; }
 .mobile-nav li a {
@@ -577,27 +584,32 @@ html.nav-over-dark .nav-manual[open] > summary {
   transition: background var(--motion-base) var(--ease-standard), border-color var(--motion-base) var(--ease-standard), color var(--motion-base) var(--ease-standard);
 }
 .btn-primary {
-  background: color-mix(in oklab, var(--accent), black 20%);
-  border-color: color-mix(in oklab, var(--accent), black 22%);
+  background: var(--accent);
+  border-color: var(--accent);
   color: var(--accent-on);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent), black 24%);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent), black 18%);
 }
 .btn-primary:hover {
-  background: color-mix(in oklab, var(--accent), black 30%);
-  border-color: color-mix(in oklab, var(--accent), black 32%);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: var(--accent-hover-on);
 }
-.btn-primary:active { background: color-mix(in oklab, var(--accent), black 38%); }
+.btn-primary:active {
+  background: color-mix(in oklab, var(--accent), black 16%);
+  border-color: color-mix(in oklab, var(--accent), black 16%);
+  color: var(--accent-on);
+}
 .btn-secondary {
   background: transparent;
   color: var(--fg);
   border-color: var(--border-soft);
 }
 .btn-secondary:hover {
-  background: color-mix(in oklab, var(--fg) 4%, transparent);
-  border-color: var(--muted);
+  background: color-mix(in oklab, var(--accent-hover) 12%, transparent);
+  border-color: var(--accent-hover);
 }
 .section-dark .btn-secondary { color: var(--ink); border-color: var(--line); }
-.section-dark .btn-secondary:hover { background: color-mix(in oklab, var(--surface) 7%, transparent); border-color: var(--ink-muted); }
+.section-dark .btn-secondary:hover { background: color-mix(in oklab, var(--accent-hover) 14%, transparent); border-color: var(--accent-hover); }
 .btn-arrow::after {
   content: "→";
   font-family: var(--font-body);
@@ -646,7 +658,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   color: var(--muted);
 }
 .trust a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-.trust a:hover { color: var(--fg); }
+.trust a:hover { color: var(--accent-hover-ink); }
 .hero-media { min-width: 0; }
 .frame {
   overflow: hidden;
@@ -810,7 +822,7 @@ html.nav-over-dark .nav-manual[open] > summary {
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
 }
-.pair-link:hover { color: var(--accent-text); }
+.pair-link:hover { color: var(--accent-hover-ink); }
 .pair-shared {
   margin-top: clamp(20px, 2.6vw, 30px);
   padding-top: 16px;
@@ -1897,7 +1909,7 @@ html.safelight .tools { --plate-base: var(--deep); }
   color: var(--ink-muted);
 }
 .tools-foot a { color: var(--ink); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-.tools-foot a:hover { border-color: var(--ink); }
+.tools-foot a:hover { border-color: var(--accent-hover); }
 
 /* ── craft ───────────────────────────────────────────────────────── */
 .craft-grid {
@@ -2079,7 +2091,7 @@ html.safelight .tools { --plate-base: var(--deep); }
 @media (hover: hover) {
   .pd-btn:hover {
     background: var(--surface);
-    border-color: var(--meta);
+    border-color: var(--accent-hover);
     color: var(--fg);
   }
 }
@@ -2098,7 +2110,7 @@ html.safelight .polaroid {
 @media (hover: hover) {
   html.safelight .pd-btn:hover {
     background: var(--surface);
-    border-color: var(--muted);
+    border-color: var(--accent-hover);
     color: var(--fg);
   }
 }
@@ -2151,7 +2163,7 @@ html.safelight .polaroid {
   color: var(--muted);
 }
 .paper-list[open] summary::after { content: "−"; }
-.paper-list summary:hover::after { color: var(--fg); }
+.paper-list summary:hover::after { color: var(--accent-hover-ink); }
 .paper-cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2339,12 +2351,12 @@ html.safelight .polaroid {
   transition: transform var(--motion-base) var(--ease-standard);
 }
 .faq-item[open] summary::after { content: "−"; }
-.faq-item summary:hover::after { color: var(--fg); }
+.faq-item summary:hover::after { color: var(--accent-hover-ink); }
 .faq-answer { padding: 0 44px 22px 0; }
 .faq-answer p { font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 70ch; }
 .faq-answer p + p { margin-top: 10px; }
 .faq-answer a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 3px; }
-.faq-answer a:hover { color: var(--fg); }
+.faq-answer a:hover { color: var(--accent-hover-ink); }
 
 /* ── reels ───────────────────────────────────────────────────────── */
 .reels {
@@ -2391,8 +2403,8 @@ html.safelight .polaroid {
 }
 .reel-arrow svg { width: 15px; height: 15px; }
 .reel-arrow:hover:not(:disabled) {
-  border-color: var(--accent);
-  background: color-mix(in oklab, var(--accent) 20%, transparent);
+  border-color: var(--accent-hover);
+  background: color-mix(in oklab, var(--accent-hover) 18%, transparent);
 }
 .reel-arrow:active:not(:disabled) {
   background: color-mix(in oklab, var(--accent) 32%, transparent);
@@ -2425,7 +2437,7 @@ html.safelight .polaroid {
 }
 .reel:focus-within .reel-frame { border-color: color-mix(in oklab, var(--accent) 52%, var(--line)); }
 @media (hover: hover) {
-  .reel:hover .reel-frame { border-color: color-mix(in oklab, var(--accent) 52%, var(--line)); }
+  .reel:hover .reel-frame { border-color: color-mix(in oklab, var(--accent-hover) 66%, var(--line)); }
 }
 .reel video {
   display: block;
@@ -2472,8 +2484,8 @@ html.safelight .polaroid {
 }
 .reel-play:hover .reel-play-icon,
 .reel-play:focus-visible .reel-play-icon {
-  background: var(--accent);
-  color: var(--accent-on);
+  background: var(--accent-hover);
+  color: var(--accent-hover-on);
   transform: scale(1.05);
 }
 .reel-play-text {
@@ -2570,7 +2582,7 @@ html.safelight .reels { background: var(--deep); }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.buy-all:hover { color: var(--ink); }
+.buy-all:hover { color: var(--accent-hover); }
 @media (max-width: 560px) { .buy-cta .btn { flex: 1 1 100%; } }
 /* ── footer ──────────────────────────────────────────────────────── */
 .footer {
@@ -2623,7 +2635,7 @@ html.safelight .reels { background: var(--deep); }
   font-size: 13.5px;
   color: color-mix(in oklab, var(--surface) 82%, var(--fg));
 }
-.foot-links a:hover { color: var(--surface); text-decoration: underline; text-underline-offset: 3px; }
+.foot-links a:hover { color: var(--accent-hover); text-decoration: underline; text-underline-offset: 3px; }
 .foot-bottom {
   margin-top: 40px;
   padding-top: 18px;
@@ -2641,24 +2653,27 @@ html.safelight .reels { background: var(--deep); }
 }
 .foot-bottom p { max-width: 78ch; }
 .foot-bottom a { color: color-mix(in oklab, var(--surface) 82%, var(--fg)); }
-.foot-bottom a:hover { color: var(--surface); }
+.foot-bottom a:hover { color: var(--accent-hover); }
 
 /* ── safelight room ──────────────────────────────────────────────── */
 html.safelight {
   color-scheme: dark;
-  --bg: #220d07;
-  --surface: #30160f;
-  --surface-warm: #43241c;
-  --fg: #f2eade;
-  --fg-2: #e7d3c4;
-  --muted: #ceb0a3;
-  --meta: #b79688;
-  --border: #452b25;
-  --border-soft: #5a3c34;
-  --accent: #6FC8CF;
-  --accent-text: #6FC8CF;
-  --accent-on: #1a0a06;
-  --deep: #110402;
+  --bg: #171412;
+  --surface: #211C19;
+  --surface-warm: #2C2520;
+  --fg: #F5F0E8;
+  --fg-2: #DAD1C5;
+  --muted: #B2A79B;
+  --meta: #9A9085;
+  --border: #3B332C;
+  --border-soft: #4B4038;
+  --accent: #FF6F61;
+  --accent-text: #FF8275;
+  --accent-on: #1B0A08;
+  --accent-hover: #F59E0B;
+  --accent-hover-on: #141414;
+  --accent-hover-ink: #F59E0B;
+  --deep: #0E0C0B;
 }
 
 html.safelight .topnav { background: color-mix(in oklab, var(--bg) 30%, transparent); }
@@ -2679,27 +2694,16 @@ html.safelight .buy {
 }
 html.safelight .section-dark :focus-visible { outline-color: var(--fg); }
 html.safelight .skip { background: var(--accent); color: var(--accent-on); }
-html.safelight .btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-on);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent), black 10%);
-}
-html.safelight .btn-primary:hover {
-  background: color-mix(in oklab, var(--accent), black 8%);
-  border-color: color-mix(in oklab, var(--accent), black 8%);
-}
-html.safelight .btn-primary:active { background: color-mix(in oklab, var(--accent), black 14%); }
+html.safelight .btn-primary { box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent), black 10%); }
 html.safelight .btn-secondary { border-color: color-mix(in oklab, var(--fg) 38%, transparent); }
-html.safelight .btn-secondary:hover { border-color: var(--fg); }
-html.safelight .section-dark .btn-secondary:hover { background: color-mix(in oklab, var(--fg) 8%, transparent); }
+html.safelight .btn-secondary:hover { border-color: var(--accent-hover); }
 html.safelight .reading-cell.is-result .reading-value { color: var(--accent); }
 html.safelight .chip .dot { background: var(--accent); }
 html.safelight .foot-links a,
 html.safelight .foot-links span,
 html.safelight .foot-bottom a { color: var(--muted); }
 html.safelight .foot-links a:hover,
-html.safelight .foot-bottom a:hover { color: var(--fg); }
+html.safelight .foot-bottom a:hover { color: var(--accent-hover); }
 html.safelight .pair-kicker,
 html.safelight .pair-badge.is-now { color: var(--accent); }
 html.safelight img { filter: sepia(0.5) saturate(1.12) brightness(0.86); }
@@ -2766,7 +2770,7 @@ html.safelight img { filter: sepia(0.5) saturate(1.12) brightness(0.86); }
   position: absolute;
   inset: 7px 10px 8px;
   border-radius: 3px;
-  background: radial-gradient(120% 100% at 50% 35%, oklch(0.5 0.14 32), oklch(0.3 0.11 30) 72%);
+  background: radial-gradient(120% 100% at 50% 35%, oklch(0.47 0.15 29), oklch(0.29 0.11 27) 72%);
   box-shadow: inset 0 0 5px oklch(0 0 0 / 0.55);
   transition: background var(--motion-base) var(--ease-standard), box-shadow var(--motion-base) var(--ease-standard);
 }
@@ -2869,11 +2873,11 @@ html.safelight img { filter: sepia(0.5) saturate(1.12) brightness(0.86); }
 .sl-lamp:hover .sl-head { transform: translateY(-1px); }
 .sl-lamp:hover .sl-chain { transform: rotate(1.2deg); }
 html.safelight .sl-lens {
-  background: radial-gradient(120% 100% at 50% 35%, oklch(0.9 0.13 65), oklch(0.72 0.19 42) 58%, oklch(0.52 0.17 36) 100%);
+  background: radial-gradient(120% 100% at 50% 35%, oklch(0.9 0.13 72), oklch(0.7 0.2 34) 58%, oklch(0.51 0.18 28) 100%);
   box-shadow:
     inset 0 0 6px oklch(0 0 0 / 0.3),
-    0 0 16px 2px oklch(0.72 0.18 45 / 0.6),
-    0 0 52px 14px oklch(0.72 0.18 45 / 0.18);
+    0 0 16px 2px oklch(0.7 0.19 36 / 0.6),
+    0 0 52px 14px oklch(0.7 0.19 36 / 0.18);
 }
 .sl-lamp.is-pulling .sl-chain { animation: sl-pull 520ms var(--ease-standard); }
 .sl-lamp.is-pulling .sl-lens { animation: sl-strike 680ms var(--ease-standard); }
@@ -3139,7 +3143,7 @@ html.safelight .zb-range-text { background: var(--deep); }
   .nav-links { gap: 18px; }
 }
 
-@media (max-width: 1330px) {
+@media (max-width: 1380px) {
   .nav-util { padding-inline: 8px; }
   .nav-util .util-label { display: none; }
 }
@@ -3150,7 +3154,7 @@ html.safelight .zb-range-text { background: var(--deep); }
   .reading-cell { padding-inline: 18px; }
 }
 
-@media (max-width: 1000px) {
+@media (max-width: 1180px) {
   .nav-links, .nav-buy, .nav-utils { display: none; }
   .menu-btn { display: inline-flex; }
   .mobile-nav:not([hidden]) { display: block; }
@@ -3195,7 +3199,7 @@ html.safelight .zb-range-text { background: var(--deep); }
 }
 
 @media (max-width: 620px) {
-  .brand-logo { height: 26px; }
+  .brand-logo { height: 22px; }
   .hero { padding-top: 30px; }
   .hero h1 { max-width: none; }
   .hero .lead { font-size: 16px; }
@@ -3359,7 +3363,7 @@ html.safelight .zb-range-text { background: var(--deep); }
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.pair-fit a:hover { color: var(--fg); }
+.pair-fit a:hover { color: var(--accent-hover-ink); }
 
 .sr-only {
   position: absolute;
@@ -3411,20 +3415,20 @@ html.safelight .zb-range-text { background: var(--deep); }
       "url": "https://www.cyanowood.com/",
       "email": "support@cyanowood.com",
       "address": { "@type": "PostalAddress", "addressCountry": "GR" },
-      "logo": { "@type": "ImageObject", "url": "https://atriantas.github.io/SafelightIO/assets/logo-512.png", "width": 512, "height": 512 },
+      "logo": { "@type": "ImageObject", "url": "https://www.darkroommeter.com/assets/logo-512.png", "width": 512, "height": 512 },
       "sameAs": ["https://www.instagram.com/thanasistriantafyllopoulos/"]
     },
     {
       "@type": "Product",
-      "name": "SafelightIO Android Wired Dongle - iPhone version coming soon",
+      "name": "DarkroomMeter Android Wired Dongle - iPhone version coming soon",
       "description": "The same darkroom exposure meter as the 7″ Touchscreen, in a USB-C dongle that uses an Android phone as its screen. It computes exposure time, contrast grade, split-grade timing, calibration and a virtual proof; 22 papers and 6 filter systems are built in. Needs an Android phone with USB-C host support and a data cable.",
       "brand": { "@type": "Brand", "name": "Cyanowood" },
       "category": "Darkroom exposure meter",
-      "url": "https://atriantas.github.io/SafelightIO/",
+      "url": "https://www.darkroommeter.com/",
       "image": [
-        "https://atriantas.github.io/SafelightIO/assets/dongle/pair-tabletop.webp",
-        "https://atriantas.github.io/SafelightIO/assets/dongle/easel-in-use.webp",
-        "https://atriantas.github.io/SafelightIO/assets/dongle/plugged-close.webp"
+        "https://www.darkroommeter.com/assets/dongle/pair-tabletop.webp",
+        "https://www.darkroommeter.com/assets/dongle/easel-in-use.webp",
+        "https://www.darkroommeter.com/assets/dongle/plugged-close.webp"
       ],
       "offers": {
         "@type": "Offer",
@@ -3447,16 +3451,16 @@ html.safelight .zb-range-text { background: var(--deep); }
     },
     {
       "@type": "Product",
-      "name": "SafelightIO 7″ Touchscreen",
+      "name": "DarkroomMeter 7″ Touchscreen",
       "description": "A handbuilt digital darkroom exposure meter for black-and-white printing. The 7″ Touchscreen takes an easel reading with a tethered lux probe and computes exposure time, contrast grade, split-grade timing, calibration and a virtual proof; 22 papers and 6 filter systems are built in.",
       "brand": { "@type": "Brand", "name": "Cyanowood" },
       "category": "Darkroom exposure meter",
       "sku": "SAFELIGHTIO-01",
-      "url": "https://atriantas.github.io/SafelightIO/",
+      "url": "https://www.darkroommeter.com/",
       "image": [
-        "https://atriantas.github.io/SafelightIO/assets/Device.webp",
-        "https://atriantas.github.io/SafelightIO/assets/Device_02.webp",
-        "https://atriantas.github.io/SafelightIO/assets/Device_04.webp"
+        "https://www.darkroommeter.com/assets/Device.webp",
+        "https://www.darkroommeter.com/assets/Device_02.webp",
+        "https://www.darkroommeter.com/assets/Device_04.webp"
       ],
       "offers": {
         "@type": "Offer",
@@ -3525,7 +3529,7 @@ html.safelight .zb-range-text { background: var(--deep); }
           "name": "Do I need a phone or a computer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not for the 7-inch: it is standalone; the microSD card is optional — settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the SafelightIO app. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware."
+            "text": "Not for the 7-inch: it is standalone; the microSD card is optional — settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the DarkroomMeter app. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware."
           }
         },
         {
@@ -3603,9 +3607,9 @@ html.safelight .zb-range-text { background: var(--deep); }
 
 <header class="topnav" data-od-id="topnav">
   <div class="container nav-inner">
-    <a class="brand" href="#top" aria-label="SafelightIO by Cyanowood — back to top">
-      <img class="brand-logo brand-logo-day" src="assets/HeaderLogoBlack.webp" width="1024" height="193" alt="" />
-      <img class="brand-logo brand-logo-room" src="assets/HeaderLogo.webp" width="2481" height="468" alt="" />
+    <a class="brand" href="#top" aria-label="DarkroomMeter by Cyanowood — back to top">
+      <img class="brand-logo brand-logo-day" src="assets/HeaderLogoBlack.webp" width="1024" height="127" alt="" />
+      <img class="brand-logo brand-logo-room" src="assets/HeaderLogo.webp" width="1024" height="127" alt="" />
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#two-instruments">Two forms</a>
@@ -3626,12 +3630,12 @@ html.safelight .zb-range-text { background: var(--deep); }
         <div class="manual-menu">
           <p class="manual-menu-title">Choose your device</p>
           <a class="manual-link" href="manual/dongle/MANUAL.html" data-od-id="nav-manual-dongle">
-            <span class="ml-name">SafelightIO Dongle</span>
+            <span class="ml-name">DarkroomMeter Dongle</span>
             <span class="ml-desc">USB-C meter with the Android app as its screen.</span>
             <span class="ml-meta">HTML manual</span>
           </a>
           <a class="manual-link" href="manual/7-inch/MANUAL.html" data-od-id="nav-manual-7inch">
-            <span class="ml-name">SafelightIO 7-inch</span>
+            <span class="ml-name">DarkroomMeter 7-inch</span>
             <span class="ml-desc">Touchscreen meter — screen maps, calibration, SD card.</span>
             <span class="ml-meta">HTML manual</span>
           </a>
@@ -3647,18 +3651,18 @@ html.safelight .zb-range-text { background: var(--deep); }
         </summary>
         <div class="manual-menu">
           <p class="manual-menu-title">Firmware &amp; app</p>
-          <a class="manual-link" href="assets/SafelightIO_Dongle.zip" download="SafelightIO_Dongle.zip" data-od-id="nav-fw-dongle">
-            <span class="ml-name">SafelightIO Dongle</span>
+          <a class="manual-link" href="assets/DarkroomMeter_Dongle.zip" download="DarkroomMeter_Dongle.zip" data-od-id="nav-fw-dongle">
+            <span class="ml-name">DarkroomMeter Dongle</span>
             <span class="ml-desc">Firmware and update helper · ZIP, 152 KB. 1200-baud touch, then the UF2.</span>
             <span class="ml-meta">Download ZIP</span>
           </a>
-          <a class="manual-link" href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive" data-od-id="nav-fw-apk">
-            <span class="ml-name">SafelightIO app (dongle)</span>
+          <a class="manual-link" href="assets/DarkroomMeter_Dongle.apk" download="DarkroomMeter_Dongle.apk" type="application/vnd.android.package-archive" data-od-id="nav-fw-apk">
+            <span class="ml-name">DarkroomMeter app (dongle)</span>
             <span class="ml-desc">Android app · APK, 12.9 MB. Install it on the phone that drives the dongle.</span>
             <span class="ml-meta">Download APK</span>
           </a>
-          <a class="manual-link" href="assets/SafelightIO.zip" download="SafelightIO.zip" data-od-id="nav-fw-7inch">
-            <span class="ml-name">SafelightIO 7-inch</span>
+          <a class="manual-link" href="assets/DarkroomMeter.zip" download="DarkroomMeter.zip" data-od-id="nav-fw-7inch">
+            <span class="ml-name">DarkroomMeter 7-inch</span>
             <span class="ml-desc">Firmware and update helper · ZIP, 649 KB. Drag the UF2 to the boot drive.</span>
             <span class="ml-meta">Download ZIP</span>
           </a>
@@ -3667,12 +3671,12 @@ html.safelight .zb-range-text { background: var(--deep); }
           </a>
         </div>
       </details>
-      <a class="nav-util" href="https://www.instagram.com/thanasistriantafyllopoulos" target="_blank" rel="noopener noreferrer" title="Instagram — @thanasistriantafyllopoulos" aria-label="SafelightIO on Instagram, @thanasistriantafyllopoulos (opens in a new tab)" data-od-id="nav-instagram">
+      <a class="nav-util" href="https://www.instagram.com/thanasistriantafyllopoulos" target="_blank" rel="noopener noreferrer" title="Instagram — @thanasistriantafyllopoulos" aria-label="DarkroomMeter on Instagram, @thanasistriantafyllopoulos (opens in a new tab)" data-od-id="nav-instagram">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.4" y="2.4" width="11.2" height="11.2" rx="3.2" /><circle cx="8" cy="8" r="2.8" /><circle cx="11.25" cy="4.75" r=".8" fill="currentColor" stroke="none" /></svg>
         <span class="util-label">Instagram</span>
       </a>
     </div>
-    <a class="nav-buy btn btn-primary" href="https://ko-fi.com/safelightio/shop" data-od-id="nav-buy">Buy SafelightIO</a>
+    <a class="nav-buy btn btn-primary" href="https://ko-fi.com/safelightio/shop" data-od-id="nav-buy">Buy DarkroomMeter</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-nav-toggle>Menu</button>
   </div>
   <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-nav-panel hidden>
@@ -3687,7 +3691,7 @@ html.safelight .zb-range-text { background: var(--deep); }
         <li><a href="#specs">Specifications <span>07</span></a></li>
         <li><a href="#faq">FAQ <span>08</span></a></li>
       </ul>
-      <a class="btn btn-primary m-cta" href="https://ko-fi.com/safelightio/shop">Buy SafelightIO</a>
+      <a class="btn btn-primary m-cta" href="https://ko-fi.com/safelightio/shop">Buy DarkroomMeter</a>
       <div class="mobile-utils">
         <a class="mobile-util" href="manual/dongle/MANUAL.html" data-od-id="mobile-manual-dongle">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.4v7.1" /><path d="M5.2 6.9 8 9.7l2.8-2.8" /><path d="M2.9 11.1v1.3c0 .9.7 1.6 1.6 1.6h7c.9 0 1.6-.7 1.6-1.6v-1.3" /></svg>
@@ -3701,15 +3705,15 @@ html.safelight .zb-range-text { background: var(--deep); }
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.4v7.1" /><path d="M5.2 6.9 8 9.7l2.8-2.8" /><path d="M2.9 11.1v1.3c0 .9.7 1.6 1.6 1.6h7c.9 0 1.6-.7 1.6-1.6v-1.3" /></svg>
           All manuals <em>HTML · PDF</em>
         </a>
-        <a class="mobile-util" href="assets/SafelightIO_Dongle.zip" download="SafelightIO_Dongle.zip" data-od-id="mobile-firmware-dongle">
+        <a class="mobile-util" href="assets/DarkroomMeter_Dongle.zip" download="DarkroomMeter_Dongle.zip" data-od-id="mobile-firmware-dongle">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1.4" /><path d="M6.4 4.4V2.6M9.6 4.4V2.6M6.4 13.4v-1.8M9.6 13.4v-1.8M4.4 6.4H2.6M4.4 9.6H2.6M13.4 6.4h-1.8M13.4 9.6h-1.8" /></svg>
           Dongle firmware <em>ZIP · 152 KB</em>
         </a>
-        <a class="mobile-util" href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive" data-od-id="mobile-app">
+        <a class="mobile-util" href="assets/DarkroomMeter_Dongle.apk" download="DarkroomMeter_Dongle.apk" type="application/vnd.android.package-archive" data-od-id="mobile-app">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1.4" /><path d="M6.4 4.4V2.6M9.6 4.4V2.6M6.4 13.4v-1.8M9.6 13.4v-1.8M4.4 6.4H2.6M4.4 9.6H2.6M13.4 6.4h-1.8M13.4 9.6h-1.8" /></svg>
           Android app <em>APK · 12.9 MB</em>
         </a>
-        <a class="mobile-util" href="assets/SafelightIO.zip" download="SafelightIO.zip" data-od-id="mobile-firmware-7inch">
+        <a class="mobile-util" href="assets/DarkroomMeter.zip" download="DarkroomMeter.zip" data-od-id="mobile-firmware-7inch">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4.4" y="4.4" width="7.2" height="7.2" rx="1.4" /><path d="M6.4 4.4V2.6M9.6 4.4V2.6M6.4 13.4v-1.8M9.6 13.4v-1.8M4.4 6.4H2.6M4.4 9.6H2.6M13.4 6.4h-1.8M13.4 9.6h-1.8" /></svg>
           7-inch firmware <em>ZIP · 649 KB</em>
         </a>
@@ -3727,9 +3731,9 @@ html.safelight .zb-range-text { background: var(--deep); }
     <div class="container">
       <div class="hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow">SafelightIO · digital darkroom exposure meter</p>
+          <p class="eyebrow">DarkroomMeter · digital darkroom exposure meter</p>
           <h1>Darkroom meter that ends the test strips.</h1>
-          <p class="lead">SafelightIO replaces the test-strip: one reading becomes exposure time, contrast grade, split-grade timing and a preview of the tones — before you cut paper. The Android Wired Dongle works with your phone that runs the app. The standalone 7″ touchscreen is there for printers who would rather not carry a phone.</p>
+          <p class="lead">DarkroomMeter replaces the test-strip: one reading becomes exposure time, contrast grade, split-grade timing and a preview of the tones — before you cut paper. The Android Wired Dongle works with your phone that runs the app. The standalone 7″ touchscreen is there for printers who would rather not carry a phone.</p>
           <p class="hero-price"><span>From</span> <span class="amount num">€120,00</span> <span aria-hidden="true">·</span> <span>Shipping at checkout</span></p>
           <div class="hero-cta">
             <a class="btn btn-primary" href="https://ko-fi.com/s/636cfb67aa" data-od-id="hero-buy">Buy the Android Dongle — €120,00</a>
@@ -3740,9 +3744,9 @@ html.safelight .zb-range-text { background: var(--deep); }
 
         <figure class="hero-media reveal" data-od-id="hero-device">
           <div class="frame">
-            <img src="assets/Hero.webp" width="640" height="640" alt="The SafelightIO Android Wired Dongle plugged into an Android phone running the app, above the SafelightIO 7″ Touchscreen and its tethered probe." fetchpriority="high" />
+            <img src="assets/Hero.webp" width="640" height="640" alt="The DarkroomMeter Android Wired Dongle plugged into an Android phone running the app, above the DarkroomMeter 7″ Touchscreen and its tethered probe." fetchpriority="high" />
           </div>
-          <figcaption class="figcap">SafelightIO Android Wired Dongle and the SafelightIO 7″ Touchscreen with its probe.</figcaption>
+          <figcaption class="figcap">DarkroomMeter Android Wired Dongle and the DarkroomMeter 7″ Touchscreen with its probe.</figcaption>
           <p class="hand-note hero-note">Same reading. Either way.</p>
         </figure>
       </div>
@@ -3790,14 +3794,14 @@ html.safelight .zb-range-text { background: var(--deep); }
       <div class="pair-grid">
         <article class="pair-card" data-od-id="pair-dongle">
           <div class="pair-media">
-            <img src="assets/dongle/easel-in-use.webp" width="640" height="640" alt="The SafelightIO Android Wired Dongle on the easel beside an Android phone showing the Split Grade screen, connected by a USB-C cable under the safelight." loading="lazy" decoding="async" />
+            <img src="assets/dongle/easel-in-use.webp" width="640" height="640" alt="The DarkroomMeter Android Wired Dongle on the easel beside an Android phone showing the Split Grade screen, connected by a USB-C cable under the safelight." loading="lazy" decoding="async" />
           </div>
           <div class="pair-body">
             <div class="pair-meta">
               <p class="pair-kicker">Wired</p>
               <span class="pair-badge is-now">Available now</span>
             </div>
-            <h3>SafelightIO Android Wired Dongle - iPhone version coming soon</h3>
+            <h3>DarkroomMeter Android Wired Dongle - iPhone version coming soon</h3>
             <p class="pair-soon" data-od-id="dongle-iphone-soon"><span class="pair-soon-tag">Coming soon</span> Wireless connection on Android · an iPhone version, wireless only</p>
             <p class="pair-copy">The meter in a USB-C dongle. Your Android phone runs the app and becomes the screen — and powers the meter.</p>
             <p class="pair-need"><span>Needs</span> Android phone with USB-C and OTG · our free app, installed from the APK · a USB-C data cable</p>
@@ -3813,14 +3817,14 @@ html.safelight .zb-range-text { background: var(--deep); }
 
         <article class="pair-card" data-od-id="pair-7inch">
           <div class="pair-media">
-            <img src="assets/Device.webp" width="866" height="866" alt="The SafelightIO 7″ Touchscreen on a Durst M305 easel, its probe on the paper and the Exposure screen lit." loading="lazy" decoding="async" />
+            <img src="assets/Device.webp" width="866" height="866" alt="The DarkroomMeter 7″ Touchscreen on a Durst M305 easel, its probe on the paper and the Exposure screen lit." loading="lazy" decoding="async" />
           </div>
           <div class="pair-body">
             <div class="pair-meta">
               <p class="pair-kicker">Standalone</p>
               <span class="pair-badge is-now">Available now</span>
             </div>
-            <h3>SafelightIO 7″ Touchscreen</h3>
+            <h3>DarkroomMeter 7″ Touchscreen</h3>
             <p class="pair-copy">Screen, battery and tethered probe — one device to carry. Nothing else to bring, pair or charge at the easel.</p>
             <p class="pair-need"><span>Needs</span> nothing else to run it</p>
             <dl class="pair-facts">
@@ -3844,7 +3848,7 @@ html.safelight .zb-range-text { background: var(--deep); }
       <div class="sec-head zb-head">
         <p class="label"><span class="n">00</span> Zone system</p>
         <h2 id="zone-title">Where every tone lands, before the paper.</h2>
-        <p class="lead">The zone scale is built into the meter. Put the probe on the tone that matters and SafelightIO reads its zone, then scales exposure and grade so shadow and highlight land where you meant them. Drag the wedge: the shift follows the paper's range, so no zone is a fixed number of stops.</p>
+        <p class="lead">The zone scale is built into the meter. Put the probe on the tone that matters and DarkroomMeter reads its zone, then scales exposure and grade so shadow and highlight land where you meant them. Drag the wedge: the shift follows the paper's range, so no zone is a fixed number of stops.</p>
         <p class="hand-note zb-note">Zone V is home base — the rest scales from there.</p>
       </div>
 
@@ -4282,7 +4286,7 @@ html.safelight .zb-range-text { background: var(--deep); }
         <div>
           <h3>Contrast</h3>
           <p class="tool-lead">Two readings. One grade.</p>
-          <p>Read the highlight and the shadow. SafelightIO reports the negative's ΔEV, recommends a grade, and gives one exposure time that holds both ends.</p>
+          <p>Read the highlight and the shadow. DarkroomMeter reports the negative's ΔEV, recommends a grade, and gives one exposure time that holds both ends.</p>
           <ul class="tool-list">
             <li>Highlight &amp; shadow average reads</li>
             <li>Grade &amp; ISO R</li>
@@ -4630,7 +4634,7 @@ html.safelight .zb-range-text { background: var(--deep); }
       <div class="strip-notes-grid">
         <div class="strip-note">
           <h3>One reading, three answers</h3>
-          <p>The SafelightIO probe reads the projected light; the meter returns exposure time, contrast grade and the split-grade pair from that paper's calibration. No test strips, no development run.</p>
+          <p>The DarkroomMeter probe reads the projected light; the meter returns exposure time, contrast grade and the split-grade pair from that paper's calibration. No test strips, no development run.</p>
         </div>
         <div class="strip-note">
           <h3>Change the paper, not the process</h3>
@@ -4651,7 +4655,7 @@ html.safelight .zb-range-text { background: var(--deep); }
         <div class="craft-copy reveal">
           <p class="label eyebrow"><span class="n">03</span> Craft &amp; trust</p>
           <h2>Built for the darkroom bench.</h2>
-          <p>SafelightIO is handbuilt in Greece by Cyanowood. One workflow, two forms: meter the easel, choose the paper, expose, evaluate. No app account, no cloud. The dongle uses the Android phone you already carry; the 7-inch keeps the phone off the bench.</p>
+          <p>DarkroomMeter is handbuilt in Greece by Cyanowood. One workflow, two forms: meter the easel, choose the paper, expose, evaluate. No app account, no cloud. The dongle uses the Android phone you already carry; the 7-inch keeps the phone off the bench.</p>
           <p>The design follows the workflow: the screen is a tool, the probe is tethered, and your settings and papers are readable files — on the card or on the phone.</p>
           <ul class="craft-points">
             <li><span class="k">Made</span><span>Handbuilt to order in Greece.</span></li>
@@ -4665,17 +4669,17 @@ html.safelight .zb-range-text { background: var(--deep); }
             <span class="polaroid-kicker">From the bench</span>
             <span class="polaroid-count" aria-live="polite" aria-atomic="true"><span data-deck-count>01</span><span class="sr-only" data-deck-status></span><span class="sep">/</span>14</span>
           </div>
-          <div class="polaroid-deck" data-deck tabindex="0" role="group" aria-roledescription="photo stack" aria-label="Fourteen polaroids from the SafelightIO bench. Click, scroll, or use the arrow keys to move the top print to the back.">
+          <div class="polaroid-deck" data-deck tabindex="0" role="group" aria-roledescription="photo stack" aria-label="Fourteen polaroids from the DarkroomMeter bench. Click, scroll, or use the arrow keys to move the top print to the back.">
             <figure class="polaroid" data-no="01" style="--d:0;--rot:0.8deg;z-index:40">
-              <img src="assets/Device.webp" width="866" height="866" loading="lazy" decoding="async" alt="SafelightIO on a Durst M305 enlarger baseboard, the touchscreen showing the Exposure tab and the sensor probe on the paper." />
+              <img src="assets/Device.webp" width="866" height="866" loading="lazy" decoding="async" alt="DarkroomMeter on a Durst M305 enlarger baseboard, the touchscreen showing the Exposure tab and the sensor probe on the paper." />
               <figcaption><span class="pno">No. 01</span><span class="ptitle">The first reading.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="02" style="--d:1;--rot:-1.3deg;z-index:39">
-              <img src="assets/dongle/pair-tabletop.webp" width="640" height="640" loading="lazy" decoding="async" alt="The SafelightIO dongle beside an Android phone running the SafelightIO app, joined by a USB-C cable." />
+              <img src="assets/dongle/pair-tabletop.webp" width="640" height="640" loading="lazy" decoding="async" alt="The DarkroomMeter dongle beside an Android phone running the DarkroomMeter app, joined by a USB-C cable." />
               <figcaption><span class="pno">No. 02</span><span class="ptitle">The other form.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="03" style="--d:2;--rot:1.4deg;z-index:38">
-              <img src="assets/Device_01.webp" width="640" height="640" loading="lazy" decoding="async" alt="Studio view of the SafelightIO touchscreen unit and its tethered sensor probe on a plain background." />
+              <img src="assets/Device_01.webp" width="640" height="640" loading="lazy" decoding="async" alt="Studio view of the DarkroomMeter touchscreen unit and its tethered sensor probe on a plain background." />
               <figcaption><span class="pno">No. 03</span><span class="ptitle">Unit and probe.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="04" style="--d:3;--rot:-0.8deg;z-index:37">
@@ -4683,7 +4687,7 @@ html.safelight .zb-range-text { background: var(--deep); }
               <figcaption><span class="pno">No. 04</span><span class="ptitle">At the easel.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="05" style="--d:4;--rot:1.1deg;z-index:36">
-              <img src="assets/Device_02.webp" width="640" height="640" loading="lazy" decoding="async" alt="SafelightIO standing under the Durst M305 enlarger head, screen showing the Exposure and Contrast panels." />
+              <img src="assets/Device_02.webp" width="640" height="640" loading="lazy" decoding="async" alt="DarkroomMeter standing under the Durst M305 enlarger head, screen showing the Exposure and Contrast panels." />
               <figcaption><span class="pno">No. 05</span><span class="ptitle">Under the Durst.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="06" style="--d:5;--rot:-1.5deg;z-index:35">
@@ -4707,7 +4711,7 @@ html.safelight .zb-range-text { background: var(--deep); }
               <figcaption><span class="pno">No. 10</span><span class="ptitle">Side by side.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="11" style="--d:10;--rot:-1.4deg;z-index:30">
-              <img src="assets/Device_05.webp" width="640" height="640" loading="lazy" decoding="async" alt="SafelightIO screen and probe under the red safelight, with the paper guides visible on the baseboard." />
+              <img src="assets/Device_05.webp" width="640" height="640" loading="lazy" decoding="async" alt="DarkroomMeter screen and probe under the red safelight, with the paper guides visible on the baseboard." />
               <figcaption><span class="pno">No. 11</span><span class="ptitle">At the safelight.</span></figcaption>
             </figure>
             <figure class="polaroid" data-no="12" style="--d:11;--rot:1.2deg;z-index:29">
@@ -4863,7 +4867,7 @@ html.safelight .zb-range-text { background: var(--deep); }
 
         <figure class="reveal">
           <div class="frame">
-            <img src="assets/Device_04.webp" width="640" height="640" loading="lazy" decoding="async" alt="The SafelightIO sensor probe resting on photographic paper on the easel under enlarger light, with the tablet showing a blue-lit interface behind it." />
+            <img src="assets/Device_04.webp" width="640" height="640" loading="lazy" decoding="async" alt="The DarkroomMeter sensor probe resting on photographic paper on the easel under enlarger light, with the tablet showing a blue-lit interface behind it." />
           </div>
           <p class="hand-note setup-note">one strip, two numbers — that’s the whole ritual.</p>
         </figure>
@@ -4881,7 +4885,7 @@ html.safelight .zb-range-text { background: var(--deep); }
         </div>
         <div>
           <table class="ds-table">
-            <caption>SafelightIO Android Wired Dongle and 7″ Touchscreen</caption>
+            <caption>DarkroomMeter Android Wired Dongle and 7″ Touchscreen</caption>
             <tbody>
               <tr><th scope="row">Display</th><td><strong>dongle</strong> no display — the Android app is the screen · <strong>7-inch</strong> touchscreen LCD</td></tr>
               <tr><th scope="row">Sensor</th><td>Ambient-light sensor, visible and infrared, four gains and six integration times (100–600 ms). The same sensor in both: at the dongle's far end, and inside the 7-inch's tethered probe</td></tr>
@@ -4952,7 +4956,7 @@ html.safelight .zb-range-text { background: var(--deep); }
           <details class="faq-item">
             <summary>Do I need a phone or a computer?</summary>
             <div class="faq-answer">
-              <p>Not for the 7-inch: it is standalone; the microSD card stores the settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the <a href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive">SafelightIO app (APK, 12.9&nbsp;MB)</a>. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware.</p>
+              <p>Not for the 7-inch: it is standalone; the microSD card stores the settings backup, session export, custom papers. Without one, everything lives in internal flash. The dongle has no screen: it needs an Android phone with USB-C and OTG, a data cable, and the <a href="assets/DarkroomMeter_Dongle.apk" download="DarkroomMeter_Dongle.apk" type="application/vnd.android.package-archive">DarkroomMeter app (APK, 12.9&nbsp;MB)</a>. A wireless connection on Android and a wireless-only iPhone version are in development — until they ship, the dongle is wired Android only. Neither needs a computer except for firmware.</p>
             </div>
           </details>
           <details class="faq-item">
@@ -5010,7 +5014,7 @@ html.safelight .zb-range-text { background: var(--deep); }
 
   <section class="buy section-dark" id="buy" data-od-id="buy">
     <div class="container">
-      <img class="buy-logo" src="assets/HeaderLogo.webp" width="2481" height="468" alt="SafelightIO" loading="lazy" decoding="async" />
+      <img class="buy-logo" src="assets/HeaderLogo.webp" width="1024" height="127" alt="DarkroomMeter" loading="lazy" decoding="async" />
       <h2>One reading.<br />Then make the print.</h2>
       <p class="lead">The Android Wired Dongle and the 7″ Touchscreen are handbuilt in Greece and ship in 3–5 working days. Shipping to Europe, South America, Canada and Asia is calculated at checkout.</p>
       <p class="buy-price num">From €120,00</p>
@@ -5028,7 +5032,7 @@ html.safelight .zb-range-text { background: var(--deep); }
   <div class="container">
     <div class="foot-grid">
       <div class="foot-brand">
-        <span class="brand">SafelightIO <span class="maker">by Cyanowood</span></span>
+        <span class="brand">DarkroomMeter <span class="maker">by Cyanowood</span></span>
         <p>A digital darkroom exposure meter for black-and-white printing. Handbuilt in Greece.</p>
       </div>
       <div>
@@ -5044,9 +5048,9 @@ html.safelight .zb-range-text { background: var(--deep); }
           <li><a href="manual/MANUAL.html">Manuals — choose your device</a></li>
           <li><a href="manual/dongle/MANUAL.html">Dongle manual (HTML)</a></li>
           <li><a href="manual/7-inch/MANUAL.html">7-inch manual (HTML)</a></li>
-          <li><a href="assets/SafelightIO_Dongle.zip" download="SafelightIO_Dongle.zip">Dongle firmware (ZIP, 152 KB)</a></li>
-          <li><a href="assets/SafelightIO_Dongle.apk" download="SafelightIO_Dongle.apk" type="application/vnd.android.package-archive">Dongle app (APK, 12.9 MB)</a></li>
-          <li><a href="assets/SafelightIO.zip" download="SafelightIO.zip">7-inch firmware (ZIP, 649 KB)</a></li>
+          <li><a href="assets/DarkroomMeter_Dongle.zip" download="DarkroomMeter_Dongle.zip">Dongle firmware (ZIP, 152 KB)</a></li>
+          <li><a href="assets/DarkroomMeter_Dongle.apk" download="DarkroomMeter_Dongle.apk" type="application/vnd.android.package-archive">Dongle app (APK, 12.9 MB)</a></li>
+          <li><a href="assets/DarkroomMeter.zip" download="DarkroomMeter.zip">7-inch firmware (ZIP, 649 KB)</a></li>
           <li><a href="#specs">Specifications</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
@@ -5055,23 +5059,23 @@ html.safelight .zb-range-text { background: var(--deep); }
         <p class="foot-title">Buy</p>
         <ul class="foot-links">
           <li><a href="https://ko-fi.com/safelightio/shop">Shop — both models</a></li>
-          <li><a href="https://ko-fi.com/s/636cfb67aa">SafelightIO Android Wired Dongle — €120,00</a></li>
-          <li><a href="https://ko-fi.com/s/84316fa3dc">SafelightIO 7″ Touchscreen — €260,00</a></li>
+          <li><a href="https://ko-fi.com/s/636cfb67aa">DarkroomMeter Android Wired Dongle — €120,00</a></li>
+          <li><a href="https://ko-fi.com/s/84316fa3dc">DarkroomMeter 7″ Touchscreen — €260,00</a></li>
           <li><span>Shipping at checkout</span></li>
           <li><span>Ships Europe / South America / Canada / Asia</span></li>
         </ul>
       </div>
     </div>
     <div class="foot-bottom">
-      <p>© 2026 Cyanowood · SafelightIO. Visits to this page are counted with Google Analytics (G-GDYVRYCJWP). The shop and checkout are hosted by Ko-fi.</p>
+      <p>© 2026 Cyanowood · DarkroomMeter. Visits to this page are counted with Google Analytics (G-GDYVRYCJWP). The shop and checkout are hosted by Ko-fi.</p>
       <p><a href="#top">Back to top ↑</a> <span class="foot-hint"><span aria-hidden="true">·</span> The safelight in the corner works.</span></p>
     </div>
   </div>
 </footer>
 
 <div class="buy-bar" data-buy-bar>
-  <a class="btn btn-primary" href="https://ko-fi.com/s/636cfb67aa" aria-label="Buy the SafelightIO Android Wired Dongle, 120 euro">Dongle · €120,00</a>
-  <a class="btn btn-secondary" href="https://ko-fi.com/s/84316fa3dc" aria-label="Buy the SafelightIO 7-inch Touchscreen, 260 euro">7″ meter · €260,00</a>
+  <a class="btn btn-primary" href="https://ko-fi.com/s/636cfb67aa" aria-label="Buy the DarkroomMeter Android Wired Dongle, 120 euro">Dongle · €120,00</a>
+  <a class="btn btn-secondary" href="https://ko-fi.com/s/84316fa3dc" aria-label="Buy the DarkroomMeter 7-inch Touchscreen, 260 euro">7″ meter · €260,00</a>
 </div>
 
 <button class="sl-lamp" type="button" data-safelight-toggle aria-pressed="false" aria-label="Pull the cord — darkroom safelight mode" data-od-id="safelight-toggle">
@@ -5258,7 +5262,7 @@ html.safelight .zb-range-text { background: var(--deep); }
     root.classList.toggle('safelight', on);
     lamp.setAttribute('aria-pressed', on ? 'true' : 'false');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', on ? '#220d07' : '#f5f4ed');
+    if (meta) meta.setAttribute('content', on ? '#171412' : '#F7F6F2');
     window.dispatchEvent(new Event('nav:repaint'));
   }
 
@@ -5267,7 +5271,7 @@ html.safelight .zb-range-text { background: var(--deep); }
   lamp.addEventListener('click', function () {
     var on = !root.classList.contains('safelight');
     apply(on);
-    try { localStorage.setItem('safelightio:room', on ? 'on' : 'off'); } catch (e) {}
+    try { localStorage.setItem('darkroommeter:room', on ? 'on' : 'off'); } catch (e) {}
     lamp.classList.remove('is-pulling');
     void lamp.offsetWidth;
     lamp.classList.add('is-pulling');

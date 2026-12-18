@@ -1,4 +1,4 @@
-# SafelightIO manuals
+# DarkroomMeter manuals
 
 Two illustrated manuals in the same voice and layout, plus one selector page.
 
@@ -7,10 +7,10 @@ Two illustrated manuals in the same voice and layout, plus one selector page.
 | `MANUAL.html` | The device selector. Open this first. |
 | `7-inch/MANUAL.html` | The 7-inch touchscreen edition (self-contained HTML). |
 | `7-inch/MANUAL.md` | The 7-inch canonical Markdown. |
-| `7-inch/SafelightIO — User Manual.pdf` | The 7-inch print edition. |
-| `dongle/MANUAL.html` | The dongle + Android app edition (self-contained HTML). |
-| `dongle/MANUAL.md` | The dongle canonical Markdown. |
-| `dongle/SafelightIO Dongle — User Manual.pdf` | The dongle print edition. |
+| `7-inch/DarkroomMeter — User Manual.pdf` | The 7-inch print edition. |
+| `dongle/MANUAL.html` | The dongle + Android app + web page edition (self-contained HTML). |
+| `dongle/MANUAL.md` | The dongle canonical Markdown (source of truth: the meter-core repo, `manual/dongle`). |
+| `dongle/DarkroomMeter Dongle — User Manual.pdf` | The dongle print edition (second edition, December 2026, firmware 1.1+). |
 | `dongle/manual/src/` | The dongle's four Markdown source chapters. |
 | `dongle/manual/figures/` | The dongle's screenshots and procedural SVG figures. |
 | `dongle/manual/figures.py` | Generates the procedural dongle figures. |
@@ -42,16 +42,17 @@ Outputs:
 
 - `dongle/MANUAL.md`
 - `dongle/MANUAL.html`
-- `dongle/SafelightIO Dongle — User Manual.pdf`
+- `dongle/DarkroomMeter Dongle — User Manual.pdf`
 
-The build uses the same cream/ink/orange CSS, callouts, TOC, search, darkroom
+The build uses the same paper/ink/safelight-red CSS, callouts, TOC, search, darkroom
 toggle and print layout as the 7-inch edition. The selector page is static and
 does not need a build step.
 
 ## Editing rules
 
 - Edit `dongle/manual/src/*.md`, then rebuild; do not edit `dongle/MANUAL.md` by
-  hand.
+  hand. The canonical source lives in `RP2350_Zero_WS2812B/manual/dongle/manual`;
+  sync the rebuilt outputs and sources here.
 - Re-run `figures.py` only when a procedural figure changes. Screenshots are
   copied from `android/screenshots/redesign/`.
 - The dongle has no display, no battery and no BOOTSEL button; the manual

@@ -78,7 +78,7 @@ the tiles tell you which one is missing.
 
 **The time did not change when I changed the paper.** The app re-asks the dongle
 when the paper change is confirmed; if the dongle is not ready, the old answer
-stays. Check the top bar and **Setup → Meter**.
+stays. Check the top bar and **Setup → Connection & Wi-Fi**.
 
 **The values have different sizes.** They should not: the two columns share one
 fitted size. If you see a difference, the app is not the current build.

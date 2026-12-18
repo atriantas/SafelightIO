@@ -1,8 +1,8 @@
-# SEO notes — SafelightIO landing page
+# SEO notes — DarkroomMeter landing page
 
-The page is one URL on GitHub Pages until it moves to its own server. Everything
-here is written for that move: the absolute URLs live in four places and must be
-changed together.
+The page's canonical home is https://www.darkroommeter.com/ (served from this repo,
+hosted on Hostinger). The absolute URLs live in four places and must be changed
+together.
 
 ## What the page targets
 
@@ -31,22 +31,22 @@ they belong in body copy, which is where they are.
 - **Compatibility H2** now names the enlarger as well as the darkroom.
 - **Product schema** gained `image` (required for product rich results), `sku`,
   `itemCondition`, and a self URL. Organization gained a `logo`.
-- **Social cards**: 1200×630 `assets/og-safelightio.jpg`, `summary_large_image`,
+- **Social cards**: 1200×630 `assets/og-darkroommeter.jpg`, `summary_large_image`,
   dimensions and alt text declared.
 - **Favicon** + apple-touch-icon.
 - **Images**: WebP (3.89 MB of PNG → ~0.29 MB), `loading="lazy"` below the fold,
   hero preloaded with `fetchpriority="high"`. Width/height kept, so no CLS.
 - **Firmware links fixed**: they pointed at `assets/…uf2`, which 404s; the file
   is at the repo root.
-- **sitemap.xml** and **robots.txt** added. `robots.txt` only takes effect at a
-  domain root — GitHub project sites answer at `/SafelightIO/` and read the host
-  root's robots.txt, which this repo cannot set.
+- **sitemap.xml** and **robots.txt** added; they now sit at the domain root,
+  where robots.txt takes effect.
 - **Footer** links to the Shopify product page, so the two pages stop competing
   silently.
 
-## When it moves to a server
+## The domain (www.darkroommeter.com)
 
-Change these together, then keep the GitHub URL redirecting (301) to the new one:
+The canonical home is `https://www.darkroommeter.com/`. These absolute URLs all
+point there and must stay in agreement:
 
 1. `<link rel="canonical">`
 2. `og:url`
@@ -55,9 +55,11 @@ Change these together, then keep the GitHub URL redirecting (301) to the new one
 5. `sitemap.xml` → `<loc>` and `<lastmod>`
 6. `robots.txt` → `Sitemap:` line
 
-If the new home is `cyanowood.com`, the cleanest version is a Shopify page or a
-subdomain that serves this file, with the product page canonicalising to itself
-and linking here.
+The old `atriantas.github.io/DarkroomMeter/` URLs were the previous home. If they
+are still live, keep them redirecting (301) to the new domain; otherwise fix any
+links that still point at them. Hosting-side rules (https + www, `/index.html` →
+`/`) live in the root `.htaccess`; `CNAME` is gone because the domain is on
+Hostinger.
 
 ## Two products, dongle first
 
@@ -74,13 +76,13 @@ descriptions name the dongle first, then the 7-inch.
 
 Downloads are live: the header **Firmware** menu now lists both UF2s and links
 the update guide, the footer lists both firmware files and the APK, and the FAQ
-answer about the phone links the Android app (`SafelightIO.apk`, 13 MB). The
+answer about the phone links the Android app (`DarkroomMeter.apk`, 13 MB). The
 dongle manual still says firmware 0.11 while the file is named v1.0, so the
 download is labelled without a version until the two agree.
 
 ## Still missing
 
-- **Search Console.** Verify `https://atriantas.github.io/SafelightIO/` with the
+- **Search Console.** Verify `https://www.darkroommeter.com/` with the
   HTML-file method (the prefix works), submit `sitemap.xml`, and check coverage
   after a week. Without it there is no way to see which queries the page earns.
 - **Analytics.** The page loads Google Analytics (`G-GDYVRYCJWP`) and, on top of
@@ -95,8 +97,11 @@ download is labelled without a version until the two agree.
   carries the query data that matters.
 - **No backlinks.** One link from each Ko-fi product page to this page (and the
   one added here in the footer) is the cheapest first citation.
-- **Host limits.** `github.io` is a shared host: no host-root robots.txt, no
-  server redirects, and no domain authority of its own. Acceptable until the
-  move, not a long-term home.
+- **Hosting (Hostinger).** The domain root is ours now: `robots.txt` and
+  `sitemap.xml` sit at the root and `.htaccess` sets the canonical https/www
+  host, caching, compression, security headers and the 404 page. Confirm the SSL
+  certificate covers both `www.darkroommeter.com` and `darkroommeter.com`, and
+  that the bare domain redirects to `www`. Verify the new domain in Search
+  Console and add a GA4 data stream for it.
 - **Thin product pages.** The Ko-fi listings carry a short description; if they
   are meant to rank too, they need the manual's detail, not a summary.

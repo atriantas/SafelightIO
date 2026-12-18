@@ -71,7 +71,7 @@ pictures in the Help Center may show an earlier firmware build; the text in this
 manual matches firmware 1.0.
 
 The **Start** tab also shows a QR code for the project page. The address is
-`https://atriantas.github.io/SafelightIO/`.
+`https://www.darkroommeter.com/`.
 
 ## 13.3 Troubleshooting
 
@@ -157,14 +157,14 @@ drivers are needed.
 
 The firmware version is **v1.0**. You can see it:
 
-- on the splash screen (**SafelightIO Darkroom Meter v.1.0**);
-- at the bottom of the sidebar (**SafelightIO v.1.0**);
+- on the splash screen (**DarkroomMeter Darkroom Meter v.1.0**);
+- at the bottom of the sidebar (**DarkroomMeter v.1.0**);
 - in the Help Center.
 
 ## 14.2 Update
 
 1. **Get the file.** Use the firmware file supplied for your meter. The project
-   page is `https://atriantas.github.io/SafelightIO/`; the QR code on the Help
+   page is `https://www.darkroommeter.com/`; the QR code on the Help
    Center's Start tab opens it.
 2. **Enter the bootloader.** With the meter off, press the small **BOOTSEL** hole at
    the top of the device with a pin, keep it pressed, and connect USB-C. The computer
@@ -322,7 +322,7 @@ The firmware version is **v1.0**. You can see it:
 | **Range / Mean / Min–Max** | Virtual Proof → Enlarger mode |
 | **Reference Paper** | Control Panel → Estimate Calibration |
 | **Reset** | Contrast, Split Grade, Control Panel |
-| **SafelightIO v.1.0** | Sidebar |
+| **DarkroomMeter v.1.0** | Sidebar |
 | **Saved per paper** | Contrast, Split Grade |
 | **Save Session** | Control Panel → Data Manager |
 | **Save Settings** | Control Panel → Data Manager |

@@ -1,9 +1,9 @@
-# Put the SafelightIO Dongle into BOOTSEL mode
+# Put the DarkroomMeter Dongle into BOOTSEL mode
 
 > For a simple, step-by-step update guide for end users, open
 > [HOW-TO-UPDATE-DONGLE.txt](HOW-TO-UPDATE-DONGLE.txt).
 
-Two small utilities for the SafelightIO Dongle. They find the meter's USB CDC
+Two small utilities for the DarkroomMeter Dongle. They find the meter's USB CDC
 port, open it at **1200 baud**, and wait for the BOOTSEL drive. The meter
 firmware treats the 1200-baud request as a reset into the ROM USB bootloader.
 No SDK, picotool or BOOTSEL button is required on the computer.
@@ -30,7 +30,7 @@ You can override the port:
 ./bootsel-mac.command /dev/cu.usbmodem1234
 ```
 
-The script only sends the reset when it can identify a SafelightIO Dongle USB device
+The script only sends the reset when it can identify a DarkroomMeter Dongle USB device
 (VID `0x2E8A`). It prefers the CDC callout device under the device's IOUSB node.
 If the tree layout is different, it accepts exactly one `cu.usbmodem*` candidate
 and never guesses between several.
@@ -53,14 +53,14 @@ needed.
 
 ## What happens next
 
-When the script reports that the SafelightIO Dongle is in BOOTSEL mode:
+When the script reports that the DarkroomMeter Dongle is in BOOTSEL mode:
 
 1. The BOOTSEL drive is mounted (`/Volumes/RP2350` on macOS, a drive letter on
    Windows). RP2350 hardware normally labels it `RP2350`; the scripts also accept
    the older `RPI-RP2` label.
 2. Copy the new `.uf2` file to that drive.
 3. Wait for the drive to disappear. Do not unplug during the copy.
-4. Reconnect the SafelightIO Dongle to the phone.
+4. Reconnect the DarkroomMeter Dongle to the phone.
 
 The scripts do **not** flash a file themselves. They only request BOOTSEL mode.
 
@@ -80,7 +80,7 @@ The meter uses these USB IDs:
 
 | Device | VID | PID |
 |---|---|---|
-| SafelightIO Dongle CDC | `0x2E8A` | `0x0009` |
+| DarkroomMeter Dongle CDC | `0x2E8A` | `0x0009` |
 | Compatible CDC | `0x2E8A` | `0x000A` |
 
 If the firmware has custom USB descriptors, pass the port explicitly. The

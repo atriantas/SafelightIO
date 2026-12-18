@@ -1,4 +1,4 @@
-# SafelightIO Dongle — User Manual
+# DarkroomMeter Dongle — User Manual
 
 **USB / Wi-Fi darkroom exposure meter · Android app and web app · Firmware 1.1 and later · Second edition, December 2026**
 
@@ -8,7 +8,7 @@
 > number. Once your paper is calibrated, any new reading becomes a time
 > immediately.
 
-![The Exposure screen in the SafelightIO Android app](manual/figures/hero-app.png)
+![The Exposure screen in the DarkroomMeter Android app](manual/figures/hero-app.png)
 
 *The phone is the dongle's screen — the Android app over USB, or the page in
 your phone's browser over the dongle's Wi-Fi. The screenshots show the Android
@@ -48,7 +48,7 @@ browser over Wi-Fi. Both show the same tools and the same words.
 > file is loaded at launch. If the app says **Connect the meter to list
 > papers**, the paper list is simply not available until the dongle answers.
 > The Wi-Fi network name and password live on the dongle as well; custom
-> papers you add live on the phone or in the browser (chapter 8.4).
+> papers you add live on the phone or in the browser (chapter 8.2).
 
 ## Contents
 
@@ -58,8 +58,8 @@ browser over Wi-Fi. Both show the same tools and the same words.
 4. **Contrast** — two readings, one time and a suggested grade
 5. **Split Grade** — a soft leg and a hard leg, added together
 6. **Virtual Proof** — preview the print and check the enlarger's evenness
-7. **Setup** — Meter, Wi-Fi network, Paper & filter, Custom papers, Calibration, Sensor, Help and About
-8. **Tools & data** — paper editor, estimate, backups and custom papers
+7. **Setup** — the index; Connection & Wi-Fi, sensor calibration and settings, paper calibration
+8. **Filter factors, custom papers and backups** — the paper editor, your own papers and files
 9. **Saving, loading and storage** — settings, sessions, phone files and dongle memory
 10. **Calibrating a paper** — the one-time job that makes the times accurate
 11. **The paper and filter database** — what the dongle holds, editing a paper, and adding your own
@@ -74,12 +74,12 @@ browser over Wi-Fi. Both show the same tools and the same words.
 
 ## 1.1 What the dongle does
 
-The SafelightIO dongle is a small USB-C and Wi-Fi light meter. One end carries
+The DarkroomMeter dongle is a small USB-C and Wi-Fi light meter. One end carries
 the light sensor. It measures the light on the easel and works out how long to
 expose the paper. The current board is the **ESP32-S3 Zero** (8 MB flash,
 2 MB PSRAM).
 
-It is the same metering engine as the 7-inch SafelightIO, without the screen.
+It is the same metering engine as the 7-inch DarkroomMeter, without the screen.
 The dongle has:
 
 - the TSL2591 light sensor and its dark/light calibration;
@@ -113,21 +113,21 @@ needs an internet connection.
 
 ## 1.3 What you need
 
-You need the SafelightIO dongle, your paper and filter brand, and a test strip
+You need the DarkroomMeter dongle, your paper and filter brand, and a test strip
 for the paper calibration. Then choose one or both ways to show the screen:
 
 **The Android app (USB-C)**
 
 - an Android phone with USB-C and USB host (OTG) support;
-- the SafelightIO Android app installed on the phone;
+- the DarkroomMeter Android app installed on the phone;
 - a USB-C cable or USB-C OTG adapter that passes data, not just power.
 
 **The web page (Wi-Fi)**
 
 - any phone or tablet with a browser — iPhone, iPad or Android;
 - a USB charger or power bank to power the dongle (it has no battery);
-- the dongle's Wi-Fi network: by default **SafelightIO**, password
-  **safelightio**;
+- the dongle's Wi-Fi network: by default **DarkroomMeter**, password
+  **darkroommeter**;
 - the page at `http://safelight.local` or `http://192.168.4.1`.
 
 - Your paper, your filter brand and a test strip for the paper calibration.
@@ -159,14 +159,15 @@ without redoing a calibration.
 
 The phone powers the dongle. On some phones the USB mode must be set to
 **File transfer / MTP** or **USB controlled by this device**; the app shows the
-permission dialog either way. **Setup → Meter → Reconnect** reopens the link.
+permission dialog either way. **Setup → Connection & Wi-Fi → Reconnect** reopens
+the link.
 
 ### B. The web page, over the dongle's Wi-Fi
 
 1. Power the dongle from a USB charger or power bank.
-2. On the phone, open the Wi-Fi settings and join the network **SafelightIO**
-   with the password **safelightio** (the defaults; you can change both in the
-   Wi-Fi card, chapter 7.5).
+2. On the phone, open the Wi-Fi settings and join the network **DarkroomMeter**
+   with the password **darkroommeter** (the defaults; you can change both in the
+   Wi-Fi card, chapter 7.2).
 3. Open `http://safelight.local` or `http://192.168.4.1` in the browser. The
    link chip at the top goes to **Ready · fw …**.
 4. On an iPhone or iPad, tap **Share → Add to Home Screen** to keep the page
@@ -189,13 +190,14 @@ own web server.
 |---|---|---|
 | 1 | Connect: USB-C to the phone, or join the dongle's Wi-Fi and open its page | **1.4** |
 | 2 | Choose the filter brand and the paper | **Paper & filter** sheet |
-| 3 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor → Sensor Calibration** |
-| 4 | Calibrate the paper with one test strip | **Setup → Calibration** or **Tools & data → Estimate Calibration** |
-| 5 | Measure the easel and print | **Exposure** |
+| 3 | Choose the zone: **V** is the usual start | **Exposure** |
+| 4 | Calibrate the sensor: dark, then enlarger light | **Setup → Sensor calibration** |
+| 5 | Calibrate the paper with one test strip | **Setup → Paper calibration** |
+| 6 | Measure the easel and print | **Exposure** |
 
 (With the Android app, allowing the USB permission is part of step 1.)
-Steps 3 and 4 are one-time jobs per device, paper and light source. Step 2 is
-repeated when you change paper. Step 5 is the everyday job.
+Steps 4 and 5 are one-time jobs per device, paper and light source. Steps 2, 3
+and 6 are repeated as you work.
 
 ### Step 1 — Connect the dongle
 
@@ -226,16 +228,16 @@ answer.
 
 ### Step 4 — Calibrate the sensor
 
-Open **Setup → Sensor → Sensor Calibration**. Do **Calibrate Dark** with
+Open **Setup → Sensor calibration**. Do **Calibrate Dark** with
 the sensor covered, then **Calibrate Enlarger Light** with the enlarger on and
 the sensor in the light. This is the sensor's zero and its reference; it is one
 of the two calibrations that make the lux numbers trustworthy.
 
 ### Step 5 — Calibrate the paper
 
-Open **Setup → Calibration** and enter the **Known lux** and **Known time**
-from a test strip, or use **Setup → Tools & data → Estimate Calibration** to
-estimate the pair. Follow the steps in chapter 10. The dongle stores the paper's
+Open **Setup → Paper calibration** and enter the **Known lux** and **Known
+time** from a test strip, or use the **Estimate Calibration** card on the same
+page to estimate the pair. Follow the steps in chapter 10. The dongle stores the paper's
 constant; the app reads it back on every connection.
 
 ### Step 6 — Measure and print
@@ -269,9 +271,9 @@ answer yet, the answer area says so and tells you which measurement is missing.
 
 Every tool uses the same shell:
 
-- **Top bar:** the SafelightIO wordmark on the left and the meter state on the
+- **Top bar:** the DarkroomMeter wordmark on the left and the meter state on the
   right. The state is **No meter**, **Linking**, **Ready · fw …** or a short
-  error. Tap it to open **Setup → Meter**.
+  error. Tap it to open **Setup → Connection & Wi-Fi**.
 - **Selection bar:** the paper on the left and the filter brand on the right.
   Tap it to open **Paper & filter**. This is the only place the paper and brand
   are chosen.
@@ -319,20 +321,26 @@ competing authority for the same number.
 
 ## 2.3 Setup is the index
 
-Tap **Setup** in the bottom navigation. The index has three groups:
+Tap **Setup** in the bottom navigation. The index has four groups, in the
+order you set things up:
 
 | Group | Pages |
 |---|---|
-| **Device** | **Meter**, **Paper & filter**, **Custom papers** |
-| **Calibration** | **Calibration**, **Sensor** |
-| **Work** | **Tools & data**, **Help & messages**, **About** |
+| **Meter** | **Connection & Wi-Fi**, **Sensor calibration**, **Sensor settings** |
+| **Paper** | **Paper & filter**, **Paper calibration**, **Filter factors & ISO**, **Custom papers** |
+| **Data** | **Backup & restore** |
+| **Help** | **Help & messages**, **About** |
 
-The index is not a settings dump. Each row opens a page with one job. The
-**Meter** page reports the connection, firmware and per-unit key, and carries
-the **Wi-Fi network** card; **Paper & filter** opens the same sheet as the
-selection bar; **Custom papers** lists the papers you added on this phone;
-**Calibration** is the paper's two numbers; **Sensor** is gain, integration
-time, averaging and the Sensor Calibration card.
+The index is not a settings dump. Each row opens a page with one job, and its
+second line says where that job stands — **Not calibrated**, **Dark done ·
+Light good**, **Calibrated** — once the meter has answered. **Connection &
+Wi-Fi** reports the connection, firmware and per-unit key, and carries the
+**Wi-Fi network** card; **Sensor calibration** is the dark and enlarger-light
+calibrations; **Sensor settings** is gain, integration time and averaging;
+**Paper & filter** opens the same sheet as the selection bar; **Paper
+calibration** is the paper's two numbers and the estimator; **Filter factors &
+ISO** is the paper editor; **Custom papers** lists the papers you added on this
+phone; **Backup & restore** saves and loads files.
 
 ## 2.4 Connecting, reconnecting and the USB permission
 
@@ -348,7 +356,7 @@ again.
 | **In use by app** | Page only: the Android app holds the USB link |
 | A short error | The link opened but the dongle did not answer, or the firmware refused |
 
-If the app stays on **No meter**, open **Setup → Meter** and use **Reconnect**.
+If the app stays on **No meter**, open **Setup → Connection & Wi-Fi** and use **Reconnect**.
 If that fails, unplug and replug the dongle. If the phone has a USB mode switch,
 set it to allow the connected device.
 
@@ -356,11 +364,11 @@ If the page says **No meter**, check that the phone is still joined to the
 dongle's Wi-Fi network (its name may have been changed), then tap the link chip
 at the top. If it says **In use by app**, close the Android app or unplug the
 USB cable, then tap the link chip again. If the Wi-Fi card says **Wi-Fi is
-off**, turn the radio back on from the Android app over USB (chapter 7.5).
+off**, turn the radio back on from the Android app over USB (chapter 7.2).
 
 > [!IMPORTANT] One app, one dongle
 > Close any other app that is holding the USB port. Android gives the port to
-> one app at a time. The SafelightIO app will show **No meter** if another app
+> one app at a time. The DarkroomMeter app will show **No meter** if another app
 > owns it. The dongle can still serve its web page while another USB app holds
 > the port; only the app's own link is taken.
 
@@ -394,7 +402,7 @@ that live on the old phone are not.
 
 The page is served by the dongle and has the same five tabs — **Exposure**,
 **Contrast**, **Split**, **Proof**, **Setup** — the same **Paper & filter** sheet
-and the same Setup pages as the Android app, including **Tools & data**,
+and the same Setup pages as the Android app, including **Backup & restore**,
 **Custom papers**, **Help & messages** and **About**.
 
 - **No install needed.** Open the address; on iOS add the page to the Home
@@ -409,7 +417,7 @@ and the same Setup pages as the Android app, including **Tools & data**,
 - **Save Settings** also saves the Paper & Filter Editor values still pending
   in the editor. **Load Settings** and **Load Session** show a preview and ask
   before anything is written to the dongle.
-- **About** shows the firmware and the SafelightIO ID, and links to this manual
+- **About** shows the firmware and the DarkroomMeter ID, and links to this manual
   and the app download.
 - **The page is plain HTTP on the dongle's own network.** That is what lets an
   iPhone open it with no certificate and no app. Treat the dongle's Wi-Fi
@@ -589,7 +597,7 @@ the paper (chapter 10).
 card says so. Try another brand, or edit the paper in the Paper & Filter Editor.
 
 **The app says No meter.** Check the cable and the Android USB permission; open
-**Setup → Meter → Reconnect**.
+**Setup → Connection & Wi-Fi → Reconnect**.
 
 ---
 
@@ -673,7 +681,7 @@ the tiles tell you which one is missing.
 
 **The time did not change when I changed the paper.** The app re-asks the dongle
 when the paper change is confirmed; if the dongle is not ready, the old answer
-stays. Check the top bar and **Setup → Meter**.
+stays. Check the top bar and **Setup → Connection & Wi-Fi**.
 
 **The values have different sizes.** They should not: the two columns share one
 fitted size. If you see a difference, the app is not the current build.
@@ -828,23 +836,30 @@ percentage is meaningless for a negative proof.
 
 ## 7.1 The index
 
-Tap **Setup**. The index groups the pages by what they belong to:
+Tap **Setup**. The index is grouped by what you are setting up, in the order a
+new owner does it: the meter, then the paper, then your files. Each row shows
+where its job stands — for example **Dark done · Light good** or **Not
+calibrated** — once the meter has answered; until then it shows what the page
+is for.
 
 | Group | Row | What it opens |
 |---|---|---|
-| **Device** | **Meter** | Connection, firmware, serial, board, per-unit key and the **Wi-Fi network** card |
-| **Device** | **Paper & filter** | The same sheet as the selection bar |
-| **Device** | **Custom papers** | The papers you added; kept on this phone or in this browser |
-| **Calibration** | **Calibration** | The paper's known lux and known time |
-| **Calibration** | **Sensor** | Gain, integration time, averaging and Sensor Calibration |
-| **Work** | **Tools & data** | Paper editor, estimate and files |
-| **Work** | **Help & messages** | What a refusal means and where to fix it |
-| **Work** | **About** | Version and the data rule |
+| **Meter** | **Connection & Wi-Fi** | Connection, serial, per-unit key and the **Wi-Fi network** card |
+| **Meter** | **Sensor calibration** | Calibrate Dark and Calibrate Enlarger Light |
+| **Meter** | **Sensor settings** | Gain, integration time and averaging |
+| **Paper** | **Paper & filter** | The same sheet as the selection bar |
+| **Paper** | **Paper calibration** | The paper's known lux and known time, and Estimate Calibration |
+| **Paper** | **Filter factors & ISO** | The Paper & Filter Editor |
+| **Paper** | **Custom papers** | The papers you added; kept on this phone or in this browser |
+| **Data** | **Backup & restore** | The Data Manager: settings and session files |
+| **Help** | **Help & messages** | What a refusal means and where to fix it |
+| **Help** | **About** | Version and the data rule |
 
-## 7.2 Meter
+## 7.2 Connection & Wi-Fi
 
-The **Meter** page reports what the dongle said when it connected: the firmware
-version, the protocol, the board and the serial number. The **SafelightIO ID**
+The **Connection & Wi-Fi** page reports what the dongle said when it
+connected: the firmware version, the protocol, the board and the serial number.
+The **DarkroomMeter ID**
 is shown as `SN: ...`, the chip's uppercase unique board ID, just as the
 7-inch device shows it. Use it to tell two dongles apart. **Reconnect** asks the
 app to open the port and send `HELLO` again.
@@ -864,47 +879,37 @@ check. A shipped unit always shows **genuine** in the Android app.
 
 Use this page when the top bar is stuck on **No meter** or **Linking**, or after
 a firmware update. If the dongle is not attached (app) or the page cannot reach
-it, the page says so; it cannot invent a connection. The page also carries the
-**Wi-Fi network** card, described in 7.5.
+it, the page says so; it cannot invent a connection.
 
-## 7.3 Calibration
+### Wi-Fi network
 
-The **Calibration** page is the paper's two numbers:
+The **Wi-Fi network** card is on the **Connection & Wi-Fi** page, in both the
+Android app and the web page.
 
-- **Known lux**: the light measured on the test strip;
-- **Known time (s)**: the exposure that produced the chosen midtone.
+- The first line names the network in force and whether it uses the **default
+  password** or **your password**, or says **Wi-Fi is off.**
+- **New network name** — 1 to 32 plain ASCII characters (letters, digits and
+  punctuation; no `"` or backslash; no leading or trailing space).
+- **New password** — 8 to 63 of the same characters.
+- **Change network** — asks for confirmation, then the dongle answers and
+  restarts its Wi-Fi with the new name and password a moment later. The phone
+  drops off the old network: join the new one and reload the page. The app on
+  the USB cable keeps working.
+- **Back to the default network** — sets the name **DarkroomMeter**, the password
+  **darkroommeter**, and turns the radio back on. This is the way back from a
+  forgotten password; over USB it always reaches the dongle.
+- **Turn Wi-Fi off / Turn Wi-Fi on** — switches the radio. While it is off, the
+  page cannot be reached; turn it back on from the Android app over USB or the
+  update page on a computer. The state survives a reset.
 
-The page shows the paper the dongle has in force, whether it has a calibration,
-the meter's constant and the phone's copy when one exists. Enter the pair and
-send it; the dongle stores it for that paper. **Known lux** takes 0.01–99.99 and
-**Known time (s)** takes 0.01–999.9 seconds, so a long strip on a dense negative
-can be entered as it was made. Make the strip and meter it in white light — see
-chapter 10.
+The Wi-Fi name, password and radio state live on the dongle in their own store,
+separate from its settings record: they are not part of a **Settings** backup
+and **RESTORE** does not change them. The password is never shown; the card
+only says whether it is the default or one you chose.
 
-For a fixed-grade paper, the page still takes the pair; there is no grade
-ladder to choose. Use the same midtone procedure.
+## 7.3 Sensor calibration
 
-## 7.4 Sensor
-
-The **Sensor** page has three controls:
-
-- **Gain** — a snap rail: **Auto**, **Low**, **Med**, **High**, **Max**.
-- **Integration time (ms)** — a snap rail from 100 to 600 ms.
-- **Averaging samples** — a number field, 1–16.
-
-The page also shows:
-
-- **Effective gain** — the rung the meter resolved, or the manual gain it is
-  using;
-- **A read may take** — the time budget for one reading;
-- the provenance line — whether the settings came from the meter or the phone;
-- the phone's backup copy, when one exists.
-
-Auto is the normal choice; a manual rung is for a difficult subject or for checking the sensor's behaviour.
-
-### Sensor Calibration
-
-At the bottom of the Sensor page is the **Sensor Calibration** card. It holds
+The **Sensor calibration** page holds the **Sensor Calibration** card:
 **Calibrate Dark** and **Calibrate Enlarger Light**, plus **Clear Dark** and
 **Clear Light**. Do the dark calibration with the sensor covered and the light
 calibration with the enlarger on. This is the one-time job that makes the lux
@@ -920,42 +925,58 @@ missing and the page says which calibration to run. A calibration run that is
 refused, unsteady or sees light during the dark sweep is not installed; run it
 again.
 
-## 7.5 Wi-Fi network
+## 7.4 Sensor settings
 
-The **Wi-Fi network** card is on the **Meter** page, in both the Android app and
-the web page.
+The **Sensor settings** page has three controls:
 
-- The first line names the network in force and whether it uses the **default
-  password** or **your password**, or says **Wi-Fi is off.**
-- **New network name** — 1 to 32 plain ASCII characters (letters, digits and
-  punctuation; no `"` or backslash; no leading or trailing space).
-- **New password** — 8 to 63 of the same characters.
-- **Change network** — asks for confirmation, then the dongle answers and
-  restarts its Wi-Fi with the new name and password a moment later. The phone
-  drops off the old network: join the new one and reload the page. The app on
-  the USB cable keeps working.
-- **Back to the default network** — sets the name **SafelightIO**, the password
-  **safelightio**, and turns the radio back on. This is the way back from a
-  forgotten password; over USB it always reaches the dongle.
-- **Turn Wi-Fi off / Turn Wi-Fi on** — switches the radio. While it is off, the
-  page cannot be reached; turn it back on from the Android app over USB or the
-  update page on a computer. The state survives a reset.
+- **Gain** — a snap rail: **Auto**, **Low**, **Med**, **High**, **Max**.
+- **Integration time (ms)** — a snap rail from 100 to 600 ms.
+- **Averaging samples** — a number field, 1–16.
 
-The Wi-Fi name, password and radio state live on the dongle in their own store,
-separate from its settings record: they are not part of a **Settings** backup
-and **RESTORE** does not change them. The password is never shown; the card
-only says whether it is the default or one you chose.
+The page also shows:
+
+- **Effective gain** — the rung the meter resolved, or the manual gain it is
+  using;
+- **A read may take** — the time budget for one reading;
+- the provenance line — whether the settings came from the meter or the phone;
+- the phone's backup copy, when one exists.
+
+Auto is the normal choice; a manual rung is for a difficult subject or for checking the sensor's behaviour.
+
+## 7.5 Paper calibration
+
+The **Paper calibration** page is the paper's two numbers:
+
+- **Known lux**: the light measured on the test strip;
+- **Known time (s)**: the exposure that produced the chosen midtone.
+
+The page shows the paper the dongle has in force, whether it has a calibration,
+the meter's constant and the phone's copy when one exists. Enter the pair and
+send it; the dongle stores it for that paper. **Known lux** takes 0.01–99.99 and
+**Known time (s)** takes 0.01–999.9 seconds, so a long strip on a dense negative
+can be entered as it was made. Make the strip and meter it in white light — see
+chapter 10.
+
+For a fixed-grade paper, the page still takes the pair; there is no grade
+ladder to choose. Use the same midtone procedure.
+
+### Estimate Calibration
+
+Below the calibration card, **Estimate Calibration** gives a starting
+calibration when you do not have a test strip. It uses the paper's ISO P and
+the reference paper to estimate the pair, and the card above it shows the
+result as soon as the dongle has stored it. Treat the result as a starting
+point and confirm it with a real strip.
 
 ---
 
-# 8. Tools & data
+# 8. Filter factors, custom papers and backups
 
-Open **Setup → Work → Tools & data**. It has three cards.
+## 8.1 Filter factors & ISO
 
-## 8.1 Paper & Filter Editor
-
-The editor changes the paper's coefficients on the dongle. Choose the filter
-and the paper; the editor shows the **Lengthening Factor**, the **ISO R Range**
+Open **Setup → Filter factors & ISO**. The Paper & Filter Editor changes the
+paper's coefficients on the dongle. Choose the filter and the paper; the editor
+shows the **Lengthening Factor**, the **ISO R Range**
 and the **Base ISO P**. For a fixed-grade paper, the factor and ISO R fields are
 inert and the fixed grade is shown instead; the Base ISO P is editable.
 
@@ -964,33 +985,9 @@ overrides**. A save that would go past those is refused rather than dropped.
 
 The editor is an advanced tool. If you only need to choose a paper that is
 already in the catalogue, use **Paper & filter** instead. To add a paper the
-dongle does not have, use **Custom papers** (8.4).
+dongle does not have, use **Custom papers** (8.2).
 
-## 8.2 Estimate Calibration
-
-The estimate card gives a starting calibration when you do not have a test
-strip. It uses the paper's ISO P and the reference paper to estimate the pair.
-Treat the result as a starting point and confirm it with a real strip.
-
-## 8.3 Data Manager
-
-The Data Manager saves and loads two kinds of file on the phone:
-
-- **Settings**: the dongle's persistent settings, including the paper
-  catalogue and calibrations;
-- **Session**: the current tool's readings, trims and selections.
-
-A load always shows a preview and asks for confirmation before it writes
-anything to the dongle. **Save** writes a text file to the phone (on the page,
-it downloads one); **Load** opens one after the preview. A settings file saved
-by the app loads in the page and the other way round. The app never silently
-restores a file at launch, and the page does not either.
-
-On the page, **Save Settings** also sends any Paper & Filter Editor values
-still waiting in the editor before it reads the backup, so the file carries
-every changed value you typed.
-
-## 8.4 Custom papers
+## 8.2 Custom papers
 
 Open **Setup → Custom papers**. A custom paper is a paper the dongle does not
 ship with. Add it from a **PAPERS.CSV** file — the 7-inch's format: `P` rows for
@@ -1004,6 +1001,24 @@ browser's storage with its calibration pair. It is sent to the meter again on
 every connection, because the dongle's custom-paper table lives in RAM only.
 **Delete** forgets the paper on this phone and tells the meter; the meter's copy
 is only ever in RAM.
+
+## 8.3 Backup & restore
+
+Open **Setup → Backup & restore**. The Data Manager saves and loads two kinds
+of file on the phone:
+
+- **Settings**: the dongle's persistent settings, including the paper
+  catalogue and calibrations;
+- **Session**: the current tool's readings, trims and selections.
+
+A load always shows a preview and asks for confirmation before it writes
+anything to the dongle. **Save** writes a text file to the phone (on the page,
+it downloads one); **Load** opens one after the preview. A settings file saved
+by the app loads in the page and the other way round. The app never silently
+restores a file at launch, and the page does not either.
+
+A value typed in the Paper & Filter Editor is sent when you leave the field or
+the page, so a settings file saved afterwards carries it.
 
 ---
 
@@ -1070,7 +1085,7 @@ leave with the screen's session; save a Session file if you need them later.
 
 You need:
 
-- a calibrated sensor (chapter 7.4);
+- a calibrated sensor (chapter 7.3);
 - the paper you will print with, at the grade you will print at;
 - a test strip and the reference print you are matching;
 - a way to measure the light on the strip.
@@ -1096,7 +1111,7 @@ it when you change developer, toner, the light source, or the paper's response.
    time**: the exposure that produced that patch.
 4. Without moving the enlarger or its settings, measure the light on that
    patch with the meter, still in white light. This is the **known lux**.
-5. Open **Setup → Calibration** (or **Tools & data → Estimate Calibration**).
+5. Open **Setup → Paper calibration** (or its **Estimate Calibration** card).
 6. Enter **Known lux** and **Known time (s)**; send the pair.
 7. The dongle multiplies the known lux by the known time to get the paper's
 constant. The app confirms
@@ -1190,7 +1205,7 @@ every connection the screen reads the dongle's `PAPERS` block: the paper brands,
 the paper types and the filter brands. That is why the sheet says **Connect the
 meter to list papers** when no dongle is attached.
 
-Custom papers you add (8.4) live on the phone or in the browser, not in the
+Custom papers you add (8.2) live on the phone or in the browser, not in the
 built-in catalogue; they are sent to the dongle on each connection.
 
 The catalogue includes the paper's filter system, its kind (variable or fixed
@@ -1210,7 +1225,7 @@ gives the value; your own measured override always wins.
 
 ## 11.3 Editing a built-in paper
 
-Open **Setup → Tools & data → Paper & Filter Editor**. Choose the paper and the
+Open **Setup → Filter factors & ISO**. Choose the paper and the
 filter, then edit the coefficients:
 
 - **Lengthening Factor**: the paper's speed factor;
@@ -1280,7 +1295,7 @@ and note it in the session — not in the paper calibration.
 | What you see | What it means | What to do |
 |---|---|---|
 | **No meter** | App: no dongle, or Android has not granted access. Page: the phone is not on the dongle's Wi-Fi | App: check the cable and USB permission. Page: join the dongle's Wi-Fi and tap the link chip |
-| **Linking** | The port is open; the screen is waiting for `HELLO` | Wait a moment; then **Setup → Meter → Reconnect** (app) or tap the link chip (page) |
+| **Linking** | The port is open; the screen is waiting for `HELLO` | Wait a moment; then **Setup → Connection & Wi-Fi → Reconnect** (app) or tap the link chip (page) |
 | **Ready · fw …** | The dongle answered | Normal |
 | **In use by app** | Page only: the Android app holds the USB link | Close the app or unplug USB, then tap the link chip |
 | **No reply** / a short error | The link opened but the dongle did not answer | Unplug, replug, reconnect |
@@ -1317,12 +1332,12 @@ route to the fix.
 - Accept the Android USB permission.
 - Close any other app that holds the USB port.
 - Try another USB-C port or OTG adapter.
-- Open **Setup → Meter → Reconnect**.
+- Open **Setup → Connection & Wi-Fi → Reconnect**.
 
 ### The page says No meter or In use by app
 
 - **No meter:** the phone is not on the dongle's Wi-Fi, or the network name was
-  changed. Join the network (default **SafelightIO**, password **safelightio**)
+  changed. Join the network (default **DarkroomMeter**, password **darkroommeter**)
   and tap the link chip at the top.
 - **In use by app:** the Android app holds the USB link. Close the app or unplug
   the USB cable; then tap the link chip.
@@ -1334,7 +1349,7 @@ route to the fix.
 
 - The dongle may have no paper selected; open **Paper & filter**.
 - The catalogue read may still be in flight; wait a moment.
-- Use **Setup → Meter** to see the firmware and the catalogue state.
+- Use **Setup → Connection & Wi-Fi** to see the firmware and the catalogue state.
 
 ### The times are consistently wrong
 
@@ -1374,7 +1389,7 @@ route to the fix.
 
 ## 14.1 Check your version
 
-The top bar shows **Ready · fw 1.1.0** (or your version). **Setup → Meter** shows
+The top bar shows **Ready · fw 1.1.0** (or your version). **Setup → Connection & Wi-Fi** shows
 the firmware, protocol, board, serial number and per-unit key state. Write the
 version down before an update.
 
@@ -1431,13 +1446,13 @@ bootloader return to the previous version.
 The same page turns the dongle's Wi-Fi on and off over the cable (**Turn Wi-Fi
 on** / **Turn Wi-Fi off**) and shows whether the radio is on. **Reset the Wi-Fi
 to the default** sends `WIFI RESET` over the cable: the network becomes
-**SafelightIO**, the password **safelightio**, and the radio turns back on.
+**DarkroomMeter**, the password **darkroommeter**, and the radio turns back on.
 Settings and calibrations are not touched.
 
 - While Wi-Fi is off, the dongle's web page cannot be reached; the meter keeps
   working over USB and the page can turn the radio back on.
-- The Android app's **Setup → Meter → Wi-Fi network** card has the same controls
-  and also lets you rename the network and change the password (chapter 7.5).
+- The Android app's **Setup → Connection & Wi-Fi → Wi-Fi network** card has the same controls
+  and also lets you rename the network and change the password (chapter 7.2).
 
 ## 14.5 What the dongle says about an update
 
@@ -1541,8 +1556,8 @@ updates use the 1200-baud touch and a UF2 file on an **RP2350** USB drive.
 | Proof stability | On/off | From the dongle |
 | Proof uniformity limit | 5–50% | 15% |
 | Paper overrides | 100 filter-grade, 22 Base ISO P | — |
-| Wi-Fi network name | 1–32 plain ASCII characters | SafelightIO |
-| Wi-Fi password | 8–63 plain ASCII characters | safelightio |
+| Wi-Fi network name | 1–32 plain ASCII characters | DarkroomMeter |
+| Wi-Fi password | 8–63 plain ASCII characters | darkroommeter |
 
 ## 15.2 Glossary
 
@@ -1567,7 +1582,7 @@ or **not genuine**.
 **Sealed** — a shipped dongle with Secure Boot and flash encryption; it runs
 only signed firmware and its flash cannot be read out.
 
-**Wi-Fi network card** — the card on **Setup → Meter** that names the network,
+**Wi-Fi network card** — the card on **Setup → Connection & Wi-Fi** that names the network,
 changes its name and password, resets it to the default, and turns the radio on
 or off.
 
@@ -1600,7 +1615,7 @@ or shadows.
 |---|---|---|
 | **Exposure / Contrast / Split / Proof / Setup** | Bottom navigation | Switches tool |
 | Paper and brand bar | Under the top bar | Opens **Paper & filter** |
-| Meter state | Top right | Opens **Setup → Meter** |
+| Meter state | Top right | Opens **Setup → Connection & Wi-Fi** |
 | **Measure** | Exposure | One sensor reading and a compute |
 | **Highlights / Shadows** | Contrast, Split | Capture the two spots |
 | **Measure** in a capture tile | Contrast, Split | Measures that spot |
@@ -1613,17 +1628,17 @@ or shadows.
 | **Columns / Rows** | Proof | Grid size |
 | **Filter brand** | Paper & filter | Chooses the brand rail |
 | Paper brand row | Paper & filter | Opens the paper list |
-| **Gain / Integration time** | Setup → Sensor | Sensor rails |
-| **Averaging samples** | Setup → Sensor | Number of samples |
-| **Known lux / Known time** | Setup → Calibration | Paper calibration pair |
-| **Calibrate Dark / Calibrate Enlarger Light** | Setup → Sensor → Sensor Calibration | Sensor calibration |
-| **Save / Load Settings / Session** | Tools & data → Data Manager | Phone files (downloaded/opened on the page) |
-| **Reconnect** | Setup → Meter | Reopens the USB port |
-| **Per-unit key** | Setup → Meter | genuine, not provisioned, not checked or not genuine |
-| **New network name / New password** | Setup → Meter → Wi-Fi network | Changes the dongle's Wi-Fi network |
-| **Change network** | Setup → Meter → Wi-Fi network | Applies the new name and password (after a confirmation) |
-| **Back to the default network** | Setup → Meter → Wi-Fi network; update page | Resets to SafelightIO / safelightio and turns Wi-Fi on |
-| **Turn Wi-Fi off / Turn Wi-Fi on** | Setup → Meter → Wi-Fi network; update page | Switches the Wi-Fi radio |
+| **Gain / Integration time** | Setup → Sensor settings | Sensor rails |
+| **Averaging samples** | Setup → Sensor settings | Number of samples |
+| **Known lux / Known time** | Setup → Paper calibration | Paper calibration pair |
+| **Calibrate Dark / Calibrate Enlarger Light** | Setup → Sensor calibration | Sensor calibration |
+| **Save / Load Settings / Session** | Setup → Backup & restore | Phone files (downloaded/opened on the page) |
+| **Reconnect** | Setup → Connection & Wi-Fi | Reopens the USB port |
+| **Per-unit key** | Setup → Connection & Wi-Fi | genuine, not provisioned, not checked or not genuine |
+| **New network name / New password** | Setup → Connection & Wi-Fi → Wi-Fi network | Changes the dongle's Wi-Fi network |
+| **Change network** | Setup → Connection & Wi-Fi → Wi-Fi network | Applies the new name and password (after a confirmation) |
+| **Back to the default network** | Setup → Connection & Wi-Fi → Wi-Fi network; update page | Resets to DarkroomMeter / darkroommeter and turns Wi-Fi on |
+| **Turn Wi-Fi off / Turn Wi-Fi on** | Setup → Connection & Wi-Fi → Wi-Fi network; update page | Switches the Wi-Fi radio |
 | **Link chip** | Top bar of the page | Reconnects; shows Linking, Ready, No meter, In use by app |
 | **Full screen** | Top bar of the page | Toggles the browser's full-screen view (iPhone: Add to Home Screen) |
 | **Add paper (CSV) / Export… / Import…** | Setup → Custom papers | Adds, exports or imports a custom paper |
@@ -1631,8 +1646,8 @@ or shadows.
 ## 15.4 One-page cheat sheet
 
 1. **Connect:** Android app — dongle → phone over USB-C; allow USB; wait for
-   **Ready**. Or join the dongle's Wi-Fi (default **SafelightIO** /
-   **safelightio**) and open `http://safelight.local` in the browser.
+   **Ready**. Or join the dongle's Wi-Fi (default **DarkroomMeter** /
+   **darkroommeter**) and open `http://safelight.local` in the browser.
 2. **Choose:** selection bar → Filter brand, then paper.
 3. **Exposure:** zone rail → V; filter out (colour head at zero); **Measure**;
    use the time and grade.
@@ -1646,11 +1661,11 @@ or shadows.
 8. **Update:** connect the dongle to the computer; open the update page in
    Chrome or Edge; **Connect to dongle** → **Install update**; wait for
    `OTA OK`; unplug and replug.
-9. **Wi-Fi settings:** **Setup → Meter → Wi-Fi network** (Android app or page):
+9. **Wi-Fi settings:** **Setup → Connection & Wi-Fi → Wi-Fi network** (Android app or page):
    rename the network, change the password, turn the radio on/off or reset to
    the default.
 
 > [!TIP] If in doubt
 > The app's **Help & messages** page quotes the dongle's own refusal and the
-> route to the fix. The **Setup → Meter** page is the first place to look when
+> route to the fix. The **Setup → Connection & Wi-Fi** page is the first place to look when
 > the connection is not **Ready**.
