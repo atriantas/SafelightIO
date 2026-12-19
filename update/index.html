@@ -5,22 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Firmware update — Darkroom Meter</title>
 <style>
-  :root { color-scheme: light; --ink:#22201d; --muted:#6b655d; --line:#d9d3c8;
-          --paper:#f7f3ea; --accent:#c26b1e; --ok:#3f6b3a; --err:#8a2c1c; }
+  :root {
+    color-scheme: light;
+    /* DarkroomMeter palette — keep in step with the website's :root tokens. */
+    --ink: #141414;
+    --muted: #5C5C57;
+    --line: #DCD9D0;
+    --paper: #F7F6F2;
+    --surface: #FFFFFF;
+    --accent: #C92A2A;
+    --accent-on: #FFFFFF;
+    --accent-text: #C92A2A;
+    --accent-hover: #F59E0B;
+    --accent-hover-on: #141414;
+    --accent-hover-ink: #8A5A00;
+    --ok: #3F6B3A;
+    --err: #C92A2A;
+  }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--paper); color:var(--ink);
          font:16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
   main { max-width: 620px; margin: 0 auto; padding: 48px 22px 72px; }
   h1 { font-size: 1.55rem; letter-spacing:-0.01em; margin: 0 0 6px; }
+  a { color: var(--accent-text); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-hover-ink); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
-  .card { background:#fff; border:1px solid var(--line); border-radius:10px;
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:10px;
           padding:22px; margin-bottom:18px; }
   .pick { color:var(--muted); font-size:.9rem; display:flex; gap:8px; align-items:center; }
-  select { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  select { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface); color:var(--ink); }
   button { font:inherit; border:0; border-radius:8px; padding:11px 18px;
-           background:var(--accent); color:#fff; cursor:pointer; }
+           background:var(--accent); color:var(--accent-on); cursor:pointer; }
+  button:hover:not(:disabled) { background:var(--accent-hover); color:var(--accent-hover-on); }
+  button:active:not(:disabled) { background:var(--accent); color:var(--accent-on); }
+  button:focus-visible, select:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   button:disabled { opacity:.45; cursor:default; }
   button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  button.ghost:hover:not(:disabled) { background: color-mix(in oklab, var(--accent-hover) 12%, transparent); border-color: var(--accent-hover); color: var(--ink); }
   .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
   .status { margin-top:14px; color:var(--muted); min-height:1.4em; }
   .status.ok { color: var(--ok); } .status.err { color: var(--err); }
