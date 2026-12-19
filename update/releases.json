@@ -1,0 +1,14 @@
+[
+  {
+    "board": "s3-zero",
+    "layout": "8mb-c",
+    "version": "1.1.0",
+    "app_len": 1183760,
+    "app_sha256": "fb1fd340d958ab29b8985eaf57b3795a493bd4cd0bfb0be8928591e3160ef208",
+    "fs_len": 1310736,
+    "fs_sha256": "9b1dffbe078ae1db43bde9cc73d7b98b31df4edcdad1018c63ab48e5b8aaf709",
+    "sfw": "darkroommeter-1.1.0.sfw",
+    "sfw_len": 2494688,
+    "sfw_sha256": "5d654980da32337fbaf6402aece3045b253d061d21e8d8dce542af6b2511f5cc"
+  }
+]

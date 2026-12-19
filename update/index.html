@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmware update — Darkroom Meter</title>
+<style>
+  :root { color-scheme: light; --ink:#22201d; --muted:#6b655d; --line:#d9d3c8;
+          --paper:#f7f3ea; --accent:#c26b1e; --ok:#3f6b3a; --err:#8a2c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:16px/1.55 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 620px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 1.55rem; letter-spacing:-0.01em; margin: 0 0 6px; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px;
+          padding:22px; margin-bottom:18px; }
+  .pick { color:var(--muted); font-size:.9rem; display:flex; gap:8px; align-items:center; }
+  select { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+  button { font:inherit; border:0; border-radius:8px; padding:11px 18px;
+           background:var(--accent); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.ghost { background:transparent; color:var(--ink); border:1px solid var(--line); }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .status { margin-top:14px; color:var(--muted); min-height:1.4em; }
+  .status.ok { color: var(--ok); } .status.err { color: var(--err); }
+  progress { width:100%; height:10px; accent-color: var(--accent); margin-top:10px; }
+  .meta { font-size:.85rem; color:var(--muted); margin-top:10px; word-break:break-all; }
+  ul { padding-left: 1.2em; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Update your Darkroom Meter dongle</h1>
+  <p class="sub">The dongle updates itself over the USB cable. No buttons, no Wi-Fi.</p>
+
+  <div class="card">
+    <div class="row">
+      <button id="connect">Connect to dongle</button>
+      <button id="update" class="ghost" disabled>Install update</button>
+      <label class="pick">Version <select id="version" disabled></select></label>
+    </div>
+    <p class="status" id="status">Plug the dongle into this computer, then connect.</p>
+    <progress id="bar" value="0" max="100" hidden></progress>
+    <p class="meta" id="device"></p>
+    <p class="meta" id="meta"></p>
+  </div>
+
+  <div class="card">
+    <strong>The dongle's Wi-Fi</strong>
+    <p>Turn the dongle's own Wi-Fi network on or off over this USB cable, or put
+       its password back to the default — network <b>DarkroomMeter</b>, password
+       <b>darkroommeter</b>. Turning Wi-Fi off stops the phone's web page; the meter
+       keeps working over USB and this page can turn it back on. Your settings and
+       calibrations are not touched.</p>
+    <p class="status" id="wifiStatus">Connect to read the dongle's Wi-Fi state.</p>
+    <div class="row">
+      <button id="wifiOn" class="ghost">Turn Wi-Fi on</button>
+      <button id="wifiOff" class="ghost">Turn Wi-Fi off</button>
+      <button id="wifiReset" class="ghost">Reset the Wi-Fi to the default</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <strong>If the update fails</strong>
+    <p>The dongle keeps booting the firmware it already had until a new image
+       has been written and verified, so a failed update never leaves it
+       unusable. Plug it in again and run the update again.</p>
+    <p>An interruption in the last step can leave the dongle's own web page
+       missing while the meter keeps working. This page updates over the USB
+       cable, so it can still repair the dongle: connect and install again.</p>
+  </div>
+
+  <div class="card">
+    <strong>If the dongle keeps the old version</strong>
+    <ul>
+      <li>Keep it on the same USB cable until the dongle restarts.</li>
+      <li>If it restarts before finishing, just run the update again — the
+          dongle always boots from a complete, verified image.</li>
+      <li>If this page says the dongle is still checking its firmware, wait a
+          few seconds after a reboot and try again.</li>
+    </ul>
+  </div>
+  <p class="sub" style="margin: 28px 0 0">Darkroom Meter &middot;
+    <a href="https://www.darkroommeter.com/">www.darkroommeter.com</a> &middot;
+    <a href="mailto:darkroommeter@gmail.com">darkroommeter@gmail.com</a></p>
+</main>
+<script src="updater.js"></script>
+</body>
+</html>
