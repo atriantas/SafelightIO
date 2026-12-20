@@ -2,13 +2,13 @@
   {
     "board": "s3-zero",
     "layout": "8mb-c",
-    "version": "1.1.2",
+    "version": "1.1.3",
     "app_len": 1183760,
-    "app_sha256": "2d822e03165e4af79f453232bf0f7698a1b83f8072d9fa94195ce1c8058b2c2b",
+    "app_sha256": "a53c59a27f7f3b2839cbc05045779941096e1eda6ee24bf83a143417455ccc7a",
     "fs_len": 1310736,
-    "fs_sha256": "2f1ec40b3db195b4fc398d6f6a3ccb3fd07671ef34aea36f9ce44edc5b46ecdf",
-    "sfw": "darkroommeter-1.1.2.sfw",
+    "fs_sha256": "5277493f116dfcea712805c9f48ebdf19fa4e404e84a0ce73e76291a94678edd",
+    "sfw": "darkroommeter-1.1.3.sfw",
     "sfw_len": 2494688,
-    "sfw_sha256": "362ce0ed74c9d753533e018bce929a875ef42a749adc33ede918dc54e8255bed"
+    "sfw_sha256": "c381cebd6dd504489bc3c75ab7e2164ace5c049f6b3e2d6b0673899eaf94e1d8"
   }
 ]
