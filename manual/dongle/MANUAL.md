@@ -377,7 +377,9 @@ off**, turn the radio back on from the Android app over USB (chapter 7.2).
 The dongle keeps the things that belong to the meter:
 
 - the paper and filter catalogue, and the per-paper overrides;
-- the paper calibrations;
+- the paper calibrations — for its own papers and for your custom papers (from
+  firmware 1.1.3, kept by the paper's id, so a custom paper comes back
+  calibrated when the phone sends it again);
 - the filter brand and grade in force;
 - the sensor gain, integration time and averaging;
 - the per-paper trims and burn;
@@ -997,10 +999,12 @@ that belongs to one of the dongle's own papers is refused.
 
 The definition is kept on the phone: the app keeps the paper with its
 calibration, trims, split pair and editor values; the page keeps it in this
-browser's storage with its calibration pair. It is sent to the meter again on
-every connection, because the dongle's custom-paper table lives in RAM only.
-**Delete** forgets the paper on this phone and tells the meter; the meter's copy
-is only ever in RAM.
+browser's storage. It is sent to the meter again on every connection, because
+the dongle's custom-paper table lives in RAM only. The dongle keeps each custom
+paper's **calibration** itself (from firmware 1.1.3), so the paper comes back
+calibrated after a power cycle — on this phone or any other that defines the
+same paper. **Delete** forgets the paper on this phone and tells the meter, which
+forgets its calibration too.
 
 ## 8.3 Backup & restore
 
@@ -1249,11 +1253,11 @@ and their `F` rows — the 7-inch's file format) or **Import…** a
 paper is refused.
 
 The definition belongs to the phone or browser that made it; the app also keeps
-the paper's calibration, trims, split pair and editor values, while the page
-keeps the definition and its calibration pair. It is sent to the meter again on
-every connection because the dongle's custom-paper table is memory only. A
-custom paper is therefore available on another phone only after you export and
-import it there.
+the paper's calibration, trims, split pair and editor values. It is sent to the
+meter again on every connection because the dongle's custom-paper table is
+memory only. The paper's calibration is also kept on the dongle (from firmware
+1.1.3), so it is back as soon as the paper is. A custom paper is available on
+another phone only after you export and import it there.
 
 ---
 
