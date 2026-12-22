@@ -11,6 +11,8 @@ The live site is at **https://www.darkroommeter.com/** on Hostinger (shared host
 - `index.html`, `404.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `favicon.ico`
 - `assets/` and `manual/`
 - `update/` — the USB firmware updater page: `index.html`, `updater.js`, `releases.json` and the signed `.sfw` package it lists
+- `app/` — how to install the Android app. Paste the Google Play links into `LINKS` at the bottom of its `index.html`; `.htaccess` sends the retired `assets/DarkroomMeter_Dongle.apk` address here
+- `privacy/` — the privacy policy; Google Play and the Android app link to it, so its URL must not change
 - the root `MANUAL.html`, `MANUAL.md` and `DarkroomMeter — User Manual.pdf` (legacy 7-inch links)
 
 The root `.htaccess` does the hosting-side work: https + `www` canonical redirects, `/index.html` → `/`, the branded 404, gzip, cache headers, MIME types, a few security headers, and blocking `.git` and working notes. HTML always revalidates, so a new upload goes live at once; images and video cache for 30 days and CSS/JS for 7 days — assets keep their names, so add a query string if you replace one.

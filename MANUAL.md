@@ -34,8 +34,8 @@ so labels are often abbreviated; the full name is given the first time.
 > [!NOTE] The Help Center is on the device
 > The **Help** button at the bottom of the sidebar opens the **Help Center**: seven
 > short tabs (Start, Settings, Exposure, Contrast, Split Grade, Virtual Proof and
-> Paper Editor), a QR code to the project page, and the support address shown on the
-> Start tab (**support@cyanowood.com**). Use it when
+> Paper Editor), a QR code to the project page, and a support address on the Start
+> tab. For help, write to **darkroommeter@gmail.com**. Use the Help Center when
 > you are standing at the enlarger and need a reminder.
 >
 > The Help Center is a quick reminder. This manual is the complete, current
