@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#F7F6F2">
 <title>Get the Android app — Darkroom Meter</title>
-<meta name="description" content="Install the free Darkroom Meter app on the Android phone you use with your dongle.">
+<meta name="description" content="Become a tester of the free Darkroom Meter app on Google Play, or download the APK.">
 <link rel="canonical" href="https://www.darkroommeter.com/app/">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <style>
@@ -25,7 +25,10 @@
   a { color: var(--accent); text-underline-offset: 2px; overflow-wrap: anywhere; }
   .btn { display:inline-block; background:var(--accent); color:#fff; border-radius:8px; padding:11px 18px; text-decoration:none; }
   a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-  [hidden] { display: none !important; }
+  li .btn { margin-top: 8px; }
+  .btn.alt { background:transparent; color:var(--ink); border:1px solid var(--ink); }
+  .tag { font-size:.75rem; font-weight:600; color:var(--accent); border:1px solid var(--accent); border-radius:99px; padding:2px 9px; margin-left:4px; white-space:nowrap; vertical-align:middle; }
+  .note { font-size:.92rem; color:var(--muted); }
 </style>
 </head>
 <body>
@@ -33,54 +36,34 @@
 <h1>Get the Android app</h1>
 <p class="sub">Free, for the Darkroom Meter dongle. You need Android 8 or later, a USB-C port with OTG and a USB-C data cable.</p>
 
-<!-- Shown until the links below are filled in, and to anyone without JavaScript. -->
-<section class="card" id="ask">
-  <h2>Ask for your invitation</h2>
-  <p>We’re opening early testing on Google Play. Email us the Google account you use in the Play Store and we’ll send you the install steps as soon as they’re ready.</p>
-  <p><a class="btn" href="mailto:darkroommeter@gmail.com?subject=Darkroom%20Meter%20app">Email darkroommeter@gmail.com</a></p>
-</section>
-
-<section class="card" id="test" hidden>
-  <h2>Install from Google Play</h2>
-  <p>The app is in early testing, so you join the test first. Use the same Google account as the Play Store on your phone.</p>
+<section class="card">
+  <h2>Become a tester <span class="tag">Recommended</span></h2>
+  <p>The app is new on Google Play. Google asks for at least 12 people to test it for 14 days before everyone can install it. You can help, and you’ll get updates through the Play Store.</p>
+  <p>Do these steps on your phone, with the same Google account as your Play Store.</p>
   <ol>
-    <li><a id="group">Join the tester group</a>.</li>
-    <li><a id="optin">Open the test page</a> and tap to become a tester.</li>
-    <li>Follow the link there to Google Play and install Darkroom Meter.</li>
-    <li>Connect the dongle and allow USB access.</li>
+    <li><strong>Join the tester group.</strong> Open the group and tap <em>Join group</em>.<br><a class="btn" href="https://groups.google.com/g/darkroom-meter-testers">Join the Google Group</a></li>
+    <li><strong>Become a tester.</strong> Open the test page and accept the invitation.<br><a class="btn" href="https://play.google.com/apps/testing/com.darkroommeter.meter">Open the test page</a></li>
+    <li><strong>Install the app.</strong> Follow the Google Play link on the test page.</li>
+    <li><strong>Connect the dongle.</strong> Plug it in, open the app and allow USB access.</li>
   </ol>
-  <p>Please stay in the test for at least 14 days. You don’t need to open the app every day. Use it when you print, and send us a short note about how it went.</p>
+  <p>Please stay in the test for at least 14 days, and tell us how it works for you: <a href="mailto:darkroommeter@gmail.com?subject=Darkroom%20Meter%20app%20feedback">darkroommeter@gmail.com</a>.</p>
+  <p class="note"><strong>Does the test page say the app isn’t available?</strong> Check that you joined the group with the same account. If you did, Google may still be reviewing the app. Install the APK below for now and try the test page again in a few days. You won’t need to uninstall anything.</p>
 </section>
 
-<section class="card" id="play" hidden>
-  <h2>Install from Google Play</h2>
-  <p><a class="btn" id="store">Open in Google Play</a></p>
-  <p>Then connect the dongle and allow USB access.</p>
+<section class="card">
+  <h2>Prefer not to test?</h2>
+  <p>Download the same app directly. No group or sign-up needed.</p>
+  <p><a class="btn alt" href="/assets/DarkroomMeter-Android.apk" download>Download the APK</a></p>
+  <p class="note">Version 1.0 · 8.8 MB</p>
+  <ol>
+    <li>Open the downloaded file on your phone.</li>
+    <li>If Android asks, allow your browser to install apps. Android may scan the app first.</li>
+    <li>Tap <em>Install</em>, connect the dongle, open the app and allow USB access.</li>
+  </ol>
+  <p class="note">This copy may not update by itself, so check this page for new versions.</p>
 </section>
 
-<section class="card" id="direct" hidden>
-  <h2>Install without joining the test</h2>
-  <p><a id="apk">Download the app (APK)</a>, open the file and allow the installation when Android asks.</p>
-</section>
-
-<p><a href="/manual/dongle/MANUAL.html">Dongle manual</a> · <a href="/privacy/">Privacy policy</a> · <a href="mailto:darkroommeter@gmail.com">Get help</a></p>
+<p><a href="/manual/dongle/MANUAL.html">Dongle manual</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms of service</a> · <a href="mailto:darkroommeter@gmail.com">Get help</a></p>
 </main>
-<script>
-  /* Paste links between the quotes, then upload this file. Empty means "not ready".
-     testing: fill in group AND optin. Public release: fill in play; it replaces the test steps.
-     apk: only the universal APK signed by Google, downloaded from Play Console. */
-  var LINKS = {
-    group: "",   // https://groups.google.com/g/...
-    optin: "",   // https://play.google.com/apps/testing/com.darkroommeter.meter
-    play:  "",   // https://play.google.com/store/apps/details?id=com.darkroommeter.meter
-    apk:   ""    // /assets/DarkroomMeter-Android.apk
-  };
-  function show(id) { document.getElementById(id).hidden = false; }
-  function link(id, url) { document.getElementById(id).href = url; }
-  if (LINKS.play) { link("store", LINKS.play); show("play"); }
-  else if (LINKS.group && LINKS.optin) { link("group", LINKS.group); link("optin", LINKS.optin); show("test"); }
-  if (LINKS.play || (LINKS.group && LINKS.optin)) document.getElementById("ask").hidden = true;
-  if (LINKS.apk && !LINKS.play) { link("apk", LINKS.apk); show("direct"); }
-</script>
 </body>
 </html>

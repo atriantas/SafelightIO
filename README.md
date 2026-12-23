@@ -11,7 +11,7 @@ The live site is at **https://www.darkroommeter.com/** on Hostinger (shared host
 - `index.html`, `404.html`, `.htaccess`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `favicon.ico`
 - `assets/` and `manual/`
 - `update/` — the USB firmware updater page: `index.html`, `updater.js`, `releases.json` and the signed `.sfw` package it lists
-- `app/` — how to install the Android app. Paste the Google Play links into `LINKS` at the bottom of its `index.html`; `.htaccess` sends the retired `assets/DarkroomMeter_Dongle.apk` address here
+- `app/` — how to install the Android app. It links to the tester group, the Google Play test and `assets/DarkroomMeter-Android.apk`, which must always be the universal APK signed by Google (Play Console › Downloads). Rewrite it when the app is public on Google Play; `.htaccess` sends the retired `assets/DarkroomMeter_Dongle.apk` address here
 - `privacy/` — the privacy policy; Google Play and the Android app link to it, so its URL must not change
 - `terms/` — the terms of service; linked from the Play trader declaration, so its URL must not change
 - the root `MANUAL.html`, `MANUAL.md` and `DarkroomMeter — User Manual.pdf` (legacy 7-inch links)
