@@ -2847,8 +2847,15 @@ html.safelight img { filter: sepia(0.5) saturate(1.12) brightness(0.86); }
   border: 4px solid transparent;
   border-top-color: var(--fg);
 }
-.sl-lamp:hover .sl-label,
-.sl-lamp:focus-visible .sl-label { opacity: 1; transform: translate(-50%, 0); }
+/* Hover styles only for pointers that can hover: :hover sticks after a tap
+ * on touch screens, and the translate(-50%, 0) here would pull the pill off
+ * its right-edge anchor in the (hover: none) rules below. */
+@media (hover: hover) {
+  .sl-lamp:hover .sl-label,
+  .sl-lamp:focus-visible .sl-label { opacity: 1; transform: translate(-50%, 0); }
+  .sl-lamp:hover .sl-head { transform: translateY(-1px); }
+  .sl-lamp:hover .sl-chain { transform: rotate(1.2deg); }
+}
 /* touch has neither hover nor :focus-visible, so the fixture's only
  * instruction would never appear */
 @media (hover: none) {
@@ -2862,8 +2869,6 @@ html.safelight img { filter: sepia(0.5) saturate(1.12) brightness(0.86); }
   }
   .sl-label::after { left: auto; right: 20px; transform: none; }
 }
-.sl-lamp:hover .sl-head { transform: translateY(-1px); }
-.sl-lamp:hover .sl-chain { transform: rotate(1.2deg); }
 html.safelight .sl-lens {
   background: radial-gradient(120% 100% at 50% 35%, oklch(0.9 0.13 72), oklch(0.7 0.2 34) 58%, oklch(0.51 0.18 28) 100%);
   box-shadow:
